@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Loja Franquia Moments Paris Tatuí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a08; --bg2:#14120e; --card:#1a1712; --line:#2c2619;
+    --gold:#c9a24b; --gold2:#e8c877; --ink:#f3ecdd; --muted:#b3a888;
+    --green:#25d366; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(11,10,8,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+  .brand{font-family:"Playfair Display",serif;font-size:1.15rem;letter-spacing:.04em;line-height:1.1}
+  .brand small{display:block;font-family:Archivo,sans-serif;font-size:.68rem;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--gold)}
+  .cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;
+    border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold2);font-weight:600}
+  .cartbtn .n{background:var(--gold);color:#171205;border-radius:999px;min-width:24px;height:24px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;padding:0 6px}
+
+  .hero{position:relative;overflow:hidden;background:
+    radial-gradient(700px 380px at 85% 10%,rgba(201,162,75,.22),transparent 60%),
+    linear-gradient(160deg,#171410,#0b0a08 70%)}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:8px;align-items:center;
+    padding-top:34px;padding-bottom:30px}
+  .hero h1{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(2rem,6vw,3.4rem);
+    line-height:1.05;margin:0 0 12px}
+  .hero h1 em{color:var(--gold2)}
+  .hero p{color:var(--muted);margin:0 0 18px;max-width:34rem;line-height:1.55}
+  .hero .cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;font-weight:700;
+    text-decoration:none;border:0}
+  .hero img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;
+    object-position:center;background:#0b0a08;border-radius:20px;
+    border:1px solid rgba(201,162,75,.55);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .perks{display:flex;flex-wrap:wrap;gap:8px 22px;border-top:1px solid var(--line);
+    padding-top:14px;padding-bottom:16px;color:var(--muted);font-size:.92rem}
+  .perks b{color:var(--gold2);font-weight:600}
+
+  .tools{position:sticky;top:65px;z-index:30;background:rgba(11,10,8,.94);backdrop-filter:blur(8px);
+    padding:12px 0 10px;border-bottom:1px solid var(--line)}
+  .search{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);
+    border-radius:999px;padding:0 16px}
+  .search input{flex:1;background:none;border:0;color:var(--ink);min-height:46px;outline:none;font-size:1rem}
+  .search input::placeholder{color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--muted);font-weight:600}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#171205}
+
+  section{padding:26px 0 6px}
+  h2{font-family:"Playfair Display",serif;font-size:1.7rem;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(0,0,0,.35);
+    transition:border-color .25s,box-shadow .25s}
+  .card:hover{border-color:rgba(201,162,75,.65);box-shadow:0 16px 38px rgba(0,0,0,.5)}
+  .card .ph{position:relative;background:#0b0a08;aspect-ratio:1/1;overflow:hidden}
+  .card .ph img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .45s ease}
+  .card:hover .ph img{transform:scale(1.035)}
+  .badge{position:absolute;bottom:10px;right:10px;z-index:2;white-space:nowrap;background:rgba(11,10,8,.85);border:1px solid var(--gold);
+    color:var(--gold2);font-size:.7rem;font-weight:700;letter-spacing:.06em;padding:4px 9px;border-radius:999px}
+  .card .body{padding:14px;display:flex;flex-direction:column;gap:3px;flex:1}
+  .card h3{margin:0;font-size:1.02rem;line-height:1.25}
+  .insp{color:var(--muted);font-size:.85rem;font-style:italic}
+  .size{color:var(--muted);font-size:.82rem}
+  .price{margin-top:auto;padding-top:10px;font-size:1.25rem;font-weight:700;color:var(--gold2)}
+  .price small{font-size:.8rem;color:var(--muted);font-weight:500}
+  .add{margin-top:10px;min-height:46px;border:0;border-radius:12px;font-weight:700;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205}
+  .add:active{transform:scale(.98)}
+  .empty{color:var(--muted);padding:34px 0;text-align:center}
+
+  .how{display:grid;gap:12px;padding-bottom:8px}
+  @media(min-width:760px){.how{grid-template-columns:repeat(3,1fr)}}
+  .how div{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .how b{color:var(--gold2);display:block;margin-bottom:6px}
+  .how p{margin:0;color:var(--muted);line-height:1.55;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 40px;color:var(--muted);
+    font-size:.92rem;line-height:1.6}
+  footer .brand{color:var(--ink);margin-bottom:8px}
+
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;
+    transition:opacity .25s;z-index:50}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,100vw);background:var(--bg2);
+    border-left:1px solid var(--line);z-index:60;display:none;flex-direction:column}
+  .drawer.open{display:flex;animation:slidein .28s ease}
+  .drawer.left.open{animation-name:slideinL}
+  @keyframes slidein{from{transform:translateX(102%)}to{transform:none}}
+  @keyframes slideinL{from{transform:translateX(-102%)}to{transform:none}}
+  .drawer.left{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
+  .prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .prow img{width:44px;height:44px;object-fit:cover;background:#0b0a08;border-radius:8px}
+  .prow .pn{flex:1;min-width:0}.prow .pn b{display:block;line-height:1.25}
+  .prow .pn span{color:var(--muted);font-size:.82rem}
+  .prow input[type=number]{width:86px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:10px 8px;min-height:44px}
+  .prow .tog{min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--gold2);font-weight:600;white-space:nowrap}
+  .prow .tog.off{color:#e08a7a;border-color:#5a332a}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}
+  .stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stats b{display:block;font-size:1.35rem;color:var(--gold2)}
+  .stats span{color:var(--muted);font-size:.85rem}
+  .add:disabled{background:#3a3427;color:var(--muted);cursor:not-allowed}
+  .panelbtn{margin-top:14px;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600}
+  .lockbox{max-width:320px;margin:48px auto 0;text-align:center}
+  .lockbox .lockmark{width:58px;height:58px;margin:0 auto 16px;border:1px solid var(--gold);
+    border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--gold2)}
+  .lockbox h3{font-family:"Playfair Display",serif;font-size:1.35rem;margin:0 0 8px}
+  .lockbox p{color:var(--muted);line-height:1.55;margin:0 0 20px;font-size:.95rem}
+  .lockbox input{width:100%;min-height:56px;text-align:center;font-size:1.4rem;letter-spacing:.45em;
+    background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--ink);padding:12px}
+  .lockbox input:focus{outline:2px solid var(--gold);outline-offset:2px}
+  .lockbox .unlock{margin-top:14px;width:100%;min-height:54px;border:0;border-radius:14px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;font-weight:800}
+  .lockbox .unlock:disabled{background:#3a3427;color:var(--muted);cursor:not-allowed}
+  .lockerr{color:#e08a7a;min-height:1.4em;margin-top:12px;font-size:.92rem;font-weight:600}
+  .drawer header{display:flex;align-items:center;gap:10px;padding:16px;border-bottom:1px solid var(--line)}
+  .drawer header h2{font-size:1.3rem;margin:0}
+  .x{margin-left:auto;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font-size:1.1rem}
+  .drawer .scroll{overflow-y:auto;padding:16px;flex:1;
+    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .item img{width:56px;height:56px;object-fit:cover;background:#0b0a08;border-radius:10px}
+  .item .info{flex:1;min-width:0}
+  .item .info b{display:block;line-height:1.3}
+  .item .info span{color:var(--muted);font-size:.85rem}
+  .qty{display:flex;align-items:center;gap:6px;margin-top:8px}
+  .qty button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font-size:1.05rem}
+  .qty output{min-width:26px;text-align:center;font-weight:700}
+  .item .val{font-weight:700;color:var(--gold2);white-space:nowrap}
+  .total{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700;padding:16px 0 4px}
+  .total span:last-child{color:var(--gold2)}
+  .form{margin-top:14px;display:grid;gap:10px}
+  .form label{font-size:.85rem;color:var(--muted);display:grid;gap:6px}
+  .form input,.form select,.form textarea{background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;color:var(--ink);padding:12px;min-height:48px;width:100%}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;
+    color:var(--muted);font-weight:600}
+  .seg button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,162,75,.1)}
+  .send{margin-top:16px;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--green);
+    color:#062b16;font-weight:800;font-size:1.02rem}
+  .copy{margin-top:10px;width:100%;min-height:50px;border-radius:14px;border:1px solid var(--gold);
+    background:transparent;color:var(--gold2);font-weight:700}
+  .hint{color:var(--muted);font-size:.85rem;line-height:1.5;margin-top:12px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:#241e12;border:1px solid var(--gold);color:var(--ink);
+    padding:12px 20px;border-radius:999px;z-index:70;transition:transform .3s;font-weight:600;
+    max-width:92vw;text-align:center;visibility:hidden}
+  .toast.show{transform:translate(-50%,0);visibility:visible}
+  @media(max-width:640px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:26px}
+    .hero img{order:-1}
+    .tools{top:63px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><small>Franquia · Tatuí/SP</small>Moments Paris</div>
+    <button class="cartbtn" id="openCart" aria-label="Abrir sacola">
+      Sacola <span class="n" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Perfume de grife,<br><em>preço que cabe no bolso.</em></h1>
+      <p>Fragrâncias inspiradas nas grifes mais desejadas do mundo e criações exclusivas
+         premiadas da Moments Paris. Monte seu pedido aqui e finalize no WhatsApp.</p>
+      <a class="cta" href="#catalogo">Ver o catálogo</a>
+    </div>
+    <img src=window.__IMG[0] alt="412 Elite Black Moments Paris — arte premium preto e dourado">
+  </div>
+  <div class="wrap perks">
+    <span><b>15 ml por R$ 45</b></span>
+    <span>Catálogo completo: <b>309 produtos</b></span>
+    <span>Entrega em <b>Tatuí e região</b></span>
+    <span>Pagamento no <b>Pix, cartão ou dinheiro</b></span>
+    <span>Pedido direto no <b>WhatsApp</b></span>
+  </div>
+</div>
+
+<div class="tools">
+  <div class="wrap">
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="Buscar produto ou grife de inspiração…" aria-label="Buscar produto">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+  </div>
+</div>
+
+<main class="wrap" id="catalogo">
+  <section>
+    <h2>Catálogo</h2>
+    <p class="sub" id="catSub">Todos os produtos dos catálogos Moments Paris e Crystallini, com artes premium no padrão preto e dourado da Moments Paris. Toque em “Adicionar” e finalize na sacola.</p>
+    <div class="grid" id="grid"></div>
+    <button class="copy" id="moreBtn" hidden>Ver mais produtos</button>
+    <p class="empty" id="empty" hidden>Nenhum perfume encontrado com esse nome. Tente outra busca.</p>
+  </section>
+
+  <section>
+    <h2>Como pedir</h2>
+    <p class="sub">Sem cadastro, sem complicação.</p>
+    <div class="how">
+      <div><b>1 · Escolha os perfumes</b><p>Navegue pelo catálogo, use a busca pela grife que você ama e adicione na sacola.</p></div>
+      <div><b>2 · Preencha seus dados</b><p>Nome, entrega ou retirada em Tatuí e forma de pagamento — direto na sacola.</p></div>
+      <div><b>3 · Envie no WhatsApp</b><p>O pedido chega prontinho na conversa. É só confirmar e aguardar a entrega.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><small>Franquia · Tatuí/SP</small>Moments Paris</div>
+    <p>Perfumes inspirados nas grifes e criações exclusivas Moments Paris.<br>
+    Instagram: @alisson.perfumes.moments_paris · WhatsApp: (19) 98719-5282 · Entrega em Tatuí e região.</p>
+    <button class="panelbtn" id="openPanel">Painel da loja · acesso restrito</button>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola e finalização do pedido">
+  <header>
+    <h2>Sua sacola</h2>
+    <button class="x" id="closeCart" aria-label="Fechar sacola">✕</button>
+  </header>
+  <div class="scroll">
+    <div id="items"></div>
+    <p class="empty" id="cartEmpty">Sua sacola está vazia.<br>Escolha um perfume no catálogo.</p>
+    <div id="checkout" hidden>
+      <div class="total"><span>Total</span><span id="totalVal">R$ 0,00</span></div>
+      <form class="form" id="form">
+        <label>Seu nome
+          <input id="fName" autocomplete="name" placeholder="Como podemos te chamar?">
+        </label>
+        <div class="seg" role="group" aria-label="Entrega ou retirada">
+          <button type="button" id="segEntrega" class="on">Entrega</button>
+          <button type="button" id="segRetirada">Retirada</button>
+        </div>
+        <label id="addrLabel">Endereço de entrega
+          <input id="fAddr" autocomplete="street-address" placeholder="Rua, número, bairro, cidade">
+        </label>
+        <label>Forma de pagamento
+          <select id="fPay">
+            <option>Pix</option><option>Cartão</option><option>Dinheiro</option>
+          </select>
+        </label>
+        <label>Observações (opcional)
+          <textarea id="fObs" rows="2" placeholder="Ponto de referência, troco, horário…"></textarea>
+        </label>
+      </form>
+      <button class="send" id="sendWhats">Enviar pedido no WhatsApp</button>
+      <button class="copy" id="copyOrder">Copiar pedido</button>
+      <p class="hint">Ao enviar, o WhatsApp abre direto na conversa da loja com o pedido já escrito —
+        é só apertar enviar. Se preferir, copie o pedido e cole onde quiser.</p>
+    </div>
+  </div>
+</aside>
+
+
+<aside class="drawer left" id="panel" aria-label="Painel da loja">
+  <header>
+    <h2>Painel da loja</h2>
+    <button class="x" id="closePanel" aria-label="Fechar painel">✕</button>
+  </header>
+  <div class="scroll">
+    <form class="lockbox" id="panelLock">
+      <div class="lockmark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </div>
+      <h3>Área do lojista</h3>
+      <p>Este painel é só para o dono da loja. Digite sua senha para mexer em preços e estoque.</p>
+      <input id="panelPin" type="password" autocomplete="current-password"
+             maxlength="32" placeholder="Sua senha" aria-label="Senha do painel da loja">
+      <button class="unlock" id="unlockPanel" type="submit">Entrar no painel</button>
+      <div class="lockerr" id="lockErr" role="alert"></div>
+    </form>
+    <div id="panelContent" hidden>
+    <div class="stats">
+      <div><b id="statProducts">0</b><span>produtos no catálogo</span></div>
+      <div><b id="statOff">0</b><span>esgotados agora</span></div>
+    </div>
+    <p class="hint">Ajuste preço e disponibilidade e a vitrine muda na hora.
+      Os ajustes valem nesta sessão — para deixar fixo na loja, copie o resumo e mande pra gente atualizar.</p>
+    <label class="search" style="margin-bottom:12px"><span aria-hidden="true">⌕</span><input id="panelSearch" type="search" placeholder="Buscar no painel…" aria-label="Buscar no painel"></label>
+    <div id="panelRows"></div>
+    <button class="copy" id="copyCatalog">Copiar resumo do catálogo</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="imgs/0.js"></script><script src="imgs/1.js"></script><script src="imgs/2.js"></script><script src="imgs/3.js"></script><script src="imgs/4.js"></script><script>
+var PRODUCTS = [{"id":"412-elite-black-15-ml","name":"412 Elite Black","size":"15 ml","price":45,"cat":"masc p15","badge":"Mais vendido","img":window.__IMG[1],"insp":"Inspirado no 212 VIP Black"},{"id":"verus-15-ml","name":"Verus","size":"15 ml","price":45,"cat":"masc p15","badge":"Premiado 2026","img":window.__IMG[2],"insp":"Criação exclusiva Moments Paris"},{"id":"venerata-15-ml","name":"Venerata","size":"15 ml","price":45,"cat":"fem p15","badge":"Premiado 2026","img":window.__IMG[3],"insp":"Criação exclusiva Moments Paris"},{"id":"luxuosa-15-ml","name":"Luxuosa","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[4],"insp":"Inspirado no La Nuit"},{"id":"robot-man-15-ml","name":"Robot Man","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[5],"insp":"Inspirado no Phantom"},{"id":"comander-15-ml","name":"Comander","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[6],"insp":"Inspirado no Invictus"},{"id":"comander-victory-15-ml","name":"Comander Victory","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[7],"insp":"Inspirado no Invictus Victory"},{"id":"glamourosa-15-ml","name":"Glamourosa","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[8],"insp":"Inspirado no Scandal"},{"id":"glamour-15-ml","name":"Glamour","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[9],"insp":"Inspirado no Fame"},{"id":"selvagem-15-ml","name":"Selvagem","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[10],"insp":"Inspirado no Sauvage"},{"id":"silvestre-intense-15-ml","name":"Silvestre Intense","size":"15 ml","price":45,"cat":"masc p15","badge":"Campeão amadeirado","img":window.__IMG[11],"insp":"Inspirado no Silver Scent"},{"id":"blue-homme-15-ml","name":"Blue Homme","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[12],"insp":"Inspirado no Bleu de Chanel"},{"id":"verus-75-ml","name":"Verus","size":"75 ml","price":235,"cat":"masc p100","badge":"75 ml · Premiado","img":window.__IMG[13],"insp":"Criação exclusiva Moments Paris"},{"id":"venerata-75-ml","name":"Venerata","size":"75 ml","price":235,"cat":"fem p100","badge":"75 ml · Premiado","img":window.__IMG[14],"insp":"Criação exclusiva Moments Paris"},{"id":"kit-feminino-3-perfumes-3-15-ml","name":"Kit Feminino 3 Perfumes","size":"3 × 15 ml","price":135,"cat":"fem kit","badge":"Kit","img":window.__IMG[15],"insp":"Luxuosa + Glamourosa + Glamour"},{"id":"kit-masculino-3-perfumes-3-15-ml","name":"Kit Masculino 3 Perfumes","size":"3 × 15 ml","price":135,"cat":"masc kit","badge":"Kit","img":window.__IMG[16],"insp":"412 Elite Black + Silvestre + Blue Homme"},{"id":"412-sexy-woman-15-ml","name":"412 Sexy Woman","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[17],"insp":"Inspirado no 212 Sexy"},{"id":"fantastica-15-ml","name":"Fantástica","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[18],"insp":"Inspirado no Fantasy"},{"id":"lady-fabulosa-15-ml","name":"Lady Fabulosa","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[19],"insp":"Perfume feminino"},{"id":"khloe-15-ml","name":"Khloê","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[20],"insp":"Inspirado no Chloé"},{"id":"best-girl-velvet-15-ml","name":"Best Girl Velvet","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[21],"insp":"Inspirado no Very Good Girl"},{"id":"blue-girls-15-ml","name":"Blue Girls","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[22],"insp":"Perfume feminino"},{"id":"livre-15-ml","name":"Livre","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[23],"insp":"Inspirado no Libre"},{"id":"celina-woman-15-ml","name":"Celina Woman","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[24],"insp":"Inspirado no Delina"},{"id":"olimpica-girl-15-ml","name":"Olimpica Girl","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[25],"insp":"Inspirado no Olympéa"},{"id":"la-bella-woman-15-ml","name":"La Bella Woman","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[26],"insp":"Inspirado no La Vie Est Belle"},{"id":"coco-paris-15-ml","name":"Coco Paris","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[27],"insp":"Inspirado no Coco Mademoiselle"},{"id":"412-rose-15-ml","name":"412 Rose","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[28],"insp":"Inspirado no 212 VIP Rosé"},{"id":"best-girl-15-ml","name":"Best Girl","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[29],"insp":"Inspirado no Good Girl"},{"id":"412-vip-woman-15-ml","name":"412 VIP Woman","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[30],"insp":"Inspirado no 212 VIP"},{"id":"love-red-15-ml","name":"Love Red","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[31],"insp":"Perfume feminino"},{"id":"baraccat-15-ml","name":"Baraccat","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[32],"insp":"Inspirado no Baccarat Rouge"},{"id":"mily-15-ml","name":"Mily","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[33],"insp":"Inspirado no Lily"},{"id":"cherry-woman-15-ml","name":"Cherry Woman","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[34],"insp":"Inspirado no Cherry"},{"id":"delune-15-ml","name":"Delune","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[35],"insp":"Criação exclusiva Moments Paris"},{"id":"dualite-15-ml","name":"Dualite","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[36],"insp":"Perfume feminino"},{"id":"alina-royal-15-ml","name":"Alina Royal","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[37],"insp":"Perfume feminino"},{"id":"adoratto-15-ml","name":"Adoratto","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[38],"insp":"Perfume feminino"},{"id":"la-yali-15-ml","name":"La Yali","size":"15 ml","price":45,"cat":"fem p15","img":window.__IMG[39],"insp":"Inspirado no Fakhar Rosé"},{"id":"leather-15-ml","name":"Leather","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[40],"insp":"Perfume masculino"},{"id":"divine-15-ml","name":"Divine","size":"15 ml","price":45,"cat":"masc p15 uni","img":window.__IMG[41],"insp":"Inspirado no Erba Pura"},{"id":"amber-monarch-15-ml","name":"Amber Monarch","size":"15 ml","price":45,"cat":"masc p15 uni","img":window.__IMG[42],"insp":"Inspirado no Royal Amber"},{"id":"sheikh-s-secret-15-ml","name":"Sheikh's Secret","size":"15 ml","price":45,"cat":"masc p15 uni","img":window.__IMG[43],"insp":"Inspirado no Althair"},{"id":"titan-black-15-ml","name":"Titan Black","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[44],"insp":"Perfume masculino"},{"id":"goodblack-15-ml","name":"GoodBlack","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[45],"insp":"Inspirado no Malbec"},{"id":"aquatic-blue-15-ml","name":"Aquatic Blue","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[46],"insp":"Perfume masculino"},{"id":"412-top-men-15-ml","name":"412 Top Men","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[47],"insp":"Inspirado no 212 VIP Men"},{"id":"412-homem-15-ml","name":"412 Homem","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[48],"insp":"Inspirado no 212 Men"},{"id":"canibal-15-ml","name":"Canibal","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[49],"insp":"Inspirado no Animale"},{"id":"aquatic-green-15-ml","name":"Aquatic Green","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[50],"insp":"Perfume masculino"},{"id":"black-car-15-ml","name":"Black Car","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[51],"insp":"Perfume masculino"},{"id":"rustic-homme-15-ml","name":"Rustic Homme","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[52],"insp":"Perfume masculino"},{"id":"acqua-boy-15-ml","name":"Acqua Boy","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[53],"insp":"Perfume masculino"},{"id":"duchefe-15-ml","name":"DuChefe","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[54],"insp":"Perfume masculino"},{"id":"milionere-15-ml","name":"Milionere","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[55],"insp":"Inspirado no 1 Million"},{"id":"x-plore-legend-15-ml","name":"X-Plore Legend","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[56],"insp":"Perfume masculino"},{"id":"rebel-boy-15-ml","name":"Rebel Boy","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[57],"insp":"Perfume masculino"},{"id":"hayal-15-ml","name":"Hayal","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[58],"insp":"Criação exclusiva Moments Paris"},{"id":"zaki-gold-15-ml","name":"Zaki Gold","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[59],"insp":"Perfume masculino"},{"id":"be-myself-15-ml","name":"Be Myself","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[60],"insp":"Perfume masculino"},{"id":"y-not-15-ml","name":"Y-Not","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[61],"insp":"Perfume masculino"},{"id":"creedence-15-ml","name":"Creedence","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[62],"insp":"Perfume masculino"},{"id":"asyd-15-ml","name":"Asyd","size":"15 ml","price":45,"cat":"masc p15","img":window.__IMG[63],"insp":"Inspirado no Asad"},{"id":"best-girl-velvet-100-ml","name":"Best Girl Velvet","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[64],"insp":"Inspirado no Very Good Girl"},{"id":"412-sexy-woman-100-ml","name":"412 Sexy Woman","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[65],"insp":"Inspirado no 212 Sexy"},{"id":"olimpica-girl-100-ml","name":"Olimpica Girl","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[66],"insp":"Inspirado no Olympéa"},{"id":"mily-100-ml","name":"Mily","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[67],"insp":"Inspirado no Lily"},{"id":"fantastica-100-ml","name":"Fantástica","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[68],"insp":"Inspirado no Fantasy"},{"id":"la-bella-woman-100-ml","name":"La Bella Woman","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[69],"insp":"Inspirado no La Vie Est Belle"},{"id":"glamourosa-100-ml","name":"Glamourosa","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[70],"insp":"Inspirado no Scandal"},{"id":"celina-woman-100-ml","name":"Celina Woman","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[71],"insp":"Inspirado no Delina"},{"id":"coco-paris-100-ml","name":"Coco Paris","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[72],"insp":"Inspirado no Coco Mademoiselle"},{"id":"cherry-woman-100-ml","name":"Cherry Woman","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[73],"insp":"Inspirado no Cherry"},{"id":"412-rose-100-ml","name":"412 Rose","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[74],"insp":"Inspirado no 212 VIP Rosé"},{"id":"best-girl-100-ml","name":"Best Girl","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[75],"insp":"Inspirado no Good Girl"},{"id":"baraccat-100-ml","name":"Baraccat","size":"100 ml","price":235,"cat":"fem uni p100","img":window.__IMG[76],"insp":"Inspirado no Baccarat Rouge"},{"id":"asyd-100-ml","name":"Asyd","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[77],"insp":"Inspirado no Asad"},{"id":"la-yali-100-ml","name":"La Yali","size":"100 ml","price":235,"cat":"fem p100","img":window.__IMG[78],"insp":"Inspirado no Fakhar Rosé"},{"id":"412-elite-black-100-ml","name":"412 Elite Black","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[79],"insp":"Inspirado no 212 VIP Black"},{"id":"silvestre-intense-100-ml","name":"Silvestre Intense","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[80],"insp":"Inspirado no Silver Scent"},{"id":"amber-monarch-100-ml","name":"Amber Monarch","size":"100 ml","price":235,"cat":"masc uni p100","img":window.__IMG[81],"insp":"Inspirado no Royal Amber"},{"id":"divine-100-ml","name":"Divine","size":"100 ml","price":235,"cat":"masc uni p100","img":window.__IMG[82],"insp":"Inspirado no Erba Pura"},{"id":"sheikh-s-secret-100-ml","name":"Sheikh's Secret","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[83],"insp":"Inspirado no Althair"},{"id":"412-top-men-100-ml","name":"412 Top Men","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[84],"insp":"Inspirado no 212 VIP Men"},{"id":"milionere-100-ml","name":"Milionere","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[85],"insp":"Inspirado no 1 Million"},{"id":"canibal-100-ml","name":"Canibal","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[86],"insp":"Inspirado no Animale"},{"id":"412-homem-100-ml","name":"412 Homem","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[87],"insp":"Inspirado no 212 Men"},{"id":"goodblack-100-ml","name":"GoodBlack","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[88],"insp":"Inspirado no Malbec"},{"id":"comander-victory-100-ml","name":"Comander Victory","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[89],"insp":"Inspirado no Invictus Victory"},{"id":"selvagem-100-ml","name":"Selvagem","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[90],"insp":"Inspirado no Sauvage"},{"id":"comander-100-ml","name":"Comander","size":"100 ml","price":235,"cat":"masc p100","img":window.__IMG[91],"insp":"Inspirado no Invictus"},{"id":"delune-100-ml","name":"Delune","size":"100 ml","price":280,"cat":"fem p100","badge":"Finalista 2026","img":window.__IMG[92],"insp":"Criação exclusiva Moments Paris"},{"id":"hayal-100-ml","name":"Hayal","size":"100 ml","price":290,"cat":"masc p100","badge":"Finalista 2026","img":window.__IMG[93],"insp":"Criação exclusiva Moments Paris"},{"id":"locao-perfumada-coco-bliss-200-g","name":"Loção Perfumada Coco Bliss","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[94],"insp":"Loção corporal perfumada"},{"id":"locao-perfumada-sensual-serenity-200-g","name":"Loção Perfumada Sensual Serenity","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[95],"insp":"Loção corporal perfumada"},{"id":"locao-perfumada-sexy-spell-200-g","name":"Loção Perfumada Sexy Spell","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[96],"insp":"Loção corporal perfumada"},{"id":"locao-perfumada-velvet-sensation-200-g","name":"Loção Perfumada Velvet Sensation","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[97],"insp":"Loção corporal perfumada"},{"id":"locao-corporal-best-girl-200-g","name":"Loção Corporal Best Girl","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[98],"insp":"Loção corporal perfumada"},{"id":"locao-corporal-412-rose-200-g","name":"Loção Corporal 412 Rose","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[99],"insp":"Loção corporal perfumada"},{"id":"locao-corporal-glamourosa-200-g","name":"Loção Corporal Glamourosa","size":"200 g","price":59.8,"cat":"fem corpo","img":window.__IMG[100],"insp":"Loção corporal perfumada"},{"id":"locao-corporal-la-bella-200-g","name":"Loção Corporal La Bella","size":"200 g","price":59.8,"cat":"corpo","img":window.__IMG[101],"insp":"Loção corporal perfumada"},{"id":"locao-corporal-baraccat-200-g","name":"Loção Corporal Baraccat","size":"200 g","price":59.8,"cat":"corpo","img":window.__IMG[102],"insp":"Loção corporal perfumada"},{"id":"locao-corporal-milionere-200-g","name":"Loção Corporal Milionere","size":"200 g","price":59.8,"cat":"corpo","img":window.__IMG[103],"insp":"Loção corporal perfumada"},{"id":"body-hair-mist-sexy-spell-120-ml","name":"Body & Hair Mist Sexy Spell","size":"120 ml","price":60,"cat":"fem corpo","img":window.__IMG[104],"insp":"Body & hair mist"},{"id":"body-hair-mist-coco-bliss-120-ml","name":"Body & Hair Mist Coco Bliss","size":"120 ml","price":60,"cat":"fem corpo","img":window.__IMG[105],"insp":"Body & hair mist"},{"id":"body-hair-mist-sensual-serenity-120-ml","name":"Body & Hair Mist Sensual Serenity","size":"120 ml","price":60,"cat":"fem corpo","img":window.__IMG[106],"insp":"Body & hair mist"},{"id":"body-hair-mist-velvet-sensation-120-ml","name":"Body & Hair Mist Velvet Sensation","size":"120 ml","price":60,"cat":"fem corpo","img":window.__IMG[107],"insp":"Body & hair mist"},{"id":"body-hair-mist-delirio-120-ml","name":"Body & Hair Mist Delírio","size":"120 ml","price":60,"cat":"fem corpo","img":window.__IMG[108],"insp":"Body & hair mist"},{"id":"body-hair-mist-astro-vibe-120-ml","name":"Body & Hair Mist Astro Vibe","size":"120 ml","price":69.9,"cat":"corpo","img":window.__IMG[109],"insp":"Linha Astro teen"},{"id":"body-hair-mist-astro-boy-120-ml","name":"Body & Hair Mist Astro Boy","size":"120 ml","price":69.9,"cat":"corpo","img":window.__IMG[110],"insp":"Linha Astro teen"},{"id":"body-hair-mist-astro-girl-120-ml","name":"Body & Hair Mist Astro Girl","size":"120 ml","price":69.9,"cat":"corpo","img":window.__IMG[111],"insp":"Linha Astro teen"},{"id":"oleo-bifasico-412-rose-220-ml","name":"Óleo Bifásico 412 Rose","size":"220 ml","price":99.9,"cat":"fem corpo","img":window.__IMG[112],"insp":"Óleo bifásico corporal"},{"id":"oleo-bifasico-best-girl-220-ml","name":"Óleo Bifásico Best Girl","size":"220 ml","price":99.9,"cat":"fem corpo","img":window.__IMG[113],"insp":"Óleo bifásico corporal"},{"id":"oleo-bifasico-baraccat-220-ml","name":"Óleo Bifásico Baraccat","size":"220 ml","price":99.9,"cat":"fem corpo","img":window.__IMG[114],"insp":"Óleo bifásico corporal"},{"id":"oleo-bifasico-glamourosa-220-ml","name":"Óleo Bifásico Glamourosa","size":"220 ml","price":99.9,"cat":"fem corpo","img":window.__IMG[115],"insp":"Óleo bifásico corporal"},{"id":"oleo-bifasico-mily-220-ml","name":"Óleo Bifásico Mily","size":"220 ml","price":99.9,"cat":"fem corpo","img":window.__IMG[116],"insp":"Óleo bifásico corporal"},{"id":"oleo-essencial-wild-orange-energy-10-ml","name":"Óleo Essencial Wild Orange Energy","size":"10 ml","price":249.78,"cat":"corpo bem","img":window.__IMG[117],"insp":"Óleo essencial"},{"id":"oleo-essencial-peppermint-breath-10-ml","name":"Óleo Essencial Peppermint Breath","size":"10 ml","price":249.78,"cat":"corpo bem","img":window.__IMG[118],"insp":"Óleo essencial"},{"id":"oleo-essencial-lavander-relax-10-ml","name":"Óleo Essencial Lavander Relax","size":"10 ml","price":249.78,"cat":"corpo bem","img":window.__IMG[119],"insp":"Óleo essencial"},{"id":"oleo-de-girassol-ozonizado-20-ml","name":"Óleo de Girassol Ozonizado","size":"20 ml","price":75,"cat":"corpo bem","img":window.__IMG[120],"insp":"Óleo ozonizado"},{"id":"desodorante-roll-on-moments-60-ml","name":"Desodorante Roll-on Moments","size":"60 ml","price":39.98,"cat":"corpo","img":window.__IMG[121],"insp":"Proteção 24h"},{"id":"controle-absoluto-shampoo-1-l","name":"Controle Absoluto Shampoo","size":"1 L","price":240,"cat":"cabelo","img":window.__IMG[122],"insp":"Linha Chanceller profissional"},{"id":"controle-absoluto-alinhamento-1-l","name":"Controle Absoluto Alinhamento","size":"1 L","price":340,"cat":"cabelo","img":window.__IMG[123],"insp":"Linha Chanceller profissional"},{"id":"dtx-carbono-mascara-1-kg","name":"DTX Carbono Máscara","size":"1 kg","price":240,"cat":"cabelo","img":window.__IMG[124],"insp":"Reconstrução capilar"},{"id":"zera-purific-shampoo-1-l","name":"Zera Purific Shampoo","size":"1 L","price":240,"cat":"cabelo","img":window.__IMG[125],"insp":"Detox capilar"},{"id":"fios-hidratados-shampoo-2-5-l","name":"Fios Hidratados Shampoo","size":"2,5 L","price":220,"cat":"cabelo","img":window.__IMG[126],"insp":"Kit fios hidratados"},{"id":"fios-hidratados-condicionador-2-5-l","name":"Fios Hidratados Condicionador","size":"2,5 L","price":220,"cat":"cabelo","img":window.__IMG[127],"insp":"Kit fios hidratados"},{"id":"glow-guard-bb-cream-11x1-240-ml","name":"Glow Guard BB Cream 11x1","size":"240 ml","price":95,"cat":"cabelo","img":window.__IMG[128],"insp":"Leave-in"},{"id":"glow-guard-shampoo-300-ml","name":"Glow Guard Shampoo","size":"300 ml","price":79.98,"cat":"cabelo","img":window.__IMG[129],"insp":"Linha Glow Guard"},{"id":"glow-guard-condicionador-300-ml","name":"Glow Guard Condicionador","size":"300 ml","price":99.98,"cat":"cabelo","img":window.__IMG[130],"insp":"Linha Glow Guard"},{"id":"bigmask-pos-progressiva-shampoo-300-ml","name":"Bigmask Pós Progressiva Shampoo","size":"300 ml","price":79.9,"cat":"cabelo","img":window.__IMG[131],"insp":"Pós-química"},{"id":"bigmask-pos-progressiva-mascara-250-g","name":"Bigmask Pós Progressiva Máscara","size":"250 g","price":70,"cat":"cabelo","img":window.__IMG[132],"insp":"Pós-química"},{"id":"bigmask-shampoo-hidratante-300-ml","name":"Bigmask Shampoo Hidratante","size":"300 ml","price":79.9,"cat":"cabelo","img":window.__IMG[133],"insp":"Kit bigmask"},{"id":"bigmask-mascara-hidratante-250-g","name":"Bigmask Máscara Hidratante","size":"250 g","price":70,"cat":"cabelo","img":window.__IMG[134],"insp":"Kit bigmask"},{"id":"honey-mask-500-g","name":"Honey Mask","size":"500 g","price":119.98,"cat":"cabelo","img":window.__IMG[135],"insp":"Máscara capilar biotecnológica"},{"id":"bigmask-platinum-500-g","name":"Bigmask Platinum","size":"500 g","price":131.4,"cat":"cabelo","img":window.__IMG[136],"insp":"Máscara matizadora"},{"id":"bigmask-marsala-500-g","name":"Bigmask Marsala","size":"500 g","price":131.4,"cat":"cabelo","img":window.__IMG[137],"insp":"Máscara matizadora"},{"id":"sos-repair-spray-capilar-500-ml","name":"SOS Repair Spray Capilar","size":"500 ml","price":110,"cat":"cabelo","img":window.__IMG[138],"insp":"Reconstrutor 6 em 1"},{"id":"ox-05-vol-900-ml","name":"OX 05 Vol","size":"900 ml","price":90,"cat":"cabelo","img":window.__IMG[139],"insp":"Oxidante Chanceller"},{"id":"ox-10-vol-900-ml","name":"OX 10 Vol","size":"900 ml","price":90,"cat":"cabelo","img":window.__IMG[140],"insp":"Oxidante Chanceller"},{"id":"ox-20-vol-900-ml","name":"OX 20 Vol","size":"900 ml","price":90,"cat":"cabelo","img":window.__IMG[141],"insp":"Oxidante Chanceller"},{"id":"ox-30-vol-900-ml","name":"OX 30 Vol","size":"900 ml","price":90,"cat":"cabelo","img":window.__IMG[142],"insp":"Oxidante Chanceller"},{"id":"ox-40-vol-900-ml","name":"OX 40 Vol","size":"900 ml","price":90,"cat":"cabelo","img":window.__IMG[143],"insp":"Oxidante Chanceller"},{"id":"capilgrow-kit-antiqueda-kit","name":"CapilGrow Kit Antiqueda","size":"kit","price":220,"cat":"cabelo","img":window.__IMG[144],"insp":"Shampoo 300 ml + loção tônica 100 ml"},{"id":"blond-super-color-500-g","name":"Blond Super Color","size":"500 g","price":239.9,"cat":"cabelo","img":window.__IMG[145],"insp":"Pó descolorante"},{"id":"mask-mascara-hidratante-pote","name":"Mask Máscara Hidratante","size":"pote","price":110,"cat":"cabelo","img":window.__IMG[146],"insp":"Efeito teia"},{"id":"supreme-elixir-60-ml","name":"Supreme Elixir","size":"60 ml","price":146.62,"cat":"cabelo","img":window.__IMG[147],"insp":"Sinergia de 12 óleos"},{"id":"magic-liquid-60-ml","name":"Magic Liquid","size":"60 ml","price":108.58,"cat":"cabelo","img":window.__IMG[148],"insp":"Máscara líquida"},{"id":"platinum-shampoo-300-ml","name":"Platinum Shampoo","size":"300 ml","price":162.9,"cat":"cabelo","img":window.__IMG[149],"insp":"Moments Platinum"},{"id":"platinum-mascara-300-ml","name":"Platinum Máscara","size":"300 ml","price":162.9,"cat":"cabelo","img":window.__IMG[150],"insp":"Moments Platinum"},{"id":"nutraceutico-az-60-capsulas","name":"Nutracêutico AZ+","size":"60 cápsulas","price":99.96,"cat":"bem","img":window.__IMG[151],"insp":"Suplemento vitamínico"},{"id":"nutraceutico-omega-3-60-capsulas","name":"Nutracêutico Ômega 3","size":"60 cápsulas","price":179,"cat":"bem","img":window.__IMG[152],"insp":"EPA 540 mg · DHA 360 mg"},{"id":"nutraceutico-cabelo-pele-unhas-60-capsulas","name":"Nutracêutico Cabelo, Pele & Unhas","size":"60 cápsulas","price":99.96,"cat":"bem","img":window.__IMG[153],"insp":"Suplemento vitamínico"},{"id":"oz3vive-60-capsulas","name":"Oz3Vive","size":"60 cápsulas","price":149,"cat":"bem","img":window.__IMG[154],"insp":"Suplemento alimentar"},{"id":"aromatizante-para-carro-black-unidade","name":"Aromatizante para Carro Black","size":"unidade","price":20,"cat":"corpo","img":window.__IMG[155],"insp":"Aromatizante para carros"},{"id":"aromatizante-para-carro-carro-novo-unidade","name":"Aromatizante para Carro Carro Novo","size":"unidade","price":20,"cat":"corpo","img":window.__IMG[156],"insp":"Aromatizante para carros"},{"id":"aromatizante-para-carro-vanilla-unidade","name":"Aromatizante para Carro Vanilla","size":"unidade","price":20,"cat":"corpo","img":window.__IMG[157],"insp":"Aromatizante para carros"},{"id":"pack-aromatizantes-24-unidades-pack-24-un","name":"Pack Aromatizantes 24 unidades","size":"pack 24 un","price":480,"cat":"corpo kit","img":window.__IMG[158],"insp":"Black, Carro Novo e Vanilla"},{"id":"pulseira-moments-preta-grafite-unissex","name":"Pulseira Moments Preta Grafite","size":"unissex","price":800,"cat":"bem","img":window.__IMG[159],"insp":"Infravermelho longo · tamanho ajustável"},{"id":"pulseira-moments-preta-dourada-unissex","name":"Pulseira Moments Preta Dourada","size":"unissex","price":800,"cat":"bem","img":window.__IMG[160],"insp":"Infravermelho longo · tamanho ajustável"},{"id":"batom-liquido-rose-imperial-unidade","name":"Batom Líquido Rosé Imperial","size":"unidade","price":110,"cat":"fem make","img":window.__IMG[161],"insp":"Batom líquido"},{"id":"batom-liquido-fatal-red-unidade","name":"Batom Líquido Fatal Red","size":"unidade","price":110,"cat":"fem make","img":window.__IMG[162],"insp":"Batom líquido"},{"id":"batom-liquido-mocha-soft-unidade","name":"Batom Líquido Mocha Soft","size":"unidade","price":110,"cat":"fem make","img":window.__IMG[163],"insp":"Batom líquido"},{"id":"mascara-de-cilios-moments-unidade","name":"Máscara de Cílios Moments","size":"unidade","price":120,"cat":"fem make","img":window.__IMG[164],"insp":"Ultra definição"},{"id":"lip-oil-moments-unidade","name":"Lip Oil Moments","size":"unidade","price":100,"cat":"fem make","img":window.__IMG[165],"insp":"Brilho e hidratação"},{"id":"nobel-leather-100-ml","name":"Nobel Leather","size":"100 ml","price":189,"cat":"masc p100","img":window.__IMG[166],"insp":"Deo colônia · couro amadeirado · Crystallini"},{"id":"nobel-leather-30-ml","name":"Nobel Leather","size":"30 ml","price":69.9,"cat":"masc p30","img":window.__IMG[167],"insp":"Deo colônia · couro amadeirado · Crystallini"},{"id":"zzius-pour-homme-100-ml","name":"Zzius Pour Homme","size":"100 ml","price":165,"cat":"masc p100","img":window.__IMG[168],"insp":"Deo colônia · amadeirado aromático · Crystallini"},{"id":"zzius-pour-homme-30-ml","name":"Zzius Pour Homme","size":"30 ml","price":69.9,"cat":"masc p30","img":window.__IMG[169],"insp":"Deo colônia · amadeirado aromático · Crystallini"},{"id":"crystallini-legend-100-ml","name":"Crystallini Legend","size":"100 ml","price":169,"cat":"masc p100","img":window.__IMG[170],"insp":"Deo colônia · aromático sofisticado · Crystallini"},{"id":"crystallini-legend-30-ml","name":"Crystallini Legend","size":"30 ml","price":69.9,"cat":"masc p30","img":window.__IMG[171],"insp":"Deo colônia · aromático sofisticado · Crystallini"},{"id":"aromes-homme-100-ml","name":"Arômes Homme","size":"100 ml","price":179,"cat":"masc p100","img":window.__IMG[172],"insp":"Deo colônia · aromático fougère · Crystallini"},{"id":"aromes-homme-30-ml","name":"Arômes Homme","size":"30 ml","price":69.9,"cat":"masc p30","img":window.__IMG[173],"insp":"Deo colônia · aromático fougère · Crystallini"},{"id":"new-black-100-ml","name":"New Black","size":"100 ml","price":179,"cat":"masc p100","img":window.__IMG[174],"insp":"Deo colônia · fougère ambarado · Crystallini"},{"id":"new-black-30-ml","name":"New Black","size":"30 ml","price":69.9,"cat":"masc p30","img":window.__IMG[175],"insp":"Deo colônia · fougère ambarado · Crystallini"},{"id":"eddy-j-bros-100-ml","name":"Eddy J. Bros","size":"100 ml","price":159.9,"cat":"masc p100","img":window.__IMG[176],"insp":"Eau de toilette · cítrico amadeirado · Crystallini"},{"id":"eddy-j-bros-30-ml","name":"Eddy J. Bros","size":"30 ml","price":69.9,"cat":"masc p30","img":window.__IMG[177],"insp":"Eau de toilette · cítrico amadeirado · Crystallini"},{"id":"crystal-adore-100-ml","name":"Crystal Adore","size":"100 ml","price":199,"cat":"fem p100","img":window.__IMG[178],"insp":"Deo colônia · floral sofisticado · Crystallini"},{"id":"crystal-adore-30-ml","name":"Crystal Adore","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[179],"insp":"Deo colônia · floral sofisticado · Crystallini"},{"id":"crystal-rouge-100-ml","name":"Crystal Rouge","size":"100 ml","price":179,"cat":"fem p100","img":window.__IMG[180],"insp":"Deo colônia · oriental sensual · Crystallini"},{"id":"crystal-rouge-30-ml","name":"Crystal Rouge","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[181],"insp":"Deo colônia · oriental sensual · Crystallini"},{"id":"luxury-crystallini-100-ml","name":"Luxury Crystallini","size":"100 ml","price":239,"cat":"fem p100","img":window.__IMG[182],"insp":"Deo colônia · oriental floral · Crystallini"},{"id":"luxury-crystallini-30-ml","name":"Luxury Crystallini","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[183],"insp":"Deo colônia · oriental floral · Crystallini"},{"id":"aromes-femme-100-ml","name":"Arômes Femme","size":"100 ml","price":159,"cat":"fem p100","img":window.__IMG[184],"insp":"Deo colônia · floral frutado · Crystallini"},{"id":"aromes-femme-30-ml","name":"Arômes Femme","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[185],"insp":"Deo colônia · floral frutado · Crystallini"},{"id":"sensacion-by-crystallini-100-ml","name":"Sensación by Crystallini","size":"100 ml","price":189,"cat":"fem p100","img":window.__IMG[186],"insp":"Deo colônia · floral branco · Crystallini"},{"id":"sensacion-by-crystallini-30-ml","name":"Sensación by Crystallini","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[187],"insp":"Deo colônia · floral branco · Crystallini"},{"id":"fiori-di-gardenia-100-ml","name":"Fiori di Gardenia","size":"100 ml","price":179,"cat":"fem p100","img":window.__IMG[188],"insp":"Deo colônia · floral refrescante · Crystallini"},{"id":"fiori-di-gardenia-30-ml","name":"Fiori di Gardenia","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[189],"insp":"Deo colônia · floral refrescante · Crystallini"},{"id":"lavence-100-ml","name":"Lavence","size":"100 ml","price":189,"cat":"fem p100","img":window.__IMG[190],"insp":"Deo colônia · lavanda fougère · Crystallini"},{"id":"lavence-30-ml","name":"Lavence","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[191],"insp":"Deo colônia · lavanda fougère · Crystallini"},{"id":"sesto-senso-100-ml","name":"Sesto Senso","size":"100 ml","price":149,"cat":"fem p100","img":window.__IMG[192],"insp":"Deo colônia · floral sofisticado · Crystallini"},{"id":"sesto-senso-in-amore-100-ml","name":"Sesto Senso in Amore","size":"100 ml","price":159,"cat":"fem p100","img":window.__IMG[193],"insp":"Deo colônia · floriental sofisticado · Crystallini"},{"id":"sesto-senso-30-ml","name":"Sesto Senso","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[194],"insp":"Deo colônia · floral sofisticado · Crystallini"},{"id":"sesto-senso-in-amore-30-ml","name":"Sesto Senso in Amore","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[195],"insp":"Deo colônia · floriental sofisticado · Crystallini"},{"id":"femminilita-100-ml","name":"Femminilitá","size":"100 ml","price":169,"cat":"fem p100","img":window.__IMG[196],"insp":"Deo colônia · oriental sensual · Crystallini"},{"id":"femminilita-30-ml","name":"Femminilitá","size":"30 ml","price":69.9,"cat":"fem p30","img":window.__IMG[197],"insp":"Deo colônia · oriental sensual · Crystallini"},{"id":"locao-hidratante-femminilita-200-ml","name":"Loção Hidratante Femminilitá","size":"200 ml","price":79,"cat":"fem corpo","img":window.__IMG[198],"insp":"Loção corporal · Crystallini"},{"id":"sabonetes-legend-4-40-g","name":"Sabonetes Legend","size":"4 × 40 g","price":49.9,"cat":"masc corpo","img":window.__IMG[199],"insp":"4 sabonetes em barra · Crystallini"},{"id":"j-bros-desodorante-roll-on-60-ml","name":"J. Bros Desodorante Roll-on","size":"60 ml","price":33.9,"cat":"masc corpo","img":window.__IMG[200],"insp":"Linha men · Crystallini"},{"id":"power-jelly-lift-serum-50-ml","name":"Power Jelly Lift Sérum","size":"50 ml","price":239,"cat":"fem rosto","img":window.__IMG[201],"insp":"Com geleia real · Crystallini"},{"id":"serum-ativo-vitamina-c-30-ml","name":"Sérum Ativo Vitamina C","size":"30 ml","price":189,"cat":"fem rosto","img":window.__IMG[202],"insp":"Óleo de romã e resveratrol · Crystallini"},{"id":"serum-ativo-niacinamida-30-ml","name":"Sérum Ativo Niacinamida","size":"30 ml","price":189,"cat":"fem rosto","img":window.__IMG[203],"insp":"Com geleia real · Crystallini"},{"id":"serum-ativo-bio-retinol-30-ml","name":"Sérum Ativo Bio-Retinol","size":"30 ml","price":189,"cat":"fem rosto","img":window.__IMG[204],"insp":"Com geleia real · Crystallini"},{"id":"serum-ativo-acido-hialuronico-30-ml","name":"Sérum Ativo Ácido Hialurônico","size":"30 ml","price":169,"cat":"fem rosto","img":window.__IMG[205],"insp":"Com geleia real · Crystallini"},{"id":"radiance-po-facial-de-limpeza-75-g","name":"Radiance Pó Facial de Limpeza","size":"75 g","price":139,"cat":"fem rosto","img":window.__IMG[206],"insp":"Facial cleansing powder · Crystallini"},{"id":"radiance-wonderful-mask-50-g","name":"Radiance Wonderful Mask","size":"50 g","price":109,"cat":"fem rosto","img":window.__IMG[207],"insp":"Máscara facial · Crystallini"},{"id":"radiance-agua-micelar-200-ml","name":"Radiance Água Micelar","size":"200 ml","price":59,"cat":"fem rosto","img":window.__IMG[208],"insp":"Limpeza facial · Crystallini"},{"id":"rejuvenate-50-creme-facial-50-ml","name":"Rejuvenate 50+ Creme Facial","size":"50 ml","price":259,"cat":"fem rosto","img":window.__IMG[209],"insp":"Nutritivo e estimulador · Crystallini"},{"id":"rejuvenate-30-gel-de-limpeza-120-ml","name":"Rejuvenate 30+ Gel de Limpeza","size":"120 ml","price":114,"cat":"fem rosto","img":window.__IMG[210],"insp":"Com geleia real · Crystallini"},{"id":"sonic-para-limpeza-facial-unidade","name":"Sonic para Limpeza Facial","size":"unidade","price":219,"cat":"fem rosto","img":window.__IMG[211],"insp":"Aparelho de silicone · Crystallini"},{"id":"rejuvenate-30-creme-facial-50-ml","name":"Rejuvenate 30+ Creme Facial","size":"50 ml","price":199,"cat":"fem rosto","img":window.__IMG[212],"insp":"Renovador de alta hidratação · Crystallini"},{"id":"rejuvenate-30-contorno-dos-olhos-15-g","name":"Rejuvenate 30+ Contorno dos Olhos","size":"15 g","price":129,"cat":"fem rosto","img":window.__IMG[213],"insp":"Anti-aging · Crystallini"},{"id":"power-jelly-ultra-hidratante-240-ml","name":"Power Jelly Ultra Hidratante","size":"240 ml","price":159,"cat":"fem corpo","img":window.__IMG[214],"insp":"Corporal com geleia real · Crystallini"},{"id":"power-jelly-milk-balm-2026-250-ml","name":"Power Jelly Milk Balm 2026","size":"250 ml","price":259,"cat":"fem rosto corpo","img":window.__IMG[215],"insp":"Creme umectante · Crystallini"},{"id":"power-jelly-creme-para-maos-fps-30-60-ml","name":"Power Jelly Creme para Mãos FPS 30","size":"60 ml","price":89,"cat":"fem corpo","img":window.__IMG[216],"insp":"Com geleia real · Crystallini"},{"id":"power-jelly-sabonetes-5-40-g","name":"Power Jelly Sabonetes","size":"5 × 40 g","price":57.9,"cat":"fem corpo","img":window.__IMG[217],"insp":"Com geleia real · Crystallini"},{"id":"protetor-solar-facial-lovely-fps-70-40-g","name":"Protetor Solar Facial Lovely FPS 70","size":"40 g","price":69.9,"cat":"fem rosto corpo","img":window.__IMG[218],"insp":"Toque seco · Crystallini"},{"id":"body-splash-free-to-be-be-kind-200-ml","name":"Body Splash Free To Be be kind!","size":"200 ml","price":69.9,"cat":"fem corpo","img":window.__IMG[219],"insp":"Desodorante colônia · Crystallini"},{"id":"locao-hidratante-free-to-be-be-kind-500-ml","name":"Loção Hidratante Free To Be be kind!","size":"500 ml","price":89.9,"cat":"fem corpo","img":window.__IMG[220],"insp":"Loção corporal · Crystallini"},{"id":"desodorante-roll-on-free-to-be-be-kind-60-ml","name":"Desodorante Roll-on Free To Be be kind!","size":"60 ml","price":33.9,"cat":"fem corpo","img":window.__IMG[221],"insp":"Antitranspirante · Crystallini"},{"id":"body-splash-free-to-be-be-new-200-ml","name":"Body Splash Free To Be be new!","size":"200 ml","price":69.9,"cat":"fem corpo","img":window.__IMG[222],"insp":"Desodorante colônia · Crystallini"},{"id":"locao-hidratante-free-to-be-be-new-500-ml","name":"Loção Hidratante Free To Be be new!","size":"500 ml","price":89.9,"cat":"fem corpo","img":window.__IMG[223],"insp":"Loção corporal · Crystallini"},{"id":"desodorante-roll-on-free-to-be-be-new-60-ml","name":"Desodorante Roll-on Free To Be be new!","size":"60 ml","price":33.9,"cat":"fem corpo","img":window.__IMG[224],"insp":"Antitranspirante · Crystallini"},{"id":"grand-almond-oleo-corporal-200-ml","name":"Grand Almond Óleo Corporal","size":"200 ml","price":89,"cat":"fem corpo","img":window.__IMG[225],"insp":"Óleo de amêndoas · Crystallini"},{"id":"grand-almond-sabonetes-4-40-g","name":"Grand Almond Sabonetes","size":"4 × 40 g","price":49.9,"cat":"fem corpo","img":window.__IMG[226],"insp":"4 sabonetes em barra · Crystallini"},{"id":"grand-almond-hidratante-corporal-230-g","name":"Grand Almond Hidratante Corporal","size":"230 g","price":113.9,"cat":"fem corpo","img":window.__IMG[227],"insp":"Com manteiga de karité · Crystallini"},{"id":"hidratacao-regeneradora-shampoo-240-ml","name":"Hidratação Regeneradora Shampoo","size":"240 ml","price":69.9,"cat":"cabelo","img":window.__IMG[228],"insp":"Com geleia real · Crystallini"},{"id":"hidratacao-regeneradora-condicionador-240-ml","name":"Hidratação Regeneradora Condicionador","size":"240 ml","price":79.9,"cat":"cabelo","img":window.__IMG[229],"insp":"Com geleia real · Crystallini"},{"id":"spray-bifasico-finalizador-10-em-1-60-ml","name":"Spray Bifásico Finalizador 10 em 1","size":"60 ml","price":59.9,"cat":"cabelo","img":window.__IMG[230],"insp":"Hidratação regeneradora · Crystallini"},{"id":"ampola-autoaquecida-15-ml","name":"Ampola Autoaquecida","size":"15 ml","price":49.9,"cat":"cabelo","img":window.__IMG[231],"insp":"Hidratação regeneradora · Crystallini"},{"id":"hidratacao-regeneradora-mascara-240-g","name":"Hidratação Regeneradora Máscara","size":"240 g","price":89.9,"cat":"cabelo","img":window.__IMG[232],"insp":"Com geleia real · Crystallini"},{"id":"power-oil-hair-booster-baobab-30-ml","name":"Power Oil Hair Booster Baobab","size":"30 ml","price":119.9,"cat":"cabelo","img":window.__IMG[233],"insp":"Óleo capilar · Crystallini"},{"id":"creme-de-pentear-leave-in-200-ml","name":"Creme de Pentear Leave-in","size":"200 ml","price":89.9,"cat":"cabelo","img":window.__IMG[234],"insp":"Hidratação regeneradora · Crystallini"},{"id":"insideskin-with-royal-jelly-30-capsulas","name":"InsideSkin with Royal Jelly","size":"30 cápsulas","price":145,"cat":"bem fem","img":window.__IMG[235],"insp":"Colágeno e geleia real · Crystallini"},{"id":"insidevita-taurina-geleia-real-60-capsulas","name":"InsideVita Taurina & Geleia Real","size":"60 cápsulas","price":149,"cat":"bem","img":window.__IMG[236],"insp":"Suplemento alimentar · Crystallini"},{"id":"insidefemme-30-capsulas","name":"InsideFemme","size":"30 cápsulas","price":159,"cat":"bem fem","img":window.__IMG[237],"insp":"Prímula, borragem e linhaça · Crystallini"},{"id":"insidehair-with-royal-jelly-60-capsulas","name":"InsideHair with Royal Jelly","size":"60 cápsulas","price":139,"cat":"bem","img":window.__IMG[238],"insp":"Suplemento vitamínico · Crystallini"},{"id":"insideenergy-q10-30-capsulas","name":"InsideEnergy Q10","size":"30 cápsulas","price":159,"cat":"bem","img":window.__IMG[239],"insp":"Coenzima Q10 e ácido hialurônico · Crystallini"},{"id":"insideactivity-creatina-pote","name":"InsideActivity Creatina","size":"pote","price":159,"cat":"bem","img":window.__IMG[240],"insp":"Creatina pura com geleia real · Crystallini"},{"id":"insidemen-30-capsulas","name":"InsideMen","size":"30 cápsulas","price":129,"cat":"bem masc","img":window.__IMG[241],"insp":"Óleo de semente de abóbora · Crystallini"},{"id":"insidebalance-30-capsulas","name":"InsideBalance","size":"30 cápsulas","price":139,"cat":"bem","img":window.__IMG[242],"insp":"Cúrcuma, magnésio e geleia real · Crystallini"},{"id":"insidecor-omega-3-60-capsulas","name":"InsideCor Ômega 3","size":"60 cápsulas","price":149,"cat":"bem","img":window.__IMG[243],"insp":"Óleo de peixe · Crystallini"},{"id":"lip-gloss-lovely-hyaluronic-rosa-5-g","name":"Lip Gloss Lovely Hyaluronic Rosa","size":"5 g","price":54.9,"cat":"fem make","img":window.__IMG[244],"insp":"Com ácido hialurônico · Crystallini"},{"id":"lip-gloss-lovely-hyaluronic-nude-5-g","name":"Lip Gloss Lovely Hyaluronic Nude","size":"5 g","price":54.9,"cat":"fem make","img":window.__IMG[245],"insp":"Com ácido hialurônico · Crystallini"},{"id":"lip-gloss-lovely-hyaluronic-coral-5-g","name":"Lip Gloss Lovely Hyaluronic Coral","size":"5 g","price":54.9,"cat":"fem make","img":window.__IMG[246],"insp":"Com ácido hialurônico · Crystallini"},{"id":"lip-gloss-lovely-hyaluronic-brilho-5-g","name":"Lip Gloss Lovely Hyaluronic Brilho","size":"5 g","price":54.9,"cat":"fem make","img":window.__IMG[247],"insp":"Com ácido hialurônico · Crystallini"},{"id":"lip-gloss-lovely-hyaluronic-vermelho-5-g","name":"Lip Gloss Lovely Hyaluronic Vermelho","size":"5 g","price":54.9,"cat":"fem make","img":window.__IMG[248],"insp":"Com ácido hialurônico · Crystallini"},{"id":"batom-crystallini-balm-incolor-3-5-g","name":"Batom Crystallini Balm Incolor","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[249],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-vermelho-vivo-3-5-g","name":"Batom Crystallini Vermelho Vivo","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[250],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-novo-rose-3-5-g","name":"Batom Crystallini Novo Rosé","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[251],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-novo-nude-3-5-g","name":"Batom Crystallini Novo Nude","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[252],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-caramelo-3-5-g","name":"Batom Crystallini Caramelo","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[253],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-chocolate-3-5-g","name":"Batom Crystallini Chocolate","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[254],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-bronze-3-5-g","name":"Batom Crystallini Bronze","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[255],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-brilho-rosa-3-5-g","name":"Batom Crystallini Brilho Rosa","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[256],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-cafe-com-leite-3-5-g","name":"Batom Crystallini Café com Leite","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[257],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-intenso-vermelho-3-5-g","name":"Batom Crystallini Intenso Vermelho","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[258],"insp":"Hidratação intensa · Crystallini"},{"id":"batom-crystallini-vermelho-3-5-g","name":"Batom Crystallini Vermelho","size":"3,5 g","price":39.9,"cat":"fem make","img":window.__IMG[259],"insp":"Hidratação intensa · Crystallini"},{"id":"hidratante-labial-chupa-chups-tutti-frutti-10-g","name":"Hidratante Labial Chupa Chups Tutti-Frutti","size":"10 g","price":27.9,"cat":"fem make","img":window.__IMG[260],"insp":"Com cor · Crystallini"},{"id":"hidratante-labial-chupa-chups-choco-vanilla-10-g","name":"Hidratante Labial Chupa Chups Choco Vanilla","size":"10 g","price":27.9,"cat":"fem make","img":window.__IMG[261],"insp":"Com cor · Crystallini"},{"id":"blush-multifuncional-plum-rose-7-5-g","name":"Blush Multifuncional Plum Rose","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[262],"insp":"Bastão 3 em 1 · Crystallini"},{"id":"blush-multifuncional-malva-7-5-g","name":"Blush Multifuncional Malva","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[263],"insp":"Bastão 3 em 1 · Crystallini"},{"id":"blush-multifuncional-violet-7-5-g","name":"Blush Multifuncional Violet","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[264],"insp":"Bastão 3 em 1 · Crystallini"},{"id":"corretivo-e-base-em-bastao-light-7-5-g","name":"Corretivo e Base em Bastão Light","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[265],"insp":"2 em 1 · Crystallini"},{"id":"corretivo-e-base-em-bastao-medium-7-5-g","name":"Corretivo e Base em Bastão Medium","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[266],"insp":"2 em 1 · Crystallini"},{"id":"corretivo-e-base-em-bastao-dark-7-5-g","name":"Corretivo e Base em Bastão Dark","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[267],"insp":"2 em 1 · Crystallini"},{"id":"iluminador-em-bastao-perola-7-5-g","name":"Iluminador em Bastão Pérola","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[268],"insp":"Glow sofisticado · Crystallini"},{"id":"iluminador-em-bastao-bronze-7-5-g","name":"Iluminador em Bastão Bronze","size":"7,5 g","price":54.9,"cat":"fem make","img":window.__IMG[269],"insp":"Glow sofisticado · Crystallini"},{"id":"primer-facial-matte-blur-25-ml","name":"Primer Facial Matte Blur","size":"25 ml","price":129,"cat":"fem make rosto","img":window.__IMG[270],"insp":"Efeito soft focus HD · Crystallini"},{"id":"paleta-de-sombras-classic-12-g","name":"Paleta de Sombras Classic","size":"12 g","price":159,"cat":"fem make","img":window.__IMG[271],"insp":"10 cores · Crystallini"},{"id":"pincel-chanfrado-unidade","name":"Pincel Chanfrado","size":"unidade","price":26,"cat":"fem make","img":window.__IMG[272],"insp":"Crystallini"},{"id":"pincel-para-corretivo-unidade","name":"Pincel para Corretivo","size":"unidade","price":26,"cat":"fem make","img":window.__IMG[273],"insp":"Crystallini"},{"id":"pincel-para-esfumar-unidade","name":"Pincel para Esfumar","size":"unidade","price":26,"cat":"fem make","img":window.__IMG[274],"insp":"Crystallini"},{"id":"pincel-para-labios-unidade","name":"Pincel para Lábios","size":"unidade","price":26,"cat":"fem make","img":window.__IMG[275],"insp":"Crystallini"},{"id":"pincel-para-base-unidade","name":"Pincel para Base","size":"unidade","price":49,"cat":"fem make","img":window.__IMG[276],"insp":"Crystallini"},{"id":"pincel-para-po-unidade","name":"Pincel para Pó","size":"unidade","price":49,"cat":"fem make","img":window.__IMG[277],"insp":"Crystallini"},{"id":"pincel-para-blush-e-contorno-unidade","name":"Pincel para Blush e Contorno","size":"unidade","price":40,"cat":"fem make","img":window.__IMG[278],"insp":"Crystallini"},{"id":"porta-pinceis-unidade","name":"Porta Pincéis","size":"unidade","price":39,"cat":"fem make","img":window.__IMG[279],"insp":"Crystallini"},{"id":"mascara-para-cilios-peel-off-unidade","name":"Máscara para Cílios Peel Off","size":"unidade","price":89,"cat":"fem make","img":window.__IMG[280],"insp":"Definidos e volumosos · Crystallini"},{"id":"kit-linha-milionere-kit","name":"Kit Linha Milionere","size":"kit","price":339.8,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[281],"insp":"Perfume 15 ml + 100 ml + hidratante 200 g"},{"id":"kit-linha-comander-victory-kit","name":"Kit Linha Comander Victory","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[282],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-comander-kit","name":"Kit Linha Comander","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[283],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-selvagem-kit","name":"Kit Linha Selvagem","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[284],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-412-homem-kit","name":"Kit Linha 412 Homem","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[285],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-412-top-men-kit","name":"Kit Linha 412 Top Men","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[286],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-canibal-kit","name":"Kit Linha Canibal","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[287],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-goodblack-kit","name":"Kit Linha GoodBlack","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[288],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-412-elite-black-kit","name":"Kit Linha 412 Elite Black","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[289],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-412-rose-kit","name":"Kit Linha 412 Rose","size":"kit","price":439.7,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[290],"insp":"15 ml + 100 ml + creme 200 g + óleo 220 ml"},{"id":"kit-linha-baraccat-kit","name":"Kit Linha Baraccat","size":"kit","price":439.7,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[291],"insp":"15 ml + 100 ml + creme 200 g + óleo 220 ml"},{"id":"kit-linha-best-girl-kit","name":"Kit Linha Best Girl","size":"kit","price":339.8,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[292],"insp":"Perfume 15 ml + 100 ml + creme 200 g"},{"id":"kit-linha-glamourosa-kit","name":"Kit Linha Glamourosa","size":"kit","price":439.7,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[293],"insp":"15 ml + 100 ml + creme 200 g + óleo 220 ml"},{"id":"kit-linha-mily-kit","name":"Kit Linha Mily","size":"kit","price":379.9,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[294],"insp":"Perfume 15 ml + 100 ml + óleo 220 ml"},{"id":"kit-linha-la-bella-kit","name":"Kit Linha La Bella","size":"kit","price":339.8,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[295],"insp":"Perfume 15 ml + 100 ml + creme 200 g"},{"id":"kit-linha-celina-woman-kit","name":"Kit Linha Celina Woman","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[296],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-cherry-woman-kit","name":"Kit Linha Cherry Woman","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[297],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-coco-paris-kit","name":"Kit Linha Coco Paris","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[298],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-best-girl-velvet-kit","name":"Kit Linha Best Girl Velvet","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[299],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-olimpica-girl-kit","name":"Kit Linha Olimpica Girl","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[300],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-fantastica-kit","name":"Kit Linha Fantástica","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[301],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-linha-412-sexy-woman-kit","name":"Kit Linha 412 Sexy Woman","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[302],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-amber-monarch-kit","name":"Kit Amber Monarch","size":"kit","price":280,"cat":"masc uni kit","badge":"Kit presente","img":window.__IMG[303],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-delune-kit","name":"Kit Delune","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[304],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-divine-kit","name":"Kit Divine","size":"kit","price":280,"cat":"masc uni kit","badge":"Kit presente","img":window.__IMG[305],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-hayal-kit","name":"Kit Hayal","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[306],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-sheikh-s-secret-kit","name":"Kit Sheikh's Secret","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[307],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-la-yali-kit","name":"Kit La Yali","size":"kit","price":280,"cat":"fem kit","badge":"Kit presente","img":window.__IMG[308],"insp":"Perfume 15 ml + 100 ml"},{"id":"kit-asyd-kit","name":"Kit Asyd","size":"kit","price":280,"cat":"masc kit","badge":"Kit presente","img":window.__IMG[309],"insp":"Perfume 15 ml + 100 ml"}];
+var CATS = [
+  ["todos","Todos"],["masc","Masculinos"],["fem","Femininos"],["p15","Perfumes 15 ml"],
+  ["grande","30 / 75 / 100 ml"],["corpo","Corpo & banho"],["cabelo","Cabelo"],
+  ["rosto","Rosto"],["make","Maquiagem"],["bem","Bem-estar"],["kit","Kits"]
+];
+var cart = {};           // id -> qty
+var activeCat = "todos";
+var shown = 48;
+var delivery = true;
+
+function money(v){ return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"}); }
+function byId(id){ return document.getElementById(id); }
+function prod(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+function renderChips(){
+  byId("chips").innerHTML = CATS.map(function(c){
+    return '<button class="chip'+(c[0]===activeCat?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>';
+  }).join("");
+}
+function renderGrid(){
+  var q = norm(byId("search").value.trim());
+  var list = PRODUCTS.filter(function(p){
+    var okCat = activeCat==="todos" || (activeCat==="grande"
+      ? / (p30|p100) /.test(" "+p.cat+" ")
+      : (" "+p.cat+" ").indexOf(" "+activeCat+" ")>-1);
+    var okQ = !q || norm(p.name+" "+p.insp).indexOf(q)>-1;
+    return okCat && okQ;
+  });
+  byId("catSub").textContent = list.length+" produto"+(list.length===1?"":"s")+" — todos os catálogos Moments Paris e Crystallini, artes premium no padrão preto e dourado.";
+  var page = list.slice(0, shown);
+  byId("moreBtn").hidden = list.length<=shown;
+  byId("moreBtn").textContent = "Ver mais produtos ("+(list.length-shown)+" restantes)";
+  byId("grid").innerHTML = page.map(function(p){
+    return '<article class="card">'
+      + '<div class="ph'+(p.cover?" cover":"")+'">'
+      + (p.off ? '<span class="badge">Esgotado</span>' : (p.badge ? '<span class="badge">'+p.badge+'</span>' : ""))
+      + '<img src="'+p.img+'" alt="'+p.name+' '+p.size+'" loading="lazy"></div>'
+      + '<div class="body"><h3>'+p.name+'</h3>'
+      + '<span class="insp">'+p.insp+'</span>'
+      + '<span class="size">'+p.size+'</span>'
+      + '<div class="price">'+money(p.price)+'</div>'
+      + (p.off ? '<button class="add" disabled>Esgotado no momento</button>'
+                : '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button>')
+      + '</div></article>';
+  }).join("");
+  byId("empty").hidden = list.length>0;
+}
+function cartEntries(){
+  return Object.keys(cart).filter(function(id){return cart[id]>0;})
+    .map(function(id){ return {p:prod(id), qty:cart[id]}; });
+}
+function renderCart(){
+  var entries = cartEntries();
+  var count = entries.reduce(function(s,e){return s+e.qty;},0);
+  var total = entries.reduce(function(s,e){return s+e.qty*e.p.price;},0);
+  byId("cartCount").textContent = count;
+  byId("cartEmpty").hidden = entries.length>0;
+  byId("checkout").hidden = entries.length===0;
+  byId("totalVal").textContent = money(total);
+  byId("items").innerHTML = entries.map(function(e){
+    return '<div class="item"><img src="'+e.p.img+'" alt="">'
+      + '<div class="info"><b>'+e.p.name+'</b><span>'+e.p.size+' · '+money(e.p.price)+'</span>'
+      + '<div class="qty"><button data-dec="'+e.p.id+'" aria-label="Diminuir">−</button>'
+      + '<output>'+e.qty+'</output>'
+      + '<button data-inc="'+e.p.id+'" aria-label="Aumentar">+</button></div></div>'
+      + '<span class="val">'+money(e.qty*e.p.price)+'</span></div>';
+  }).join("");
+}
+var toastTimer;
+function toast(msg){
+  var t = byId("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+}
+function openDrawer(o){
+  byId("drawer").classList.toggle("open",o);
+  byId("scrim").classList.toggle("open",o);
+  document.body.style.overflow = o ? "hidden" : "";
+}
+function orderText(){
+  var entries = cartEntries();
+  var total = entries.reduce(function(s,e){return s+e.qty*e.p.price;},0);
+  var lines = ["Olá! Quero fazer um pedido na Loja Franquia Moments Paris Tatuí:", ""];
+  entries.forEach(function(e){
+    lines.push("• "+e.qty+"× "+e.p.name+" ("+e.p.size+") — "+money(e.qty*e.p.price));
+  });
+  lines.push("", "Total: "+money(total));
+  var name = byId("fName").value.trim();
+  if(name) lines.push("Nome: "+name);
+  if(delivery){
+    var addr = byId("fAddr").value.trim();
+    lines.push("Entrega"+(addr ? ": "+addr : " (endereço a combinar)"));
+  } else {
+    lines.push("Retirada na loja");
+  }
+  lines.push("Pagamento: "+byId("fPay").value);
+  var obs = byId("fObs").value.trim();
+  if(obs) lines.push("Obs: "+obs);
+  return lines.join("\n");
+}
+
+document.addEventListener("click", function(ev){
+  var t = ev.target;
+  var add = t.closest("[data-add]"), inc = t.closest("[data-inc]"),
+      dec = t.closest("[data-dec]"), chip = t.closest("[data-cat]");
+  if(add){
+    cart[add.dataset.add] = (cart[add.dataset.add]||0)+1;
+    renderCart();
+    toast(prod(add.dataset.add).name+" entrou na sacola ✓");
+  }
+  if(inc){ cart[inc.dataset.inc]++; renderCart(); }
+  if(dec){ cart[dec.dataset.dec]--; if(cart[dec.dataset.dec]<=0) delete cart[dec.dataset.dec]; renderCart(); }
+  if(chip){ activeCat = chip.dataset.cat; shown=48; renderChips(); renderGrid(); }
+});
+byId("search").addEventListener("input", function(){ shown=48; renderGrid(); });
+byId("moreBtn").addEventListener("click", function(){ shown+=48; renderGrid(); });
+byId("openCart").addEventListener("click", function(){ openDrawer(true); });
+byId("closeCart").addEventListener("click", function(){ openDrawer(false); });
+byId("scrim").addEventListener("click", function(){ openDrawer(false); openPanel(false); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ openDrawer(false); openPanel(false); } });
+byId("segEntrega").addEventListener("click", function(){
+  delivery = true;
+  byId("segEntrega").classList.add("on"); byId("segRetirada").classList.remove("on");
+  byId("addrLabel").style.display = "";
+});
+byId("segRetirada").addEventListener("click", function(){
+  delivery = false;
+  byId("segRetirada").classList.add("on"); byId("segEntrega").classList.remove("on");
+  byId("addrLabel").style.display = "none";
+});
+byId("sendWhats").addEventListener("click", function(){
+  var url = "https://api.whatsapp.com/send?phone=5519987195282&text=" + encodeURIComponent(orderText());
+  window.open(url, "_blank");
+});
+byId("copyOrder").addEventListener("click", function(){
+  var text = orderText();
+  function done(){ toast("Pedido copiado ✓ É só colar na conversa"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+
+
+var panelUnlocked = false, pinTries = 0, pinBlockedUntil = 0;
+function pinHash(s){ var h=0; for(var i=0;i<s.length;i++){ h=((h*31)+s.charCodeAt(i))%1000000007; } return h; }
+function renderPanel(){
+  if(!panelUnlocked) return;
+  byId("statProducts").textContent = PRODUCTS.length;
+  byId("statOff").textContent = PRODUCTS.filter(function(p){return p.off;}).length;
+  var pq = norm((byId("panelSearch").value||"").trim());
+  byId("panelRows").innerHTML = PRODUCTS.filter(function(p){ return !pq || norm(p.name+" "+p.size).indexOf(pq)>-1; }).slice(0,80).map(function(p){
+    return '<div class="prow"><img src="'+p.img+'" alt="" loading="lazy">'
+      + '<div class="pn"><b>'+p.name+'</b><span>'+p.size+'</span></div>'
+      + '<input type="number" min="0" step="0.01" value="'+p.price+'" data-price="'+p.id+'" aria-label="Preço de '+p.name+'">'
+      + '<button class="tog'+(p.off?" off":"")+'" data-tog="'+p.id+'">'+(p.off?"Esgotado":"Disponível")+'</button></div>';
+  }).join("");
+}
+function openPanel(o){
+  byId("panel").classList.toggle("open",o);
+  byId("scrim").classList.toggle("open",o);
+  document.body.style.overflow = o ? "hidden" : "";
+  if(o){
+    byId("panelLock").hidden = panelUnlocked;
+    byId("panelContent").hidden = !panelUnlocked;
+    if(panelUnlocked) renderPanel();
+    else setTimeout(function(){ byId("panelPin").focus(); }, 60);
+  } else {
+    panelUnlocked = false;
+    byId("panelPin").value = "";
+    byId("lockErr").textContent = "";
+    byId("panelRows").innerHTML = "";
+  }
+}
+byId("panelLock").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var now = Date.now();
+  if(now < pinBlockedUntil){
+    byId("lockErr").textContent = "Muitas tentativas. Aguarde alguns segundos e tente de novo.";
+    return;
+  }
+  if(pinHash(byId("panelPin").value.trim()) === 769439518){
+    panelUnlocked = true; pinTries = 0;
+    byId("panelPin").value = "";
+    byId("lockErr").textContent = "";
+    byId("panelLock").hidden = true;
+    byId("panelContent").hidden = false;
+    renderPanel();
+    toast("Painel liberado ✓");
+  } else {
+    pinTries++;
+    byId("panelPin").value = "";
+    if(pinTries >= 5){
+      pinBlockedUntil = now + 30000; pinTries = 0;
+      byId("lockErr").textContent = "Senha incorreta. Painel bloqueado por 30 segundos.";
+    } else {
+      byId("lockErr").textContent = "Senha incorreta. Tente de novo.";
+    }
+    byId("panelPin").focus();
+  }
+});
+byId("openPanel").addEventListener("click", function(){ openPanel(true); });
+byId("panelSearch").addEventListener("input", renderPanel);
+byId("closePanel").addEventListener("click", function(){ openPanel(false); });
+byId("panelRows").addEventListener("click", function(ev){
+  if(!panelUnlocked) return;
+  var t = ev.target.closest("[data-tog]"); if(!t) return;
+  var p = prod(t.dataset.tog); p.off = !p.off;
+  if(p.off && cart[p.id]){ delete cart[p.id]; renderCart(); }
+  renderPanel(); renderGrid();
+});
+byId("panelRows").addEventListener("change", function(ev){
+  if(!panelUnlocked) return;
+  var inp = ev.target.closest("[data-price]"); if(!inp) return;
+  var v = parseFloat(inp.value);
+  if(!isNaN(v) && v>=0){ prod(inp.dataset.price).price = v; renderGrid(); renderCart(); toast("Preço atualizado na vitrine ✓"); }
+});
+byId("copyCatalog").addEventListener("click", function(){
+  if(!panelUnlocked) return;
+  var lines = ["Catálogo — Loja Franquia Moments Paris Tatuí",""];
+  PRODUCTS.forEach(function(p){
+    lines.push("• "+p.name+" ("+p.size+") — "+money(p.price)+(p.off?" — ESGOTADO":""));
+  });
+  var text = lines.join("\n");
+  function done(){ toast("Resumo copiado ✓"); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, done);
+  } else done();
+});
+
+renderChips(); renderGrid(); renderCart();
+</script>
+<script>document.getElementById("hero-img").src=window.__IMG[0];</script></body>
+</html>
