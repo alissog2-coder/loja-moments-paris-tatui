@@ -1268,7 +1268,7 @@ function renderConsultantBar(){
   bar.hidden = !(consultantMode && isApprovedConsultant());
   try{
     var rotulo = byId("cartLabel"), botao = byId("openCart");
-    if(consultantMode && isApprovedConsultant()){
+    if(account && account.cliente && account.cliente.papel === "consultor"){
       if(rotulo) rotulo.textContent = "Pedido";
       byId("cartCount").textContent = count;
       if(botao) botao.setAttribute("aria-label", "Abrir pedido do consultor");
@@ -1812,7 +1812,7 @@ function renderCart(){
   var entries = cartEntries();
   var count = entries.reduce(function(s,e){return s+e.qty;},0);
   var total = entries.reduce(function(s,e){return s+e.qty*e.p.price;},0);
-  if(!(typeof consultantMode !== "undefined" && consultantMode)) byId("cartCount").textContent = count;
+  if(!(typeof account !== "undefined" && account && account.cliente && account.cliente.papel === "consultor")) byId("cartCount").textContent = count;
   byId("cartEmpty").hidden = entries.length>0;
   byId("cartSavedHint").hidden = entries.length===0;
   try{ byId("cartSavedHint").textContent = account && account.cliente ? "Sua sacola fica salva neste aparelho e na sua conta — volte quando quiser que ela estará aqui." : "Sua sacola fica salva neste aparelho — volte quando quiser que ela estará aqui."; }catch(e){}
@@ -1867,7 +1867,7 @@ document.addEventListener("click", function(ev){
   var add = t.closest("[data-add]"), inc = t.closest("[data-inc]"),
       dec = t.closest("[data-dec]"), chip = t.closest("[data-cat]");
   if(add){
-    var paraConsultor = consultantMode && isApprovedConsultant();
+    var paraConsultor = isApprovedConsultant();
     if(paraConsultor){
       consultantCart[add.dataset.add] = Math.min(99,(consultantCart[add.dataset.add]||0)+1);
       saveConsultantCart(); renderConsultantBar();
@@ -1892,7 +1892,7 @@ document.addEventListener("click", function(ev){
 });
 byId("search").addEventListener("input", function(){ shown=48; renderGrid(); });
 byId("moreBtn").addEventListener("click", function(){ shown+=48; renderGrid(); });
-byId("openCart").addEventListener("click", function(){ if(consultantMode && isApprovedConsultant()) openConsultantsModal(); else openDrawer(true); });
+byId("openCart").addEventListener("click", function(){ if(account && account.cliente && account.cliente.papel === "consultor") openConsultantsModal(); else openDrawer(true); });
 byId("closeCart").addEventListener("click", function(){ openDrawer(false); });
 byId("keepShopping").addEventListener("click", function(){
   openDrawer(false);
