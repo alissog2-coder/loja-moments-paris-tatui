@@ -511,8 +511,8 @@
   @media(prefers-reduced-motion:reduce){.dust-canvas{display:none!important}}
 
   /* ===== Ajuste fino do topo (2026-12-23): cena cheia, sem corte feio ===== */
-  .hero img{object-position:50% 50%}
-  .view-art img{object-position:50% 50%}
+  .hero img{object-position:50% 12%}
+  .view-art img{object-position:50% 12%}
   .hero-shade{height:72%;
     background:linear-gradient(180deg,transparent,rgba(5,4,3,.82) 52%,rgba(5,4,3,.97))}
   #sceneName,#sceneInsp,#sceneSlogan{transition:opacity .26s ease,transform .26s ease}
@@ -1053,7 +1053,7 @@ function dematerializeTo(img, canvas, src){
     /* Recorte "cover" igual ao CSS (object-position 50% 62%). */
     var nw=img.naturalWidth, nh=img.naturalHeight;
     var scale=Math.max(W/nw,H/nh), sw=W/scale, sh=H/scale;
-    var sx=(nw-sw)*0.5, sy=(nh-sh)*0.5;
+    var sx=(nw-sw)*0.5, sy=(nh-sh)*0.12;
     /* Amostra de cores da cena atual numa grade (máx. ~900 partículas). */
     var cols=46, rows=40;
     var sample=document.createElement("canvas");
