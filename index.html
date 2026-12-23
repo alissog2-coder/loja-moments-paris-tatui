@@ -393,6 +393,103 @@
     .hero,.hero img,.hero-glow,.champbtn.on{transition:none!important}
   }
 
+  /* ===== Nível Dior/Paco (2026-12-23) — editorial de luxo =====
+     REGRA: nada nasce invisível. Animação só de entrada, terminando
+     visível; sem JS/IO, tudo aparece. */
+  section{padding:64px 0 10px}
+  .sec-eyebrow{margin:0 0 10px;font-size:.7rem;font-weight:700;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--gold)}
+  h2{font-size:clamp(2rem,5vw,2.9rem);font-weight:600;letter-spacing:.01em;line-height:1.08;margin:0 0 8px}
+  .sub{letter-spacing:.02em;font-size:1rem;margin:0 0 30px}
+  .rule{height:1px;border:0;margin:0 0 34px;
+    background:linear-gradient(90deg,rgba(201,162,75,.75),rgba(201,162,75,.12) 55%,transparent)}
+  .price,.sprice,.total span:last-child{font-family:"Playfair Display",serif;
+    font-variant-numeric:tabular-nums;letter-spacing:.01em}
+  .card h3,.casa-card h3{font-family:"Playfair Display",serif;font-weight:600;font-size:1.12rem;letter-spacing:.01em}
+  .card{transition:transform .35s ease,border-color .25s,box-shadow .35s}
+  .card:hover{transform:translateY(-4px)}
+  .card:active{transform:translateY(-1px)}
+  .add{transition:background .25s,color .25s,transform .15s;letter-spacing:.02em}
+  .add.added{background:linear-gradient(180deg,#3fae6a,#2c8a52);color:#eafff1}
+  .sadd.added{background:linear-gradient(180deg,#3fae6a,#2c8a52);color:#eafff1}
+  .cartbtn .n.pop{animation:cartPop .45s ease}
+  @keyframes cartPop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+  .scrim{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .drawer.open{animation:slidein .38s cubic-bezier(.22,.9,.28,1)}
+  .drawer.left.open{animation-name:slideinL}
+
+  /* Hero: parallax (transform via JS) + fusão sem corte com a Seleção */
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;z-index:2;
+    pointer-events:none;background:linear-gradient(180deg,transparent,var(--bg))}
+  .hero-imgwrap{will-change:transform;cursor:pointer}
+  .hero-copy{will-change:transform,opacity}
+  .hero-glow{will-change:transform}
+  #selecao-da-casa{padding-top:26px}
+  .casa-card{cursor:pointer}
+  .casa-card .add{letter-spacing:.06em}
+
+  /* Vista editorial do campeão (overlay em tela cheia) */
+  .champview{position:fixed;inset:0;z-index:80;overflow-y:auto;display:none;
+    background:radial-gradient(900px 560px at 72% 20%,rgba(201,162,75,.34),transparent 62%),
+      linear-gradient(165deg,#1d1710,#0b0a08 74%)}
+  .champview[data-scene="venerata"]{--accent:#f0a8b8;
+    background:radial-gradient(900px 560px at 72% 20%,rgba(190,64,84,.40),transparent 62%),
+      linear-gradient(165deg,#261016,#0d0809 74%)}
+  .champview[data-scene="delune"]{--accent:#a9c2ec;
+    background:radial-gradient(900px 560px at 72% 20%,rgba(120,150,210,.36),transparent 62%),
+      linear-gradient(165deg,#111a2c,#090b10 74%)}
+  .champview[data-scene="hayal"]{--accent:#7fd8c4;
+    background:radial-gradient(900px 560px at 72% 20%,rgba(46,160,140,.34),transparent 62%),
+      linear-gradient(165deg,#0e1e18,#090c0a 74%)}
+  .champview{--accent:#e8c877}
+  .champview.open{display:block;animation:viewIn .45s ease both}
+  @keyframes viewIn{from{opacity:.45;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .champview .view-wrap{max-width:1120px;margin:0 auto;padding:22px 16px calc(44px + env(safe-area-inset-bottom,0px))}
+  .view-close{position:sticky;top:14px;margin-left:auto;display:flex;align-items:center;gap:8px;
+    min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+    background:rgba(10,9,7,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    color:var(--ink);font-weight:600;letter-spacing:.06em;z-index:2}
+  .view-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:8px}
+  .view-art img{width:100%;max-height:72vh;object-fit:contain;border-radius:28px;display:block;
+    box-shadow:0 40px 90px rgba(0,0,0,.6)}
+  .view-copy .hero-eyebrow{color:var(--accent)}
+  .view-copy h2{font-size:clamp(3rem,8vw,5.2rem);line-height:.98;margin:0}
+  .view-slogan{margin:12px 0 20px;font-family:"Playfair Display",serif;font-style:italic;
+    font-size:clamp(1.1rem,2.6vw,1.4rem);color:#e9e0cb}
+  .view-desc{color:var(--muted);line-height:1.75;font-size:1.02rem;max-width:32rem;margin:0 0 30px}
+  .pyramid{margin:0 0 32px;max-width:32rem}
+  .pyramid h3{margin:0 0 14px;font-size:.7rem;font-weight:700;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--accent)}
+  .pyramid dl{margin:0}
+  .pyramid .prow2{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:11px 0;
+    border-top:1px solid rgba(232,200,119,.18)}
+  .pyramid dt{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold2);padding-top:3px}
+  .pyramid dd{margin:0;color:#e9e0cb;line-height:1.55}
+  .view-buy{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .view-buy .sizeseg button{color:#cfc4a8}
+  .view-buy .sizeseg button.on{color:#fff;border-bottom-color:var(--accent)}
+  .view-price{font-family:"Playfair Display",serif;font-size:1.7rem;color:#fff;
+    font-variant-numeric:tabular-nums}
+  .view-add{min-height:54px;padding:14px 30px;border:0;border-radius:999px;font-weight:700;
+    letter-spacing:.03em;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;
+    transition:background .25s,color .25s,transform .15s}
+  .view-add:active{transform:scale(.98)}
+  .view-add.added{background:linear-gradient(180deg,#3fae6a,#2c8a52);color:#eafff1}
+  .view-note{margin:20px 0 0;color:var(--muted);font-size:.9rem;letter-spacing:.02em}
+  @media(max-width:760px){
+    section{padding:48px 0 8px}
+    .view-grid{grid-template-columns:1fr;gap:30px}
+    .view-art img{max-height:52vh}
+    .view-copy h2{font-size:3.2rem}
+    .view-add{flex:1 1 100%;min-height:56px}
+    .pyramid .prow2{grid-template-columns:92px 1fr}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .card,.add,.view-add,.champview.open,.cartbtn .n.pop{transition:none!important;animation:none!important}
+    .card:hover{transform:none}
+  }
+
 </style>
 </head>
 <body>
@@ -408,7 +505,7 @@
 
 <div class="hero" id="hero" data-scene="verus">
   <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-imgwrap">
+  <div class="hero-imgwrap" id="heroImgWrap" role="button" tabindex="0" aria-label="Conhecer o Verus">
     <img id="hero-img" alt="Verus Moments Paris — arte premium do campeão premiado">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
@@ -433,8 +530,10 @@
 
 <main class="wrap" id="catalogo">
   <section id="selecao-da-casa">
+    <p class="sec-eyebrow">Campeões premiados</p>
     <h2>Seleção da casa</h2>
-    <p class="sub">Os campeões premiados da casa.</p>
+    <p class="sub">As criações exclusivas que colocaram a casa entre as grandes. Toque para conhecer cada fragrância.</p>
+    <hr class="rule" aria-hidden="true">
     <div class="casa-grid" id="casaGrid"></div>
   </section>
 
@@ -449,6 +548,7 @@
 </div>
 
   <section>
+    <p class="sec-eyebrow">A coleção completa</p>
     <h2>Catálogo</h2>
     <p class="sub" id="catSub">309 produtos · pedido pelo WhatsApp.</p>
     <div class="grid" id="grid"></div>
@@ -457,6 +557,7 @@
   </section>
 
   <section>
+    <p class="sec-eyebrow">Atendimento pessoal</p>
     <h2>Como pedir</h2>
     <p class="sub">Sem cadastro, sem complicação.</p>
     <div class="how">
@@ -570,6 +671,30 @@
 <a class="wafloat" id="waFloat" href="https://api.whatsapp.com/send?phone=5515997974965&text=Ol%C3%A1!%20Vim%20pela%20loja%20on-line%20e%20quero%20saber%20mais%20sobre%20os%20perfumes." target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
 </a>
+<div class="champview" id="champView" data-scene="verus" role="dialog" aria-modal="true" aria-labelledby="viewName" hidden>
+  <div class="view-wrap">
+    <button class="view-close" id="viewClose" aria-label="Fechar e voltar para a loja">Fechar ✕</button>
+    <div class="view-grid">
+      <div class="view-art"><img id="viewImg" alt=""></div>
+      <div class="view-copy">
+        <p class="hero-eyebrow" id="viewInsp">Criação exclusiva Moments Paris</p>
+        <h2 id="viewName">Verus</h2>
+        <p class="view-slogan" id="viewSlogan"></p>
+        <p class="view-desc" id="viewDesc"></p>
+        <div class="pyramid" id="viewPyramid" hidden>
+          <h3>A arquitetura da fragrância</h3>
+          <dl id="viewNotes"></dl>
+        </div>
+        <div class="view-buy">
+          <div class="sizeseg" id="viewSizes" role="group" aria-label="Tamanho"></div>
+          <span class="view-price" id="viewPrice">R$ 45,00</span>
+          <button class="view-add" id="viewAdd" data-add="verus-15-ml">Adicionar à sacola</button>
+        </div>
+        <p class="view-note">Entrega em Tatuí e região · pedido pelo WhatsApp (15) 99797-4965</p>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="imgs/0.js?v=20261223b"></script><script src="imgs/1.js?v=20261223b"></script><script src="imgs/2.js?v=20261223b"></script><script src="imgs/3.js?v=20261223b"></script><script src="imgs/4.js?v=20261223b"></script><script>
@@ -684,6 +809,14 @@ document.addEventListener("click", function(ev){
     cart[add.dataset.add] = (cart[add.dataset.add]||0)+1;
     renderCart();
     toast(prod(add.dataset.add).name+" entrou na sacola ✓");
+    if(!add.dataset.label) add.dataset.label = add.textContent;
+    add.textContent = "Adicionado ✓"; add.classList.add("added");
+    clearTimeout(add._addedTimer);
+    add._addedTimer = setTimeout(function(){
+      add.textContent = add.dataset.label; add.classList.remove("added");
+    }, 1500);
+    var cn = byId("cartCount");
+    cn.classList.remove("pop"); void cn.offsetWidth; cn.classList.add("pop");
   }
   if(inc){ cart[inc.dataset.inc]++; renderCart(); }
   if(dec){ cart[dec.dataset.dec]--; if(cart[dec.dataset.dec]<=0) delete cart[dec.dataset.dec]; renderCart(); }
@@ -817,15 +950,25 @@ try{ byId("hero-img").src = prod("verus-15-ml").img; }catch(e){}
 try{
 /* ===== Efeitos premium: cena dos campeões, Seleção da casa, reveal, magnético ===== */
 var CHAMPS = {
-  verus:    {name:"Verus",    slogan:"Presença que chega antes da palavra.", ids:["verus-15-ml","verus-75-ml"]},
-  venerata: {name:"Venerata", slogan:"Elegância que fica na pele e na memória.", ids:["venerata-15-ml","venerata-75-ml"]},
-  delune:   {name:"DeLune",   slogan:"O brilho sereno da lua, em fragrância.", ids:["delune-15-ml","delune-100-ml"]},
-  hayal:    {name:"Hayal",    slogan:"Um rastro de mistério a cada passo.", ids:["hayal-15-ml","hayal-100-ml"]}
+  verus:    {name:"Verus",    slogan:"Presença que chega antes da palavra.", ids:["verus-15-ml","verus-75-ml"],
+    desc:"Criação exclusiva da casa e campeão premiado. Uma fragrância de presença marcante, feita para quem entra e é notado — no frasco de bolso de 15 ml para o dia a dia ou no 75 ml para a sua coleção."},
+  venerata: {name:"Venerata", slogan:"Elegância que fica na pele e na memória.", ids:["venerata-15-ml","venerata-75-ml"],
+    desc:"Criação exclusiva da casa e campeã premiada. Um floral luminoso e envolvente, daqueles que viram assinatura: quem sente, lembra de você.",
+    notes:[["Topo","Mandarina italiana e flor de laranjeira"],
+           ["Coração","Jasmim egípcio e tuberosa"],
+           ["Fundo","Baunilha absoluta, âmbar, musk e patchouli"]]},
+  delune:   {name:"DeLune",   slogan:"O brilho sereno da lua, em fragrância.", ids:["delune-15-ml","delune-100-ml"],
+    desc:"Criação exclusiva da casa, finalista em premiação nacional. Elegância calma e luminosa, para noites que pedem presença sem esforço — 15 ml para levar com você ou 100 ml para durar."},
+  hayal:    {name:"Hayal",    slogan:"Um rastro de mistério a cada passo.", ids:["hayal-15-ml","hayal-100-ml"],
+    desc:"Criação exclusiva da casa, finalista em premiação nacional. Intensidade e mistério em cada borrifada, para quem gosta de deixar um rastro inesquecível — 15 ml de bolso ou 100 ml de coleção."}
 };
+var currentChamp = "verus", currentSceneProd = "verus-15-ml";
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setScene(key, prodId){
   var c = CHAMPS[key]; if(!c) return;
   var p = prod(prodId || c.ids[0]); if(!p) return;
+  currentChamp = key; currentSceneProd = p.id;
+  byId("heroImgWrap").setAttribute("aria-label", "Conhecer o "+c.name);
   byId("hero").dataset.scene = key;
   document.querySelectorAll("[data-champ]").forEach(function(b){
     var on = b.dataset.champ===key;
@@ -855,12 +998,12 @@ document.addEventListener("click", function(ev){
 });
 byId("casaGrid").innerHTML = Object.keys(CHAMPS).map(function(key){
   var c = CHAMPS[key], p = prod(c.ids[0]);
-  return '<article class="casa-card"><img src="'+p.img+'" alt="'+c.name+' '+p.size+' Moments Paris" loading="lazy">'
+  return '<article class="casa-card" data-champ-view="'+key+'"><img src="'+p.img+'" alt="'+c.name+' '+p.size+' Moments Paris" loading="lazy">'
     + '<div class="body"><h3>'+c.name+'</h3>'
     + '<span class="insp">'+p.insp+'</span>'
     + '<span class="size">A partir de '+p.size+'</span>'
     + '<div class="price">'+money(p.price)+'</div>'
-    + '<button class="add" data-champ-jump="'+key+'">Ver na cena</button>'
+    + '<button class="add" data-champ-view="'+key+'">Conhecer a fragrância</button>'
     + '</div></article>';
 }).join("");
 document.addEventListener("click", function(ev){
@@ -898,6 +1041,108 @@ if(!reducedMotion && "IntersectionObserver" in window){
   setTimeout(function(){
     revealEls.forEach(function(el){ el.classList.add("in"); });
   }, 800);
+}
+/* ===== Vista editorial do campeão ===== */
+var viewKey = "verus", viewProd = "verus-15-ml", viewLastFocus = null;
+function renderViewSizes(){
+  var c = CHAMPS[viewKey];
+  byId("viewSizes").innerHTML = c.ids.map(function(id){
+    var q = prod(id);
+    return '<button data-view-size="'+id+'" class="'+(id===viewProd?"on":"")+'" aria-pressed="'+(id===viewProd)+'">'+q.size+'</button>';
+  }).join("");
+}
+function setViewProd(id){
+  var p = prod(id); if(!p) return;
+  viewProd = id;
+  byId("viewImg").src = p.img;
+  byId("viewImg").alt = CHAMPS[viewKey].name+" "+p.size+" Moments Paris — arte premium";
+  byId("viewPrice").textContent = money(p.price);
+  byId("viewAdd").dataset.add = p.id;
+  renderViewSizes();
+}
+function openChampView(key){
+  var c = CHAMPS[key]; if(!c) return;
+  viewKey = key;
+  var v = byId("champView");
+  v.dataset.scene = key;
+  byId("viewName").textContent = c.name;
+  byId("viewInsp").textContent = prod(c.ids[0]).insp;
+  byId("viewSlogan").textContent = c.slogan;
+  byId("viewDesc").textContent = c.desc;
+  if(c.notes){
+    byId("viewNotes").innerHTML = c.notes.map(function(n){
+      return '<div class="prow2"><dt>'+n[0]+'</dt><dd>'+n[1]+'</dd></div>';
+    }).join("");
+    byId("viewPyramid").hidden = false;
+  } else {
+    byId("viewNotes").innerHTML = "";
+    byId("viewPyramid").hidden = true;
+  }
+  setViewProd(key===currentChamp ? currentSceneProd : c.ids[0]);
+  viewLastFocus = document.activeElement;
+  v.hidden = false;
+  v.classList.add("open");
+  v.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  byId("viewClose").focus();
+}
+function closeChampView(){
+  var v = byId("champView");
+  if(v.hidden) return;
+  v.classList.remove("open");
+  v.hidden = true;
+  if(!byId("drawer").classList.contains("open") && !byId("panel").classList.contains("open"))
+    document.body.style.overflow = "";
+  if(viewLastFocus && viewLastFocus.focus) viewLastFocus.focus();
+}
+document.addEventListener("click", function(ev){
+  var cv = ev.target.closest("[data-champ-view]");
+  if(cv){ openChampView(cv.dataset.champView); return; }
+  var vs = ev.target.closest("[data-view-size]");
+  if(vs){ setViewProd(vs.dataset.viewSize); return; }
+  if(ev.target === byId("champView")) closeChampView();
+});
+byId("viewClose").addEventListener("click", closeChampView);
+byId("heroImgWrap").addEventListener("click", function(){ openChampView(currentChamp); });
+byId("heroImgWrap").addEventListener("keydown", function(e){
+  if(e.key==="Enter" || e.key===" "){ e.preventDefault(); openChampView(currentChamp); }
+});
+document.addEventListener("keydown", function(e){
+  var v = byId("champView");
+  if(v.hidden) return;
+  if(e.key==="Escape"){ closeChampView(); return; }
+  if(e.key==="Tab"){
+    var f = v.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+    var list = [];
+    f.forEach(function(el){ if(!el.disabled && el.offsetParent !== null) list.push(el); });
+    if(!list.length) return;
+    var first = list[0], last = list[list.length-1];
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ===== Parallax da cena (só transform; desligado em reduced-motion) ===== */
+if(!reducedMotion){
+  var heroEl = byId("hero"), wrapEl = byId("heroImgWrap"),
+      glowEl = heroEl.querySelector(".hero-glow"), copyEl = heroEl.querySelector(".hero-copy"),
+      ticking = false;
+  function parallax(){
+    ticking = false;
+    var h = heroEl.offsetHeight || 1;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var p = Math.max(0, Math.min(1, y / h));
+    var base = window.innerWidth <= 760 ? "translateX(50%) " : "";
+    wrapEl.style.transform = base + "translateY("+(p*64)+"px) scale("+(1+p*0.05)+")";
+    glowEl.style.transform = "translateY("+(-p*44)+"px) scale("+(1+p*0.12)+")";
+    copyEl.style.transform = "translateY("+(-p*20)+"px)";
+    copyEl.style.opacity = String(1 - p*0.5);
+  }
+  window.addEventListener("scroll", function(){
+    if(!ticking){ ticking = true; window.requestAnimationFrame(parallax); }
+  }, {passive:true});
+  window.addEventListener("resize", parallax);
+  parallax();
 }
 setScene("verus");
 }catch(e){ /* efeitos são opcionais: loja segue funcionando sem eles */ }
