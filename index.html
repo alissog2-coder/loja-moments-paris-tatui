@@ -270,13 +270,69 @@
     .hero,.hero img,.casa-card,.wafloat{transition:none!important}
     body.js-reveal .reveal{opacity:1;transform:none}
   }
+  /* ===== Topo limpo (2026-12-23) — respiro, nível marca famosa ===== */
+  .topbar{background:rgba(11,10,8,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(232,200,119,.14);box-shadow:none}
+  .topbar .wrap{padding-top:14px;padding-bottom:14px}
+  .brand{font-size:1.05rem;letter-spacing:.06em}
+  .brand-city{font-family:Archivo,sans-serif;font-size:.8rem;color:var(--muted);letter-spacing:.04em}
+  .cartbtn{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+    border-color:rgba(232,200,119,.35);min-height:40px;padding:6px 14px;font-size:.92rem}
+
+  .hero[data-scene="verus"]{background:radial-gradient(680px 420px at 30% 20%,rgba(201,162,75,.20),transparent 65%),linear-gradient(170deg,#14110c,#0b0a08 75%)}
+  .hero[data-scene="venerata"]{background:radial-gradient(680px 420px at 30% 20%,rgba(190,64,84,.20),transparent 65%),linear-gradient(170deg,#180d10,#0b0a08 75%)}
+  .hero[data-scene="delune"]{background:radial-gradient(680px 420px at 30% 20%,rgba(120,150,210,.18),transparent 65%),linear-gradient(170deg,#0d1220,#0b0a08 75%)}
+  .hero[data-scene="hayal"]{background:radial-gradient(680px 420px at 30% 20%,rgba(46,160,140,.17),transparent 65%),linear-gradient(170deg,#0c1714,#0b0a08 75%)}
+  .hero .hero-wrap{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:56px;align-items:center;
+    padding-top:52px;padding-bottom:56px}
+  .hero img{border:0;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);max-height:560px}
+  .hero-copy{min-width:0}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:600;margin:0 0 10px;letter-spacing:.01em}
+  .hero-sub{color:var(--muted);font-size:1.02rem;margin:0 0 34px}
+  .buyline{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .sizeseg{display:flex;gap:18px;margin:0}
+  .sizeseg button{min-height:44px;padding:6px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;
+    background:transparent;color:var(--muted);font-weight:600;font-size:.98rem}
+  .sizeseg button.on{background:transparent;color:var(--ink);border-bottom-color:var(--gold)}
+  .sprice{font-size:1.45rem;font-weight:700;color:var(--gold2)}
+  .sadd{min-height:50px;padding:12px 26px;border:0;border-radius:999px;font-weight:700;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205}
+  .sadd:active{transform:scale(.98)}
+  .champbar{display:flex;gap:26px;flex-wrap:wrap;margin:44px 0 0;padding-top:22px;
+    border-top:1px solid rgba(232,200,119,.16)}
+  .champbtn{min-height:44px;padding:6px 2px;border:0;border-bottom:2px solid transparent;border-radius:0;
+    background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+    color:var(--muted);font-weight:600;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+  .champbtn.on{background:transparent;color:var(--gold2);border-bottom-color:var(--gold)}
+
+  .tools{position:static;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+    border-bottom:0;padding:30px 0 4px}
+  .search{background:var(--bg2);border-color:var(--line);box-shadow:none}
+  .chips{margin-top:14px}
+  .chip{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;min-height:38px;padding:6px 14px;font-size:.92rem}
+
+  section{padding:40px 0 6px}
+  .casa-grid{gap:20px}
+  .wafloat{min-height:52px;width:52px;padding:0;justify-content:center;
+    background:rgba(18,140,72,.82);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  @media(max-width:760px){
+    .hero .hero-wrap{grid-template-columns:1fr;gap:30px;padding-top:28px;padding-bottom:40px}
+    .hero img{order:0;max-height:none}
+    .hero h1{font-size:2.5rem}
+    .hero-sub{margin-bottom:26px}
+    .buyline{gap:16px}
+    .sadd{flex:1 1 100%;min-height:54px}
+    .champbar{gap:18px;margin-top:34px}
+    .champbtn{font-size:.8rem;letter-spacing:.1em}
+  }
+
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="wrap">
-    <div class="brand"><small>Franquia · Tatuí/SP</small>Moments Paris</div>
+    <div class="brand">Moments Paris <span class="brand-city">· Tatuí</span></div>
     <button class="cartbtn" id="openCart" aria-label="Abrir sacola">
       Sacola <span class="n" id="cartCount">0</span>
     </button>
@@ -284,36 +340,23 @@
 </header>
 
 <div class="hero" id="hero" data-scene="verus">
-  <div class="wrap">
-    <div>
-      <h1>Perfume de grife,<br><em>preço que cabe no bolso.</em></h1>
-      <p>Fragrâncias inspiradas nas grifes mais desejadas do mundo e criações exclusivas
-         premiadas da Moments Paris. Monte seu pedido aqui e finalize no WhatsApp.</p>
+  <div class="wrap hero-wrap">
+    <img id="hero-img" alt="Verus Moments Paris — arte premium do campeão premiado">
+    <div class="hero-copy">
+      <h1 id="sceneName">Verus</h1>
+      <p class="hero-sub" id="sceneInsp">Criação exclusiva Moments Paris</p>
+      <div class="buyline">
+        <div class="sizeseg" id="sceneSizes" role="group" aria-label="Tamanho"></div>
+        <span class="sprice" id="scenePrice">R$ 45,00</span>
+        <button class="sadd" id="sceneAdd" data-add="verus-15-ml">Adicionar à sacola</button>
+      </div>
       <div class="champbar" role="group" aria-label="Campeões premiados">
         <button class="champbtn on" data-champ="verus" aria-pressed="true">Verus</button>
         <button class="champbtn" data-champ="venerata" aria-pressed="false">Venerata</button>
         <button class="champbtn" data-champ="delune" aria-pressed="false">DeLune</button>
         <button class="champbtn" data-champ="hayal" aria-pressed="false">Hayal</button>
       </div>
-      <div class="scenebox" aria-live="polite">
-        <div class="sname" id="sceneName">Verus</div>
-        <div class="sinsp" id="sceneInsp">Criação exclusiva Moments Paris · campeão premiado</div>
-        <div class="sizeseg" id="sceneSizes" role="group" aria-label="Tamanho"></div>
-        <div class="srow">
-          <span class="sprice" id="scenePrice">R$ 45,00</span>
-          <button class="sadd" id="sceneAdd" data-add="verus-15-ml">Adicionar à sacola</button>
-        </div>
-      </div>
-      <p style="margin-top:16px"><a class="cta" href="#catalogo">Ver o catálogo completo</a></p>
     </div>
-    <img id="hero-img" alt="Verus Moments Paris — arte premium do campeão premiado">
-  </div>
-  <div class="wrap perks">
-    <span><b>15 ml por R$ 45</b></span>
-    <span>Catálogo completo: <b>309 produtos</b></span>
-    <span>Entrega em <b>Tatuí e região</b></span>
-    <span>Pagamento no <b>Pix, cartão ou dinheiro</b></span>
-    <span>Pedido direto no <b>WhatsApp</b></span>
   </div>
 </div>
 
@@ -330,13 +373,13 @@
 <main class="wrap" id="catalogo">
   <section id="selecao-da-casa">
     <h2>Seleção da casa</h2>
-    <p class="sub">Os campeões premiados da Moments Paris — criações exclusivas que colocaram a marca entre as melhores do Brasil.</p>
+    <p class="sub">Os campeões premiados da casa.</p>
     <div class="casa-grid" id="casaGrid"></div>
   </section>
 
   <section>
     <h2>Catálogo</h2>
-    <p class="sub" id="catSub">Todos os produtos dos catálogos Moments Paris e Crystallini, com artes premium no padrão preto e dourado da Moments Paris. Toque em “Adicionar” e finalize na sacola.</p>
+    <p class="sub" id="catSub">309 produtos · pedido pelo WhatsApp.</p>
     <div class="grid" id="grid"></div>
     <button class="copy" id="moreBtn" hidden>Ver mais produtos</button>
     <p class="empty" id="empty" hidden>Nenhum perfume encontrado com esse nome. Tente outra busca.</p>
@@ -455,7 +498,6 @@
 
 <a class="wafloat" id="waFloat" href="https://api.whatsapp.com/send?phone=5515997974965&text=Ol%C3%A1!%20Vim%20pela%20loja%20on-line%20e%20quero%20saber%20mais%20sobre%20os%20perfumes." target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-  WhatsApp
 </a>
 <div class="toast" id="toast" role="status"></div>
 
@@ -714,12 +756,12 @@ function setScene(key, prodId){
     b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
   });
   byId("sceneName").textContent = c.name;
-  byId("sceneInsp").textContent = p.insp + " · campeão premiado";
+  byId("sceneInsp").textContent = p.insp;
   byId("scenePrice").textContent = money(p.price);
   byId("sceneAdd").dataset.add = p.id;
   byId("sceneSizes").innerHTML = c.ids.map(function(id){
     var q = prod(id);
-    return '<button data-scene-size="'+id+'" data-champ-key="'+key+'" class="'+(id===p.id?"on":"")+'" aria-pressed="'+(id===p.id)+'">'+q.size+" · "+money(q.price)+'</button>';
+    return '<button data-scene-size="'+id+'" data-champ-key="'+key+'" class="'+(id===p.id?"on":"")+'" aria-pressed="'+(id===p.id)+'">'+q.size+'</button>';
   }).join("");
   var img = byId("hero-img");
   img.alt = c.name+" "+p.size+" Moments Paris — arte premium do campeão premiado";
