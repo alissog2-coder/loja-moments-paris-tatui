@@ -672,7 +672,7 @@
     <div class="brand">Moments Paris <span class="brand-city">· Tatuí</span></div>
     <button class="accountbtn" id="accountBtn" type="button" aria-haspopup="dialog">Entrar</button>
     <button class="cartbtn" id="openCart" aria-label="Abrir sacola">
-      Sacola <span class="n" id="cartCount">0</span>
+      <span id="cartLabel">Sacola</span> <span class="n" id="cartCount">0</span>
     </button>
   </div>
 </header>
@@ -1266,6 +1266,21 @@ function renderConsultantBar(){
   var c = byId("consultantCount");
   if(c) c.textContent = count;
   bar.hidden = !(consultantMode && isApprovedConsultant());
+  try{
+    var rotulo = byId("cartLabel"), botao = byId("openCart");
+    if(consultantMode && isApprovedConsultant()){
+      if(rotulo) rotulo.textContent = "Pedido";
+      byId("cartCount").textContent = count;
+      if(botao) botao.setAttribute("aria-label", "Abrir pedido do consultor");
+    }else{
+      if(rotulo) rotulo.textContent = "Sacola";
+      if(botao) botao.setAttribute("aria-label", "Abrir sacola");
+      if(typeof cart !== "undefined"){
+        byId("cartCount").textContent =
+          Object.keys(cart).reduce(function(s2,id){ return s2 + (cart[id] > 0 ? cart[id] : 0); }, 0);
+      }
+    }
+  }catch(e){}
 }
 function setConsultantMode(on){
   consultantMode = !!(on && isApprovedConsultant());
@@ -1797,7 +1812,7 @@ function renderCart(){
   var entries = cartEntries();
   var count = entries.reduce(function(s,e){return s+e.qty;},0);
   var total = entries.reduce(function(s,e){return s+e.qty*e.p.price;},0);
-  byId("cartCount").textContent = count;
+  if(!(typeof consultantMode !== "undefined" && consultantMode)) byId("cartCount").textContent = count;
   byId("cartEmpty").hidden = entries.length>0;
   byId("cartSavedHint").hidden = entries.length===0;
   try{ byId("cartSavedHint").textContent = account && account.cliente ? "Sua sacola fica salva neste aparelho e na sua conta — volte quando quiser que ela estará aqui." : "Sua sacola fica salva neste aparelho — volte quando quiser que ela estará aqui."; }catch(e){}
@@ -1868,10 +1883,8 @@ document.addEventListener("click", function(ev){
     add._addedTimer = setTimeout(function(){
       add.textContent = add.dataset.label; add.classList.remove("added");
     }, 1500);
-    if(!paraConsultor){
-      var cn = byId("cartCount");
-      cn.classList.remove("pop"); void cn.offsetWidth; cn.classList.add("pop");
-    }
+    var cn = byId("cartCount");
+    cn.classList.remove("pop"); void cn.offsetWidth; cn.classList.add("pop");
   }
   if(inc){ cart[inc.dataset.inc]++; renderCart(); }
   if(dec){ cart[dec.dataset.dec]--; if(cart[dec.dataset.dec]<=0) delete cart[dec.dataset.dec]; renderCart(); }
@@ -1879,7 +1892,7 @@ document.addEventListener("click", function(ev){
 });
 byId("search").addEventListener("input", function(){ shown=48; renderGrid(); });
 byId("moreBtn").addEventListener("click", function(){ shown+=48; renderGrid(); });
-byId("openCart").addEventListener("click", function(){ openDrawer(true); });
+byId("openCart").addEventListener("click", function(){ if(consultantMode && isApprovedConsultant()) openConsultantsModal(); else openDrawer(true); });
 byId("closeCart").addEventListener("click", function(){ openDrawer(false); });
 byId("keepShopping").addEventListener("click", function(){
   openDrawer(false);
