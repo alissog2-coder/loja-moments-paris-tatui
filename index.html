@@ -607,6 +607,16 @@
   .auth-tabs button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:700}
   .auth-tabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205}
   .auth-form{display:grid;gap:12px;margin-top:16px}
+  .auth-form[hidden],#accountGuest[hidden],#accountLogged[hidden],
+  .google-wrap[hidden],.auth-tabs[hidden]{display:none!important}
+  .auth-who{margin-top:16px}
+  .auth-who button{min-height:48px;font-size:1rem}
+  .auth-switch{margin-top:10px}
+  .auth-switch button{min-height:42px}
+  .google-wrap{display:grid;gap:12px;margin-top:16px}
+  .google-ou{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}
+  .google-ou::before,.google-ou::after{content:"";flex:1;height:1px;background:rgba(232,200,119,.3)}
+  #googleBtn{display:flex;justify-content:center;min-height:44px}
   .auth-form label{font-size:.86rem;color:var(--muted);display:grid;gap:6px}
   .auth-form input{width:100%;min-height:50px;padding:12px 14px;border-radius:13px;color:var(--ink);
     border:1px solid rgba(232,200,119,.3);background:rgba(0,0,0,.34);outline:none}
@@ -756,7 +766,7 @@
       </nav>
       <details id="privacidade">
         <summary>Política de privacidade</summary>
-        <p>Esta loja é da Franquia Moments Paris Tatuí. Sem cadastro, sua sacola fica salva apenas no seu aparelho, no armazenamento do navegador, e os dados que você digita na sacola (nome, endereço de entrega e observações) vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Se você criar uma conta — o cadastro é opcional — guardamos em nosso servidor seguro seu nome e e-mail, sua senha apenas de forma protegida (nunca em texto puro), a sacola da sua conta e os pedidos registrados, para sua sacola e seu histórico acompanharem você. Consultores aprovados informam também só os 3 primeiros dígitos do CPF, usados apenas para lançar seus pontos na Moments Paris; nunca pedimos nem guardamos o CPF inteiro. Não usamos cookies de rastreamento nem vendemos seus dados. Limpar os dados do navegador apaga a sacola salva no aparelho e a sessão neste aparelho. Para pedir a exclusão da sua conta e dos seus dados, fale com a gente no WhatsApp.</p>
+        <p>Esta loja é da Franquia Moments Paris Tatuí. Sem cadastro, sua sacola fica salva apenas no seu aparelho, no armazenamento do navegador, e os dados que você digita na sacola (nome, endereço de entrega e observações) vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Se você criar uma conta — o cadastro é opcional — guardamos em nosso servidor seguro seu nome e e-mail, sua senha apenas de forma protegida (nunca em texto puro), a sacola da sua conta e os pedidos registrados, para sua sacola e seu histórico acompanharem você. Cliente pode entrar com e-mail e senha ou com a conta Google (guardamos nome e e-mail). Consultores informam o login da Moments Paris e só os 3 primeiros dígitos do CPF, usados apenas para lançar seus pontos na Moments Paris; nunca pedimos nem guardamos o CPF inteiro. Não usamos cookies de rastreamento nem vendemos seus dados. Limpar os dados do navegador apaga a sacola salva no aparelho e a sessão neste aparelho. Para pedir a exclusão da sua conta e dos seus dados, fale com a gente no WhatsApp.</p>
       </details>
       <details id="termos">
         <summary>Termos de uso</summary>
@@ -885,12 +895,16 @@
     </div>
 
     <div id="accountGuest">
-      <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+      <div class="auth-tabs auth-who" role="tablist" aria-label="Você é cliente ou consultor?">
+        <button id="tabCliente" type="button" class="on" role="tab" aria-selected="true">Cliente</button>
+        <button id="tabConsultor" type="button" role="tab" aria-selected="false">Consultor</button>
+      </div>
+      <div class="auth-tabs auth-switch" role="tablist" aria-label="Entrar ou cadastrar">
         <button id="tabLogin" type="button" class="on" role="tab" aria-selected="true">Entrar</button>
         <button id="tabRegister" type="button" role="tab" aria-selected="false">Criar conta</button>
       </div>
 
-      <form class="auth-form" id="loginForm">
+      <form class="auth-form" id="clientLoginForm">
         <label>E-mail
           <input id="loginEmail" type="email" autocomplete="email" required placeholder="seu@email.com">
         </label>
@@ -899,8 +913,12 @@
         </label>
         <button class="auth-submit" id="loginSubmit" type="submit">Entrar</button>
       </form>
+      <div class="google-wrap" id="googleWrap" hidden>
+        <div class="google-ou">ou</div>
+        <div id="googleBtn"></div>
+      </div>
 
-      <form class="auth-form" id="registerForm" hidden>
+      <form class="auth-form" id="clientRegisterForm" hidden>
         <label>Nome
           <input id="registerName" type="text" autocomplete="name" required maxlength="80" placeholder="Como podemos te chamar?">
         </label>
@@ -910,13 +928,34 @@
         <label>Senha
           <input id="registerPassword" type="password" autocomplete="new-password" required minlength="6" maxlength="100" placeholder="Pelo menos 6 caracteres">
         </label>
-        <div id="cpf3Field" hidden>
-          <label>3 primeiros dígitos do CPF
-            <input id="registerCpf3" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" placeholder="Ex.: 123">
-          </label>
-          <p class="field-note">Só os 3 primeiros dígitos, para lançarmos seus pontos na Moments Paris. Não pedimos nem guardamos seu CPF inteiro.</p>
-        </div>
         <button class="auth-submit" id="registerSubmit" type="submit">Criar conta</button>
+      </form>
+
+      <form class="auth-form" id="consultantLoginForm" hidden>
+        <label>Seu login da Moments Paris
+          <input id="consultantLogin" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40" placeholder="Ex.: maria.moments01">
+        </label>
+        <label>Senha da nossa loja
+          <input id="consultantLoginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+        </label>
+        <button class="auth-submit" id="consultantLoginSubmit" type="submit">Entrar como consultor</button>
+      </form>
+
+      <form class="auth-form" id="consultantRegisterForm" hidden>
+        <label>Nome
+          <input id="consultantName" type="text" autocomplete="name" required maxlength="80" placeholder="Seu nome">
+        </label>
+        <label>Seu login da Moments Paris
+          <input id="consultantRegisterLogin" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40" placeholder="Ex.: maria.moments01">
+        </label>
+        <label>3 primeiros dígitos do CPF
+          <input id="registerCpf3" type="text" inputmode="numeric" autocomplete="off" required maxlength="3" pattern="[0-9]{3}" placeholder="Ex.: 123">
+        </label>
+        <p class="field-note">Só os 3 primeiros dígitos, para lançarmos seus pontos na Moments Paris. Não pedimos nem guardamos seu CPF inteiro.</p>
+        <label>Crie uma senha só para a nossa loja
+          <input id="consultantRegisterPassword" type="password" autocomplete="new-password" required minlength="6" maxlength="100" placeholder="Pelo menos 6 caracteres">
+        </label>
+        <button class="auth-submit" id="consultantRegisterSubmit" type="submit">Cadastrar como consultor</button>
       </form>
     </div>
 
@@ -1003,12 +1042,18 @@ function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036
    Sem login ou com o backend fora do ar, a loja funciona como antes:
    sacola salva no aparelho e pedido pelo WhatsApp. Nenhum segredo aqui. */
 var API = "https://loja-moments-paris-tatui.franquiamomentsparistatui.workers.dev";
+/* Entrar com Google (cliente): preencher com o Client ID do
+   Google Cloud. É valor público, não é segredo. Vazio = botão
+   Google escondido e a loja funciona com e-mail e senha. */
+var GOOGLE_CLIENT_ID = "818802463710-jqv7al8vkokihbo02btus6s0m5jk13c0.apps.googleusercontent.com";
 var ACCOUNT_KEY = "loja-moments-conta-v1";
 var CONSULTANT_CART_KEY = "loja-moments-sacola-consultor-v1";
 var account = null;
 var consultantMode = false;
 var consultantCart = {};
 var authIntent = "cliente"; /* cliente | consultor */
+var authMode = "login"; /* login | register */
+var googleScriptLoading = false;
 var bagSyncTimer = null;
 var bagSyncSuppressed = false;
 var consultantHistoryLoaded = false;
@@ -1205,8 +1250,12 @@ function updateAccountUi(){
     var status = "";
     if(isApprovedConsultant()) status = " Consultor aprovado: o preço de consultor fica na área de consultores.";
     else if(isPendingConsultant()) status = " Seu cadastro de consultor está aguardando aprovação do Alisson.";
+    var quem = account.cliente.login_moments
+      ? "login Moments <b>" + escapeHtml(account.cliente.login_moments) + "</b>" +
+        (account.cliente.cpf3 ? " · CPF (3 primeiros dígitos): <b>" + escapeHtml(account.cliente.cpf3) + "</b>" : "")
+      : escapeHtml(account.cliente.email || "");
     byId("accountLoggedText").innerHTML =
-      "Olá, <b>" + escapeHtml(account.cliente.nome) + "</b> (" + escapeHtml(account.cliente.email) + ")." +
+      "Olá, <b>" + escapeHtml(account.cliente.nome) + "</b> (" + quem + ")." +
       " Sua sacola fica salva neste aparelho e na sua conta." + escapeHtml(status);
   }
 }
@@ -1227,38 +1276,98 @@ function setConsultantMode(on){
     sub.textContent = "Preço de consultor ativo — toque em Adicionar para montar o pedido da semana.";
   }
 }
-function showAuthTab(tab){
-  var login = tab !== "register";
+function showAuth(){
+  var consultor = authIntent === "consultor";
+  var login = authMode !== "register";
+  byId("tabCliente").classList.toggle("on", !consultor);
+  byId("tabConsultor").classList.toggle("on", consultor);
+  byId("tabCliente").setAttribute("aria-selected", consultor ? "false" : "true");
+  byId("tabConsultor").setAttribute("aria-selected", consultor ? "true" : "false");
   byId("tabLogin").classList.toggle("on", login);
   byId("tabRegister").classList.toggle("on", !login);
   byId("tabLogin").setAttribute("aria-selected", login ? "true" : "false");
-  byId("tabRegister").setAttribute("aria-selected", !login ? "true" : "false");
-  byId("loginForm").hidden = !login;
-  byId("registerForm").hidden = login;
-  var consultantRegister = authIntent === "consultor" && !login;
-  byId("cpf3Field").hidden = !consultantRegister;
-  byId("registerCpf3").required = consultantRegister;
-  byId("accountTitle").textContent = authIntent === "consultor"
-    ? (login ? "Entrar como consultor" : "Quero ser consultor")
-    : "Sua conta";
-  byId("accountSubtitle").textContent = authIntent === "consultor"
-    ? "Entre com seu login de consultor ou cadastre-se para o Alisson aprovar."
-    : "Entre para sua sacola acompanhar você. Comprar sem conta continua igual.";
-  byId("registerSubmit").textContent = authIntent === "consultor" ? "Cadastrar como consultor" : "Criar conta";
+  byId("tabRegister").setAttribute("aria-selected", login ? "false" : "true");
+  byId("tabRegister").textContent = consultor ? "Cadastrar" : "Criar conta";
+  /* Um formulário por vez, nunca empilhados. */
+  byId("clientLoginForm").hidden = consultor || !login;
+  byId("clientRegisterForm").hidden = consultor || login;
+  byId("consultantLoginForm").hidden = !consultor || !login;
+  byId("consultantRegisterForm").hidden = !consultor || login;
+  byId("accountTitle").textContent = consultor
+    ? (login ? "Entrar como consultor" : "Cadastrar consultor")
+    : (login ? "Entrar" : "Criar conta");
+  byId("accountSubtitle").textContent = consultor
+    ? (login
+        ? "Entre com seu login da Moments Paris e a senha da nossa loja."
+        : "Cadastre seu login da Moments Paris e os 3 primeiros dígitos do CPF. O Alisson aprova e o preço de consultor aparece.")
+    : "Entre com e-mail e senha ou com Google. Comprar sem conta continua igual.";
+  initGoogleButton();
+}
+function showAuthTab(tab){
+  authMode = tab === "register" ? "register" : "login";
+  showAuth();
+}
+function handleGoogleCredential(response){
+  var credential = response && response.credential;
+  if(!credential){
+    setBox("accountError", "Não consegui confirmar sua conta Google. Tente de novo.");
+    return;
+  }
+  clearAuthMessages();
+  apiFetch("/login-google", {method:"POST", body:{credential:credential}})
+    .then(function(data){ return afterAuth(data, "cliente"); })
+    .catch(function(err){ setBox("accountError", friendlyError(err)); });
+}
+function initGoogleButton(){
+  var wrap = byId("googleWrap");
+  if(!wrap) return;
+  var mostrar = !!GOOGLE_CLIENT_ID && authIntent === "cliente" && authMode === "login" && !account;
+  wrap.hidden = !mostrar;
+  if(!mostrar) return;
+  function render(){
+    try{
+      if(window.google && google.accounts && google.accounts.id){
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: handleGoogleCredential
+        });
+        byId("googleBtn").innerHTML = "";
+        google.accounts.id.renderButton(byId("googleBtn"), {
+          theme: "outline", size: "large", text: "continue_with",
+          shape: "pill", locale: "pt-BR", width: 320
+        });
+        return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  if(render()) return;
+  if(googleScriptLoading) return;
+  googleScriptLoading = true;
+  var script = document.createElement("script");
+  script.src = "https://accounts.google.com/gsi/client";
+  script.async = true;
+  script.defer = true;
+  script.onload = function(){ googleScriptLoading = false; render(); };
+  script.onerror = function(){ googleScriptLoading = false; wrap.hidden = true; };
+  document.head.appendChild(script);
 }
 function openAccountModal(intent, tab){
   authIntent = intent === "consultor" ? "consultor" : "cliente";
+  authMode = tab === "register" ? "register" : "login";
   clearAuthMessages();
   updateAccountUi();
-  showAuthTab(tab || "login");
+  showAuth();
   var modal = byId("accountModal");
   modal.hidden = false;
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
   setTimeout(function(){
     try{
+      var visivel = ["clientLoginForm","clientRegisterForm","consultantLoginForm","consultantRegisterForm"]
+        .map(byId).filter(function(f){ return f && !f.hidden; })[0];
       var target = account ? byId("closeAccount") :
-        (byId("loginForm").hidden ? byId("registerName") : byId("loginEmail"));
+        (visivel ? visivel.querySelector("input") : byId("closeAccount"));
       if(target) target.focus();
     }catch(e){}
   }, 50);
@@ -1326,9 +1435,11 @@ function consultantOrderText(){
   var total = entries.reduce(function(s,e){ return s + e.qty * consultantPrice(e.p); },0);
   var nome = account && account.cliente ? account.cliente.nome : "";
   var cpf3 = account && account.cliente ? (account.cliente.cpf3 || "") : "";
+  var loginMoments = account && account.cliente ? (account.cliente.login_moments || "") : "";
   var lines = [
     "Olá, Alisson! Pedido da semana do consultor:",
     "Nome: " + nome,
+    "Login Moments: " + loginMoments,
     "CPF (3 primeiros dígitos): " + cpf3,
     ""
   ];
@@ -1373,13 +1484,15 @@ function renderConsultants(){
   }else if(isPendingConsultant()){
     box.innerHTML =
       '<div class="pending-box"><b>Cadastro recebido, ' + escapeHtml(firstName(account.cliente.nome)) + '!</b><br>' +
-      'Sua conta de consultor está aguardando aprovação do Alisson. Assim que ele aprovar, o preço de consultor aparece aqui e você poderá montar o pedido da semana.</div>' +
+      'Sua conta de consultor está aguardando aprovação do Alisson' +
+      (account.cliente.login_moments ? ' (login Moments: <b>' + escapeHtml(account.cliente.login_moments) + '</b>)' : '') +
+      '. Assim que ele aprovar, o preço de consultor aparece aqui e você poderá montar o pedido da semana.</div>' +
       '<p class="consultant-copy">Enquanto isso, você continua podendo comprar normalmente como cliente.</p>' +
       '<div class="consultant-actions"><button id="pendingShopBtn" type="button">Continuar na loja</button>' +
       '<button class="whats" id="consultantWhatsBtn" type="button">Falar com o Alisson no WhatsApp</button></div>';
   }else if(!isApprovedConsultant()){
     box.innerHTML =
-      '<p class="consultant-copy">Você está logado como cliente. Para montar o pedido da semana com preço de consultor, cadastre-se como consultor e aguarde a aprovação do Alisson.</p>' +
+      '<p class="consultant-copy">Você está logado como cliente. Para montar o pedido da semana com preço de consultor, cadastre-se como consultor com seu login da Moments Paris e aguarde a aprovação do Alisson.</p>' +
       '<div class="consultant-actions"><button class="primary" id="consultantRegisterBtn" type="button">Quero ser consultor</button>' +
       '<button class="whats" id="consultantWhatsBtn" type="button">Chamar no WhatsApp</button></div>';
   }else{
@@ -1396,8 +1509,10 @@ function renderConsultants(){
         '<span class="val">' + money(e.qty * consultantPrice(e.p)) + '</span></div>';
     }).join("") : '<p class="consultant-bag-empty">Seu pedido da semana está vazio. Ative os preços de consultor, escolha no catálogo e volte aqui para enviar.</p>';
     box.innerHTML =
-      '<p class="consultant-copy">Olá, <b>' + escapeHtml(account.cliente.nome) + '</b> · CPF (3 primeiros dígitos): <b>' +
-      escapeHtml(account.cliente.cpf3 || "") + '</b>. Sua sacola de consultor é separada da sacola de cliente.</p>' +
+      '<p class="consultant-copy">Olá, <b>' + escapeHtml(account.cliente.nome) + '</b>' +
+      (account.cliente.login_moments ? ' · login Moments: <b>' + escapeHtml(account.cliente.login_moments) + '</b>' : '') +
+      ' · CPF (3 primeiros dígitos): <b>' + escapeHtml(account.cliente.cpf3 || "") +
+      '</b>. Sua sacola de consultor é separada da sacola de cliente.</p>' +
       '<div class="consultant-actions">' +
       '<button class="primary" id="activateConsultantPrices" type="button">' +
       (consultantMode ? 'Ver catálogo com preço de consultor' : 'Ativar preço de consultor no catálogo') + '</button></div>' +
@@ -1417,10 +1532,6 @@ function bindConsultantButtons(){
       activate = byId("activateConsultantPrices"), send = byId("sendConsultantOrder");
   if(login) login.addEventListener("click", function(){ closeConsultantsModal(); openAccountModal("consultor","login"); });
   if(reg) reg.addEventListener("click", function(){
-    if(account && !isPendingConsultant() && !isApprovedConsultant()){
-      setBox("consultantsError", "Você já tem uma conta de cliente com este e-mail. Fale com o Alisson no WhatsApp para ele transformar sua conta em consultor.");
-      return;
-    }
     closeConsultantsModal(); openAccountModal("consultor","register");
   });
   if(whats) whats.addEventListener("click", function(){
@@ -1445,6 +1556,8 @@ function loadConsultantHistory(){
       var who = data && data.consultor ? data.consultor : {};
       box.innerHTML = '<h3>Meus pedidos da semana</h3>' +
         '<p class="field-note">' + escapeHtml(who.nome || account.cliente.nome) +
+        ((who.login_moments || account.cliente.login_moments)
+          ? ' · login Moments: ' + escapeHtml(who.login_moments || account.cliente.login_moments) : '') +
         ' · CPF (3 primeiros dígitos): ' + escapeHtml(who.cpf3 || account.cliente.cpf3 || "") + '</p>' +
         ordersHtml(data && data.pedidos, "Você ainda não enviou nenhum pedido da semana.");
     }
@@ -1495,6 +1608,12 @@ function bindAccountAndConsultants(){
   byId("closeAccount").addEventListener("click", closeAccountModal);
   byId("openConsultants").addEventListener("click", openConsultantsModal);
   byId("closeConsultants").addEventListener("click", closeConsultantsModal);
+  byId("tabCliente").addEventListener("click", function(){
+    clearAuthMessages(); authIntent = "cliente"; showAuth();
+  });
+  byId("tabConsultor").addEventListener("click", function(){
+    clearAuthMessages(); authIntent = "consultor"; showAuth();
+  });
   byId("tabLogin").addEventListener("click", function(){ clearAuthMessages(); showAuthTab("login"); });
   byId("tabRegister").addEventListener("click", function(){ clearAuthMessages(); showAuthTab("register"); });
   byId("accountModal").addEventListener("click", function(ev){ if(ev.target === this) closeAccountModal(); });
@@ -1532,7 +1651,7 @@ function bindAccountAndConsultants(){
   byId("registerCpf3").addEventListener("input", function(){
     this.value = this.value.replace(/\D/g,"").slice(0,3);
   });
-  byId("loginForm").addEventListener("submit", function(ev){
+  byId("clientLoginForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     clearAuthMessages();
     setBusy("loginSubmit", true, "Entrando…");
@@ -1542,37 +1661,72 @@ function bindAccountAndConsultants(){
     }}).then(function(data){
       setBusy("loginSubmit", false);
       byId("loginPassword").value = "";
-      return afterAuth(data, authIntent);
+      return afterAuth(data, "cliente");
     }).catch(function(err){
       setBusy("loginSubmit", false);
       setBox("accountError", friendlyError(err));
     });
   });
-  byId("registerForm").addEventListener("submit", function(ev){
+  byId("clientRegisterForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     clearAuthMessages();
-    var body = {
+    setBusy("registerSubmit", true, "Criando conta…");
+    apiFetch("/cadastro", {method:"POST", body:{
       nome:byId("registerName").value.trim(),
       email:byId("registerEmail").value.trim(),
       senha:byId("registerPassword").value
-    };
-    if(authIntent === "consultor"){
-      var cpf3 = byId("registerCpf3").value.trim();
-      if(!/^\d{3}$/.test(cpf3)){
-        setBox("accountError", "Informe só os 3 primeiros dígitos do seu CPF (ex.: 123), para lançarmos seus pontos.");
-        byId("registerCpf3").focus();
-        return;
-      }
-      body.quer_consultor = true;
-      body.cpf3 = cpf3;
-    }
-    setBusy("registerSubmit", true, "Criando conta…");
-    apiFetch("/cadastro", {method:"POST", body:body}).then(function(data){
+    }}).then(function(data){
       setBusy("registerSubmit", false);
       byId("registerPassword").value = "";
-      return afterAuth(data, authIntent);
+      return afterAuth(data, "cliente");
     }).catch(function(err){
       setBusy("registerSubmit", false);
+      setBox("accountError", friendlyError(err));
+    });
+  });
+  byId("consultantLoginForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    clearAuthMessages();
+    setBusy("consultantLoginSubmit", true, "Entrando…");
+    apiFetch("/login-consultor", {method:"POST", body:{
+      login_moments:byId("consultantLogin").value.trim().toLowerCase(),
+      senha:byId("consultantLoginPassword").value
+    }}).then(function(data){
+      setBusy("consultantLoginSubmit", false);
+      byId("consultantLoginPassword").value = "";
+      return afterAuth(data, "consultor");
+    }).catch(function(err){
+      setBusy("consultantLoginSubmit", false);
+      setBox("accountError", friendlyError(err));
+    });
+  });
+  byId("consultantRegisterForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    clearAuthMessages();
+    var loginMoments = byId("consultantRegisterLogin").value.trim().toLowerCase();
+    var cpf3 = byId("registerCpf3").value.trim();
+    if(!/^[a-z0-9._]{3,40}$/.test(loginMoments)){
+      setBox("accountError", "Informe seu login da Moments Paris (ex.: maria.moments01), sem espaços.");
+      byId("consultantRegisterLogin").focus();
+      return;
+    }
+    if(!/^\d{3}$/.test(cpf3)){
+      setBox("accountError", "Informe só os 3 primeiros dígitos do seu CPF (ex.: 123), para lançarmos seus pontos.");
+      byId("registerCpf3").focus();
+      return;
+    }
+    setBusy("consultantRegisterSubmit", true, "Cadastrando…");
+    apiFetch("/cadastro-consultor", {method:"POST", body:{
+      nome:byId("consultantName").value.trim(),
+      login_moments:loginMoments,
+      cpf3:cpf3,
+      senha:byId("consultantRegisterPassword").value
+    }}).then(function(data){
+      setBusy("consultantRegisterSubmit", false);
+      byId("consultantRegisterPassword").value = "";
+      return afterAuth(data, "consultor");
+    }).catch(function(err){
+      setBusy("consultantRegisterSubmit", false);
       setBox("accountError", friendlyError(err));
     });
   });
