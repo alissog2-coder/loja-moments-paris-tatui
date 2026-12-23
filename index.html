@@ -501,6 +501,14 @@
     .hero-imgwrap{top:0;right:0;transform:none;height:100%;width:100%;max-width:none}
     .view-art img{width:min(100%,26vh)}
   }
+
+  /* ===== Desmaterialização em partículas na troca de cena ===== */
+  .dust-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;
+    pointer-events:none;opacity:0}
+  .dust-canvas.on{opacity:1}
+  .view-art{position:relative}
+  .view-art .dust-canvas{border-radius:28px}
+  @media(prefers-reduced-motion:reduce){.dust-canvas{display:none!important}}
 </style>
 </head>
 <body>
@@ -518,6 +526,7 @@
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-imgwrap" id="heroImgWrap" role="button" tabindex="0" aria-label="Conhecer o Verus">
     <img id="hero-img" alt="Verus Moments Paris — arte premium do campeão premiado">
+    <canvas class="dust-canvas" id="heroDust" aria-hidden="true"></canvas>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
@@ -686,7 +695,7 @@
   <div class="view-wrap">
     <button class="view-close" id="viewClose" aria-label="Fechar e voltar para a loja">Fechar ✕</button>
     <div class="view-grid">
-      <div class="view-art"><img id="viewImg" alt=""></div>
+      <div class="view-art"><img id="viewImg" alt=""><canvas class="dust-canvas" id="viewDust" aria-hidden="true"></canvas></div>
       <div class="view-copy">
         <p class="hero-eyebrow" id="viewInsp">Criação exclusiva Moments Paris</p>
         <h2 id="viewName">Verus</h2>
@@ -985,6 +994,131 @@ function heroSrc(key, p){
   return p ? p.img : "";
 }
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Desmaterialização: a cena atual se quebra em partículas douradas que
+   sobem e se dissipam enquanto a nova surge por baixo. Canvas leve,
+   máx. ~900 partículas, DPR limitado; qualquer falha cai no crossfade. */
+var dustState = (typeof WeakMap!=="undefined") ? new WeakMap() : null;
+function dustCancel(img){
+  try{
+    var st = dustState && dustState.get(img);
+    if(st){ st.token++; if(st.raf) cancelAnimationFrame(st.raf);
+      if(st.canvas){ st.canvas.classList.remove("on");
+        var c=st.canvas.getContext("2d"); if(c) c.clearRect(0,0,st.canvas.width,st.canvas.height); } }
+    img.style.opacity="";
+  }catch(e){}
+}
+function crossfadeTo(img, src){
+  img.classList.add("fading");
+  setTimeout(function(){ img.src = src;
+    img.onload = function(){ img.classList.remove("fading"); };
+    setTimeout(function(){ img.classList.remove("fading"); }, 350); }, 220);
+}
+function dematerializeTo(img, canvas, src){
+  if(!src || img.src===src) return;
+  if(reducedMotion){ img.src = src; return; }
+  try{
+    if(!canvas || !canvas.getContext || !img.complete || !img.naturalWidth ||
+       !window.requestAnimationFrame) throw 0;
+    var rect = img.getBoundingClientRect();
+    var W = rect.width, H = rect.height;
+    if(W<40 || H<40) throw 0;
+    var dpr = Math.min(window.devicePixelRatio||1, 1.5);
+    canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+    var ctx = canvas.getContext("2d");
+    if(!ctx) throw 0;
+    /* Recorte "cover" igual ao CSS (object-position 50% 38%). */
+    var nw=img.naturalWidth, nh=img.naturalHeight;
+    var scale=Math.max(W/nw,H/nh), sw=W/scale, sh=H/scale;
+    var sx=(nw-sw)*0.5, sy=(nh-sh)*0.38;
+    /* Amostra de cores da cena atual numa grade (máx. ~900 partículas). */
+    var cols=32, rows=28;
+    var sample=document.createElement("canvas");
+    sample.width=cols; sample.height=rows;
+    var sctx=sample.getContext("2d");
+    if(!sctx) throw 0;
+    sctx.drawImage(img,sx,sy,sw,sh,0,0,cols,rows);
+    var data=sctx.getImageData(0,0,cols,rows).data;
+    var cellW=W/cols, cellH=H/rows, parts=[];
+    for(var gy=0;gy<rows;gy++) for(var gx=0;gx<cols;gx++){
+      var i=(gy*cols+gx)*4;
+      var r=data[i], g=data[i+1], b=data[i+2];
+      /* Realce dourado elegante sobre a cor real da cena. */
+      r=Math.min(255,Math.round(r*0.72+201*0.28+22));
+      g=Math.min(255,Math.round(g*0.72+162*0.28+14));
+      b=Math.min(255,Math.round(b*0.72+75*0.28));
+      parts.push({
+        x:(gx+0.5)*cellW+(Math.random()-0.5)*cellW*0.7,
+        y:(gy+0.5)*cellH+(Math.random()-0.5)*cellH*0.7,
+        r:Math.max(1.1,Math.min(cellW,cellH)*(0.34+Math.random()*0.3)),
+        vx:18+Math.random()*58, vy:-(42+Math.random()*96),
+        delay:((1-gy/rows)*0.32)+(Math.random()*0.26),
+        col:"rgb("+r+","+g+","+b+")"
+      });
+    }
+    /* Fotografia da cena antiga para dissolver sob as partículas. */
+    var base=document.createElement("canvas");
+    var bw=Math.min(720,Math.round(W*dpr));
+    base.width=bw; base.height=Math.round(bw*H/W);
+    var bctx=base.getContext("2d");
+    if(bctx) bctx.drawImage(img,sx,sy,sw,sh,0,0,base.width,base.height);
+    dustCancel(img);
+    var st={token:((dustState&&dustState.get(img))||{}).token||0, raf:0, canvas:canvas};
+    st.token++;
+    if(dustState) dustState.set(img,st);
+    var myToken=st.token;
+    /* Nova cena entra por baixo, surgindo em fade. */
+    img.style.transition="none"; img.style.opacity="0";
+    img.src=src;
+    canvas.classList.add("on");
+    var DUR=1080, t0=null;
+    function frame(ts){
+      if(!dustState || !dustState.get(img) || dustState.get(img).token!==myToken) return;
+      if(!t0) t0=ts;
+      var t=Math.min(1,(ts-t0)/DUR);
+      if(t>0.04){ img.style.transition="opacity .75s ease"; img.style.opacity="1"; }
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      ctx.clearRect(0,0,W,H);
+      /* Cena antiga ainda íntegra no início, dissolvendo. */
+      var baseA=Math.max(0,1-t*1.55);
+      if(baseA>0){ ctx.globalAlpha=baseA;
+        try{ if(bctx) ctx.drawImage(base,0,0,W,H); }catch(e){}
+        ctx.globalAlpha=1; }
+      for(var k=0;k<parts.length;k++){
+        var q=parts[k];
+        var lt=(t-q.delay*0.55)/(1-q.delay*0.55);
+        if(lt<=0||lt>=1) continue;
+        var e=1-Math.pow(1-lt,2);
+        var px=q.x+q.vx*e*1.15+Math.sin((lt*5)+(k%7))*7*lt;
+        var py=q.y+q.vy*e*1.15;
+        var a=Math.sin(Math.PI*Math.min(1,lt*1.12))*0.92;
+        ctx.globalAlpha=a;
+        ctx.fillStyle=q.col;
+        ctx.beginPath();
+        ctx.arc(px,py,Math.max(0.35,q.r*(1-lt*0.72)),0,6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      if(t<1){ st.raf=requestAnimationFrame(frame); }
+      else{
+        ctx.clearRect(0,0,W,H);
+        canvas.classList.remove("on");
+        img.style.transition=""; img.style.opacity="";
+      }
+    }
+    st.raf=requestAnimationFrame(frame);
+    /* Segurança: nunca deixa a cena presa invisível. */
+    setTimeout(function(){
+      if(dustState && dustState.get(img) && dustState.get(img).token===myToken){
+        canvas.classList.remove("on"); img.style.transition=""; img.style.opacity="";
+      }
+    }, DUR+500);
+  }catch(e){
+    try{ canvas && canvas.classList.remove("on"); }catch(e2){}
+    img.style.transition=""; img.style.opacity="";
+    crossfadeTo(img, src);
+  }
+}
 function setScene(key, prodId){
   var c = CHAMPS[key]; if(!c) return;
   var p = prod(prodId || c.ids[0]); if(!p) return;
@@ -1007,10 +1141,7 @@ function setScene(key, prodId){
   var img = byId("hero-img");
   img.alt = c.name+" "+p.size+" Moments Paris — cena de campanha do campeão premiado";
   var src = heroSrc(key, p);
-  if(reducedMotion){ img.src = src; return; }
-  img.classList.add("fading");
-  setTimeout(function(){ img.src = src; img.onload = function(){ img.classList.remove("fading"); };
-    setTimeout(function(){ img.classList.remove("fading"); }, 350); }, 220);
+  dematerializeTo(img, byId("heroDust"), src);
 }
 document.addEventListener("click", function(ev){
   var cb = ev.target.closest("[data-champ]");
@@ -1076,7 +1207,7 @@ function renderViewSizes(){
 function setViewProd(id){
   var p = prod(id); if(!p) return;
   viewProd = id;
-  byId("viewImg").src = heroSrc(viewKey, p);
+  dematerializeTo(byId("viewImg"), byId("viewDust"), heroSrc(viewKey, p));
   byId("viewImg").alt = CHAMPS[viewKey].name+" "+p.size+" Moments Paris — cena de campanha";
   byId("viewPrice").textContent = money(p.price);
   byId("viewAdd").dataset.add = p.id;
