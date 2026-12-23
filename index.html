@@ -187,6 +187,89 @@
     .tools{top:63px}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ===== Pacote de efeitos premium (2026-12-23) ===== */
+  :focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+  .topbar{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03)),rgba(11,10,8,.55);
+    backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+    border-bottom:1px solid rgba(232,200,119,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 10px 34px rgba(0,0,0,.35)}
+  .cartbtn{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .tools{background:rgba(11,10,8,.55);backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(232,200,119,.18)}
+  .search{background:rgba(255,255,255,.06);border-color:rgba(232,200,119,.25);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .chip{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+
+  .hero{transition:background .9s ease}
+  .hero[data-scene="verus"]{background:radial-gradient(760px 420px at 85% 8%,rgba(201,162,75,.34),transparent 62%),linear-gradient(160deg,#1b1610,#0b0a08 72%)}
+  .hero[data-scene="venerata"]{background:radial-gradient(760px 420px at 85% 8%,rgba(190,64,84,.34),transparent 62%),linear-gradient(160deg,#221014,#0d0809 72%)}
+  .hero[data-scene="delune"]{background:radial-gradient(760px 420px at 85% 8%,rgba(120,150,210,.30),transparent 62%),linear-gradient(160deg,#101623,#090b10 72%)}
+  .hero[data-scene="hayal"]{background:radial-gradient(760px 420px at 85% 8%,rgba(46,160,140,.28),transparent 62%),linear-gradient(160deg,#0e1b17,#090c0a 72%)}
+  .hero img{transition:opacity .45s ease,transform .9s ease}
+  .hero img.fading{opacity:0;transform:scale(.985)}
+  .champbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+  .champbtn{min-height:44px;padding:9px 18px;border-radius:999px;color:var(--ink);font-weight:700;
+    border:1px solid rgba(232,200,119,.35);
+    background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+  .champbtn.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;border-color:var(--gold)}
+  .scenebox{margin-top:18px;max-width:34rem;padding:16px;border-radius:18px;
+    border:1px solid rgba(232,200,119,.30);
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 18px 44px rgba(0,0,0,.35)}
+  .scenebox .sname{font-family:"Playfair Display",serif;font-size:1.55rem;line-height:1.1}
+  .scenebox .sinsp{color:var(--muted);font-style:italic;margin:2px 0 12px}
+  .sizeseg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .sizeseg button{min-height:44px;padding:8px 16px;border-radius:999px;font-weight:700;
+    border:1px solid rgba(232,200,119,.4);background:rgba(11,10,8,.35);color:var(--gold2)}
+  .sizeseg button.on{background:var(--gold);color:#171205;border-color:var(--gold)}
+  .scenebox .srow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .scenebox .sprice{font-size:1.5rem;font-weight:800;color:var(--gold2)}
+  .scenebox .sadd{min-height:50px;padding:12px 22px;border:0;border-radius:999px;font-weight:800;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;margin-left:auto}
+  .scenebox .sadd:active{transform:scale(.98)}
+
+  .casa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;perspective:900px}
+  @media(min-width:760px){.casa-grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+  .casa-card{position:relative;overflow:hidden;border-radius:var(--radius);border:1px solid rgba(232,200,119,.30);
+    background:var(--card);box-shadow:0 14px 36px rgba(0,0,0,.42);transform-style:preserve-3d;
+    transition:transform .35s ease,border-color .25s;will-change:transform}
+  .casa-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(232,200,119,.28),transparent 65%)}
+  .casa-card:hover::after,.casa-card:focus-within::after{opacity:1}
+  .casa-card img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block;background:#0b0a08}
+  .casa-card .body{padding:14px;display:flex;flex-direction:column;gap:3px}
+  .casa-card h3{margin:0;font-size:1.05rem}
+  .casa-card .price{padding-top:8px}
+
+  body.js-reveal .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  body.js-reveal .reveal.in{opacity:1;transform:none}
+
+  .wafloat{position:fixed;right:16px;z-index:45;display:inline-flex;align-items:center;gap:9px;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    min-height:54px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;color:#eafff1;
+    border:1px solid rgba(255,255,255,.35);
+    background:linear-gradient(180deg,rgba(37,211,102,.55),rgba(18,140,72,.55));
+    backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 16px 40px rgba(0,0,0,.45);
+    transition:transform .25s ease}
+  .wafloat svg{flex:none}
+
+  .legal{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+  .legal nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+  .legal nav a{color:var(--gold2);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+  .legal details{border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin-bottom:10px;background:rgba(255,255,255,.03)}
+  .legal summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+  .legal details p{margin:0 0 12px}
+  @media(prefers-reduced-motion:reduce){
+    .hero,.hero img,.casa-card,.wafloat{transition:none!important}
+    body.js-reveal .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -200,15 +283,30 @@
   </div>
 </header>
 
-<div class="hero">
+<div class="hero" id="hero" data-scene="verus">
   <div class="wrap">
     <div>
       <h1>Perfume de grife,<br><em>preço que cabe no bolso.</em></h1>
       <p>Fragrâncias inspiradas nas grifes mais desejadas do mundo e criações exclusivas
          premiadas da Moments Paris. Monte seu pedido aqui e finalize no WhatsApp.</p>
-      <a class="cta" href="#catalogo">Ver o catálogo</a>
+      <div class="champbar" role="group" aria-label="Campeões premiados">
+        <button class="champbtn on" data-champ="verus" aria-pressed="true">Verus</button>
+        <button class="champbtn" data-champ="venerata" aria-pressed="false">Venerata</button>
+        <button class="champbtn" data-champ="delune" aria-pressed="false">DeLune</button>
+        <button class="champbtn" data-champ="hayal" aria-pressed="false">Hayal</button>
+      </div>
+      <div class="scenebox" aria-live="polite">
+        <div class="sname" id="sceneName">Verus</div>
+        <div class="sinsp" id="sceneInsp">Criação exclusiva Moments Paris · campeão premiado</div>
+        <div class="sizeseg" id="sceneSizes" role="group" aria-label="Tamanho"></div>
+        <div class="srow">
+          <span class="sprice" id="scenePrice">R$ 45,00</span>
+          <button class="sadd" id="sceneAdd" data-add="verus-15-ml">Adicionar à sacola</button>
+        </div>
+      </div>
+      <p style="margin-top:16px"><a class="cta" href="#catalogo">Ver o catálogo completo</a></p>
     </div>
-    <img id="hero-img" alt="412 Elite Black Moments Paris — arte premium preto e dourado">
+    <img id="hero-img" alt="Verus Moments Paris — arte premium do campeão premiado">
   </div>
   <div class="wrap perks">
     <span><b>15 ml por R$ 45</b></span>
@@ -230,6 +328,12 @@
 </div>
 
 <main class="wrap" id="catalogo">
+  <section id="selecao-da-casa">
+    <h2>Seleção da casa</h2>
+    <p class="sub">Os campeões premiados da Moments Paris — criações exclusivas que colocaram a marca entre as melhores do Brasil.</p>
+    <div class="casa-grid" id="casaGrid"></div>
+  </section>
+
   <section>
     <h2>Catálogo</h2>
     <p class="sub" id="catSub">Todos os produtos dos catálogos Moments Paris e Crystallini, com artes premium no padrão preto e dourado da Moments Paris. Toque em “Adicionar” e finalize na sacola.</p>
@@ -254,6 +358,26 @@
     <div class="brand"><small>Franquia · Tatuí/SP</small>Moments Paris</div>
     <p>Perfumes inspirados nas grifes e criações exclusivas Moments Paris.<br>
     Instagram: @alisson.perfumes.moments_paris · WhatsApp: (15) 99797-4965 · Entrega em Tatuí e região.</p>
+    <div class="legal">
+      <nav aria-label="Informações legais">
+        <a href="#privacidade">Política de privacidade</a>
+        <a href="#termos">Termos de uso</a>
+        <a href="#troca">Troca e devolução</a>
+      </nav>
+      <details id="privacidade">
+        <summary>Política de privacidade</summary>
+        <p>Esta loja é da Franquia Moments Paris Tatuí. Coletamos só os dados que você digita na sacola (nome, endereço de entrega e observações) e eles vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Não usamos cookies de rastreamento nem vendemos seus dados. A sacola fica só na memória do seu navegador durante a visita. Para pedir a exclusão dos seus dados da conversa, fale com a gente no WhatsApp.</p>
+      </details>
+      <details id="termos">
+        <summary>Termos de uso</summary>
+        <p>Os preços e a disponibilidade exibidos valem no momento do pedido e são confirmados na conversa do WhatsApp antes do pagamento. O pedido só é fechado após essa confirmação. Entregamos em Tatuí e região; para outras cidades, o envio e o prazo são combinados no WhatsApp. Pagamento por Pix, cartão ou dinheiro, conforme combinado.</p>
+      </details>
+      <details id="troca">
+        <summary>Troca e devolução</summary>
+        <p>Se o produto chegar com defeito ou diferente do pedido, fale com a gente no WhatsApp (15) 99797-4965 em até 7 dias do recebimento que resolvemos com troca ou reembolso. Por higiene, perfumes abertos e usados não podem ser devolvidos, salvo defeito de fabricação.</p>
+      </details>
+      <p>Franquia Moments Paris Tatuí · Tatuí/SP · WhatsApp: (15) 99797-4965 · Instagram: @alisson.perfumes.moments_paris</p>
+    </div>
     <button class="panelbtn" id="openPanel">Painel da loja · acesso restrito</button>
   </div>
 </footer>
@@ -329,6 +453,10 @@
   </div>
 </aside>
 
+<a class="wafloat" id="waFloat" href="https://api.whatsapp.com/send?phone=5515997974965&text=Ol%C3%A1!%20Vim%20pela%20loja%20on-line%20e%20quero%20saber%20mais%20sobre%20os%20perfumes." target="_blank" rel="noopener" aria-label="Falar com a loja no WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  WhatsApp
+</a>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="imgs/0.js"></script><script src="imgs/1.js"></script><script src="imgs/2.js"></script><script src="imgs/3.js"></script><script src="imgs/4.js"></script><script>
@@ -569,7 +697,90 @@ byId("copyCatalog").addEventListener("click", function(){
   } else done();
 });
 
+/* ===== Efeitos premium: cena dos campeões, Seleção da casa, reveal, magnético ===== */
+var CHAMPS = {
+  verus:    {name:"Verus",    ids:["verus-15-ml","verus-75-ml"]},
+  venerata: {name:"Venerata", ids:["venerata-15-ml","venerata-75-ml"]},
+  delune:   {name:"DeLune",   ids:["delune-15-ml","delune-100-ml"]},
+  hayal:    {name:"Hayal",    ids:["hayal-15-ml","hayal-100-ml"]}
+};
+var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setScene(key, prodId){
+  var c = CHAMPS[key]; if(!c) return;
+  var p = prod(prodId || c.ids[0]); if(!p) return;
+  byId("hero").dataset.scene = key;
+  document.querySelectorAll("[data-champ]").forEach(function(b){
+    var on = b.dataset.champ===key;
+    b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
+  });
+  byId("sceneName").textContent = c.name;
+  byId("sceneInsp").textContent = p.insp + " · campeão premiado";
+  byId("scenePrice").textContent = money(p.price);
+  byId("sceneAdd").dataset.add = p.id;
+  byId("sceneSizes").innerHTML = c.ids.map(function(id){
+    var q = prod(id);
+    return '<button data-scene-size="'+id+'" data-champ-key="'+key+'" class="'+(id===p.id?"on":"")+'" aria-pressed="'+(id===p.id)+'">'+q.size+" · "+money(q.price)+'</button>';
+  }).join("");
+  var img = byId("hero-img");
+  img.alt = c.name+" "+p.size+" Moments Paris — arte premium do campeão premiado";
+  if(reducedMotion){ img.src = p.img; return; }
+  img.classList.add("fading");
+  setTimeout(function(){ img.src = p.img; img.onload = function(){ img.classList.remove("fading"); };
+    setTimeout(function(){ img.classList.remove("fading"); }, 350); }, 220);
+}
+document.addEventListener("click", function(ev){
+  var cb = ev.target.closest("[data-champ]");
+  if(cb) setScene(cb.dataset.champ);
+  var sb = ev.target.closest("[data-scene-size]");
+  if(sb) setScene(sb.dataset.champKey, sb.dataset.sceneSize);
+});
+byId("casaGrid").innerHTML = Object.keys(CHAMPS).map(function(key){
+  var c = CHAMPS[key], p = prod(c.ids[0]);
+  return '<article class="casa-card"><img src="'+p.img+'" alt="'+c.name+' '+p.size+' Moments Paris" loading="lazy">'
+    + '<div class="body"><h3>'+c.name+'</h3>'
+    + '<span class="insp">'+p.insp+'</span>'
+    + '<span class="size">A partir de '+p.size+'</span>'
+    + '<div class="price">'+money(p.price)+'</div>'
+    + '<button class="add" data-champ-jump="'+key+'">Ver na cena</button>'
+    + '</div></article>';
+}).join("");
+document.addEventListener("click", function(ev){
+  var j = ev.target.closest("[data-champ-jump]");
+  if(j){ setScene(j.dataset.champJump); byId("hero").scrollIntoView({behavior:reducedMotion?"auto":"smooth"}); }
+});
+if(!reducedMotion && window.matchMedia("(hover:hover)").matches){
+  document.querySelectorAll(".casa-card").forEach(function(card){
+    card.addEventListener("pointermove", function(e){
+      var r = card.getBoundingClientRect();
+      var x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+      card.style.setProperty("--mx",(x*100)+"%");
+      card.style.setProperty("--my",(y*100)+"%");
+      card.style.transform = "rotateY("+((x-.5)*10)+"deg) rotateX("+((.5-y)*10)+"deg) translateY(-3px)";
+    });
+    card.addEventListener("pointerleave", function(){ card.style.transform=""; });
+  });
+  var wa = byId("waFloat");
+  document.addEventListener("pointermove", function(e){
+    var r = wa.getBoundingClientRect();
+    var dx = e.clientX-(r.left+r.width/2), dy = e.clientY-(r.top+r.height/2);
+    var d = Math.hypot(dx,dy);
+    wa.style.transform = d<170 ? "translate("+(dx*.22)+"px,"+(dy*.22)+"px)" : "";
+  });
+}
+if(!reducedMotion && "IntersectionObserver" in window){
+  document.body.classList.add("js-reveal");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll("main section, .how > div, footer .legal").forEach(function(el){
+    el.classList.add("reveal"); io.observe(el);
+  });
+}
+setScene("verus");
+
 renderChips(); renderGrid(); renderCart();
 </script>
-<script>document.getElementById("hero-img").src=window.__IMG[0];</script></body>
+</body>
 </html>
