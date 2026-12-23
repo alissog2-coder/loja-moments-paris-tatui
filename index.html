@@ -655,7 +655,7 @@
       </nav>
       <details id="privacidade">
         <summary>Política de privacidade</summary>
-        <p>Esta loja é da Franquia Moments Paris Tatuí. Coletamos só os dados que você digita na sacola (nome, endereço de entrega e observações) e eles vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Não usamos cookies de rastreamento nem vendemos seus dados. A sacola fica só na memória do seu navegador durante a visita. Para pedir a exclusão dos seus dados da conversa, fale com a gente no WhatsApp.</p>
+        <p>Esta loja é da Franquia Moments Paris Tatuí. Coletamos só os dados que você digita na sacola (nome, endereço de entrega e observações) e eles vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Não usamos cookies de rastreamento nem vendemos seus dados. Sua sacola fica salva apenas no seu aparelho, no armazenamento do navegador, sem cadastro e sem enviar nada para servidor — assim ela continua aqui quando você voltar, mesmo dias depois. Limpar os dados do navegador apaga a sacola salva. Para pedir a exclusão dos seus dados da conversa, fale com a gente no WhatsApp.</p>
       </details>
       <details id="termos">
         <summary>Termos de uso</summary>
@@ -680,6 +680,7 @@
   <div class="scroll">
     <div id="items"></div>
     <p class="empty" id="cartEmpty">Sua sacola está vazia.<br>Escolha um perfume no catálogo.</p>
+    <p class="hint" id="cartSavedHint" hidden>Sua sacola fica salva neste aparelho — volte quando quiser que ela estará aqui.</p>
     <div id="checkout" hidden>
       <div class="total"><span>Total</span><span id="totalVal">R$ 0,00</span></div>
       <form class="form" id="form">
@@ -781,6 +782,36 @@ var CATS = [
   ["rosto","Rosto"],["make","Maquiagem"],["bem","Bem-estar"],["kit","Kits"]
 ];
 var cart = {};           // id -> qty
+/* Sacola salva no aparelho do cliente (localStorage): ele volta dias depois
+   e a sacola está como deixou, sem cadastro e sem servidor. Só id + quantidade
+   são salvos; o preço é sempre o atual do catálogo. Se o armazenamento estiver
+   bloqueado, a loja funciona como antes, só sem lembrar. */
+var CART_KEY = "loja-moments-sacola-v1";
+function saveCart(){
+  try{
+    var items = Object.keys(cart).filter(function(id){ return cart[id]>0; })
+      .map(function(id){ return {id:id, qty:Math.min(99, cart[id])}; });
+    localStorage.setItem(CART_KEY, JSON.stringify({v:1, ts:Date.now(), items:items}));
+  }catch(e){}
+}
+function loadCart(){
+  var restored = {};
+  try{
+    var raw = localStorage.getItem(CART_KEY);
+    if(!raw) return restored;
+    var data = JSON.parse(raw);
+    var items = (data && data.items) || [];
+    for(var i=0;i<items.length;i++){
+      var it = items[i];
+      if(!it || typeof it.id!=="string" || !prod(it.id)) continue;
+      var q = Math.floor(Number(it.qty));
+      if(!(q>=1)) continue;
+      restored[it.id] = Math.min(99, q);
+    }
+  }catch(e){}
+  return restored;
+}
+cart = loadCart();
 var activeCat = "todos";
 var shown = 48;
 var delivery = true;
@@ -833,6 +864,7 @@ function renderCart(){
   var total = entries.reduce(function(s,e){return s+e.qty*e.p.price;},0);
   byId("cartCount").textContent = count;
   byId("cartEmpty").hidden = entries.length>0;
+  byId("cartSavedHint").hidden = entries.length===0;
   byId("checkout").hidden = entries.length===0;
   byId("totalVal").textContent = money(total);
   byId("items").innerHTML = entries.map(function(e){
@@ -843,6 +875,7 @@ function renderCart(){
       + '<button data-inc="'+e.p.id+'" aria-label="Aumentar">+</button></div></div>'
       + '<span class="val">'+money(e.qty*e.p.price)+'</span></div>';
   }).join("");
+  saveCart();
 }
 var toastTimer;
 function toast(msg){
