@@ -510,41 +510,27 @@
   .view-art .dust-canvas{border-radius:28px}
   @media(prefers-reduced-motion:reduce){.dust-canvas{display:none!important}}
 
-  /* ===== Enquadramento corrigido (2026-12-23) — cena contida com respiro,
-     produto inteiro, texto fora do frasco, seletor inteiro no celular ===== */
-  .hero{min-height:min(92vh,860px);min-height:min(92svh,860px);justify-content:center}
-  .hero-imgwrap{inset:auto;top:8%;right:6%;height:84%;width:auto;aspect-ratio:1/2;max-width:42vw}
-  .hero img{object-fit:contain;object-position:50% 50%;border-radius:24px;
-    box-shadow:0 40px 90px rgba(0,0,0,.55)}
-  .hero-shade{display:none}
-  .hero-copy{max-width:1120px;padding-right:48%}
-  .hero h1{font-size:clamp(3rem,7vw,5.2rem)}
-  .hero-copy br{display:none}
-  .champbar{display:flex;flex-wrap:nowrap;max-width:100%}
-  .champbtn{white-space:nowrap}
-  .view-art img{object-fit:contain;aspect-ratio:auto;max-height:72vh;width:auto;max-width:min(100%,36vh)}
+  /* ===== Ajuste fino do topo (2026-12-23): cena cheia, sem corte feio ===== */
+  .hero img{object-position:50% 62%}
+  .view-art img{object-position:50% 62%}
+  .hero-shade{height:72%;
+    background:linear-gradient(180deg,transparent,rgba(5,4,3,.82) 52%,rgba(5,4,3,.97))}
+  #sceneName,#sceneInsp,#sceneSlogan{transition:opacity .26s ease,transform .26s ease}
+  .hero-copy.swapping #sceneName,.hero-copy.swapping #sceneInsp,
+  .hero-copy.swapping #sceneSlogan{opacity:0;transform:translateY(6px)}
+  .wafloat{transition:opacity .35s ease,transform .25s ease}
+  .wafloat.wa-away{opacity:0;pointer-events:none}
   @media(max-width:760px){
-    .hero{min-height:0;justify-content:flex-start;padding-top:10px}
-    .hero-imgwrap{position:relative;inset:auto;top:auto;right:auto;transform:none;
-      height:50vh;height:50svh;min-height:360px;max-height:520px;width:100%;max-width:none;
-      aspect-ratio:auto;margin:0 auto}
-    .hero img{object-fit:contain;object-position:50% 50%;border-radius:20px;box-shadow:none}
-    .hero::after{height:56px}
-    .hero-copy{padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px))}
-    .hero-eyebrow{font-size:.62rem;letter-spacing:.22em;margin-bottom:4px}
-    .hero h1{font-size:2.65rem;line-height:1.02}
-    .hero-slogan{font-size:1.02rem;margin:6px 0 16px}
-    .buyline{gap:10px;padding:8px 8px 8px 14px}
-    .sizeseg{gap:12px}
-    .sprice{font-size:1.15rem}
-    .sadd{min-height:46px;padding:10px 18px}
-    .champbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;
-      gap:2px;margin-top:14px;padding:5px}
-    .champbtn{min-height:44px;padding:6px 2px;font-size:.66rem;letter-spacing:.03em;
-      text-align:center;white-space:nowrap;overflow:hidden}
-    .wafloat{right:14px;width:48px;min-height:48px;
-      bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-    .view-art img{max-height:52vh;max-width:min(82vw,30vh)}
+    .hero{min-height:calc(88vh - 63px);min-height:calc(88svh - 63px)}
+    .hero h1{font-size:2.7rem}
+    .hero-eyebrow{font-size:.64rem;letter-spacing:.24em}
+    .hero-slogan{font-size:1rem;margin-bottom:16px}
+    .champbar{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:2px;padding:5px}
+    .champbtn{min-height:38px;padding:6px 2px;font-size:.64rem;letter-spacing:.05em;text-align:center}
+    .wafloat{width:46px;min-height:46px;right:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #sceneName,#sceneInsp,#sceneSlogan{transition:none!important}
   }
 </style>
 </head>
@@ -1064,12 +1050,12 @@ function dematerializeTo(img, canvas, src){
     canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
     var ctx = canvas.getContext("2d");
     if(!ctx) throw 0;
-    /* Recorte "cover" igual ao CSS (object-position 50% 38%). */
+    /* Recorte "cover" igual ao CSS (object-position 50% 62%). */
     var nw=img.naturalWidth, nh=img.naturalHeight;
     var scale=Math.max(W/nw,H/nh), sw=W/scale, sh=H/scale;
-    var sx=(nw-sw)*0.5, sy=(nh-sh)*0.38;
+    var sx=(nw-sw)*0.5, sy=(nh-sh)*0.62;
     /* Amostra de cores da cena atual numa grade (máx. ~900 partículas). */
-    var cols=32, rows=28;
+    var cols=46, rows=40;
     var sample=document.createElement("canvas");
     sample.width=cols; sample.height=rows;
     var sctx=sample.getContext("2d");
@@ -1087,7 +1073,7 @@ function dematerializeTo(img, canvas, src){
       parts.push({
         x:(gx+0.5)*cellW+(Math.random()-0.5)*cellW*0.7,
         y:(gy+0.5)*cellH+(Math.random()-0.5)*cellH*0.7,
-        r:Math.max(1.1,Math.min(cellW,cellH)*(0.34+Math.random()*0.3)),
+        r:Math.max(0.55,Math.min(cellW,cellH)*(0.13+Math.random()*0.13)),
         vx:18+Math.random()*58, vy:-(42+Math.random()*96),
         delay:((1-gy/rows)*0.32)+(Math.random()*0.26),
         col:"rgb("+r+","+g+","+b+")"
@@ -1128,7 +1114,7 @@ function dematerializeTo(img, canvas, src){
         var e=1-Math.pow(1-lt,2);
         var px=q.x+q.vx*e*1.15+Math.sin((lt*5)+(k%7))*7*lt;
         var py=q.y+q.vy*e*1.15;
-        var a=Math.sin(Math.PI*Math.min(1,lt*1.12))*0.92;
+        var a=Math.sin(Math.PI*Math.min(1,lt*1.12))*0.78;
         ctx.globalAlpha=a;
         ctx.fillStyle=q.col;
         ctx.beginPath();
@@ -1159,6 +1145,7 @@ function dematerializeTo(img, canvas, src){
 function setScene(key, prodId){
   var c = CHAMPS[key]; if(!c) return;
   var p = prod(prodId || c.ids[0]); if(!p) return;
+  var prevChamp = currentChamp, prevProd = currentSceneProd;
   currentChamp = key; currentSceneProd = p.id;
   byId("heroImgWrap").setAttribute("aria-label", "Conhecer o "+c.name);
   byId("hero").dataset.scene = key;
@@ -1166,9 +1153,19 @@ function setScene(key, prodId){
     var on = b.dataset.champ===key;
     b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");
   });
-  byId("sceneName").textContent = c.name;
-  byId("sceneInsp").textContent = p.insp;
-  byId("sceneSlogan").textContent = c.slogan;
+  var swapping = !reducedMotion && (key!==prevChamp || p.id!==prevProd);
+  var copyEl2 = document.querySelector(".hero-copy");
+  var applyText = function(){
+    byId("sceneName").textContent = c.name;
+    byId("sceneInsp").textContent = p.insp;
+    byId("sceneSlogan").textContent = c.slogan;
+    if(copyEl2) copyEl2.classList.remove("swapping");
+  };
+  if(swapping && copyEl2){
+    copyEl2.classList.add("swapping");
+    clearTimeout(setScene._txtT);
+    setScene._txtT = setTimeout(applyText, 270);
+  } else applyText();
   byId("scenePrice").textContent = money(p.price);
   byId("sceneAdd").dataset.add = p.id;
   byId("sceneSizes").innerHTML = c.ids.map(function(id){
@@ -1334,6 +1331,18 @@ if(!reducedMotion){
   window.addEventListener("resize", parallax);
   parallax();
 }
+/* WhatsApp flutuante só aparece depois que o hero sai da tela,
+   para não cobrir seletor nem botão Adicionar. */
+try{
+  var waBtn = byId("waFloat"), heroBox = byId("hero");
+  var waVis = function(){
+    var r = heroBox.getBoundingClientRect();
+    waBtn.classList.toggle("wa-away", r.bottom > 140);
+  };
+  window.addEventListener("scroll", waVis, {passive:true});
+  window.addEventListener("resize", waVis);
+  waVis();
+}catch(e){}
 setScene("verus");
 }catch(e){ /* efeitos são opcionais: loja segue funcionando sem eles */ }
 
