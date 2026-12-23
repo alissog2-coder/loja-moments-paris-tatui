@@ -509,6 +509,43 @@
   .view-art{position:relative}
   .view-art .dust-canvas{border-radius:28px}
   @media(prefers-reduced-motion:reduce){.dust-canvas{display:none!important}}
+
+  /* ===== Enquadramento corrigido (2026-12-23) — cena contida com respiro,
+     produto inteiro, texto fora do frasco, seletor inteiro no celular ===== */
+  .hero{min-height:min(92vh,860px);min-height:min(92svh,860px);justify-content:center}
+  .hero-imgwrap{inset:auto;top:8%;right:6%;height:84%;width:auto;aspect-ratio:1/2;max-width:42vw}
+  .hero img{object-fit:contain;object-position:50% 50%;border-radius:24px;
+    box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .hero-shade{display:none}
+  .hero-copy{max-width:1120px;padding-right:48%}
+  .hero h1{font-size:clamp(3rem,7vw,5.2rem)}
+  .hero-copy br{display:none}
+  .champbar{display:flex;flex-wrap:nowrap;max-width:100%}
+  .champbtn{white-space:nowrap}
+  .view-art img{object-fit:contain;aspect-ratio:auto;max-height:72vh;width:auto;max-width:min(100%,36vh)}
+  @media(max-width:760px){
+    .hero{min-height:0;justify-content:flex-start;padding-top:10px}
+    .hero-imgwrap{position:relative;inset:auto;top:auto;right:auto;transform:none;
+      height:50vh;height:50svh;min-height:360px;max-height:520px;width:100%;max-width:none;
+      aspect-ratio:auto;margin:0 auto}
+    .hero img{object-fit:contain;object-position:50% 50%;border-radius:20px;box-shadow:none}
+    .hero::after{height:56px}
+    .hero-copy{padding:16px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+    .hero-eyebrow{font-size:.62rem;letter-spacing:.22em;margin-bottom:4px}
+    .hero h1{font-size:2.65rem;line-height:1.02}
+    .hero-slogan{font-size:1.02rem;margin:6px 0 16px}
+    .buyline{gap:10px;padding:8px 8px 8px 14px}
+    .sizeseg{gap:12px}
+    .sprice{font-size:1.15rem}
+    .sadd{min-height:46px;padding:10px 18px}
+    .champbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;
+      gap:2px;margin-top:14px;padding:5px}
+    .champbtn{min-height:44px;padding:6px 2px;font-size:.66rem;letter-spacing:.03em;
+      text-align:center;white-space:nowrap;overflow:hidden}
+    .wafloat{right:14px;width:48px;min-height:48px;
+      bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .view-art img{max-height:52vh;max-width:min(82vw,30vh)}
+  }
 </style>
 </head>
 <body>
