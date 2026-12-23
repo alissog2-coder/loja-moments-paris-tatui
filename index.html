@@ -1271,6 +1271,10 @@ function setConsultantMode(on){
   consultantMode = !!(on && isApprovedConsultant());
   renderConsultantBar();
   renderGrid();
+  try{
+    var sp = prod(byId("sceneAdd").dataset.add);
+    if(sp) byId("scenePrice").textContent = money(consultantMode ? consultantPrice(sp) : sp.price);
+  }catch(e){}
   var sub = byId("catSub");
   if(sub && consultantMode){
     sub.textContent = "Preço de consultor ativo — toque em Adicionar para montar o pedido da semana.";
@@ -1407,6 +1411,7 @@ function afterAuth(data, intent){
   return mergeAccountBag().then(function(){
     updateAccountUi();
     if(intent === "consultor"){
+      if(isApprovedConsultant()) setConsultantMode(true);
       closeAccountModal();
       openConsultantsModal();
       if(isPendingConsultant()){
@@ -1740,7 +1745,8 @@ function restoreSession(){
       account.cliente = data.cliente;
       saveAccount();
       updateAccountUi();
-      if(consultantMode && !isApprovedConsultant()) setConsultantMode(false);
+      if(isApprovedConsultant()) setConsultantMode(true);
+      else if(consultantMode) setConsultantMode(false);
       return mergeAccountBag();
     }
   }).catch(function(err){
@@ -1846,8 +1852,7 @@ document.addEventListener("click", function(ev){
   var add = t.closest("[data-add]"), inc = t.closest("[data-inc]"),
       dec = t.closest("[data-dec]"), chip = t.closest("[data-cat]");
   if(add){
-    var paraConsultor = false;
-    try{ paraConsultor = consultantMode && !!add.closest("#grid"); }catch(e){}
+    var paraConsultor = consultantMode && isApprovedConsultant();
     if(paraConsultor){
       consultantCart[add.dataset.add] = Math.min(99,(consultantCart[add.dataset.add]||0)+1);
       saveConsultantCart(); renderConsultantBar();
@@ -2202,7 +2207,7 @@ function setScene(key, prodId){
     clearTimeout(setScene._txtT);
     setScene._txtT = setTimeout(applyText, 270);
   } else applyText();
-  byId("scenePrice").textContent = money(p.price);
+  byId("scenePrice").textContent = money(consultantMode && isApprovedConsultant() ? consultantPrice(p) : p.price);
   byId("sceneAdd").dataset.add = p.id;
   byId("sceneSizes").innerHTML = c.ids.map(function(id){
     var q = prod(id);
@@ -2279,7 +2284,7 @@ function setViewProd(id){
   viewProd = id;
   dematerializeTo(byId("viewImg"), byId("viewDust"), editSrc(viewKey, p));
   byId("viewImg").alt = CHAMPS[viewKey].name+" "+p.size+" Moments Paris — cena editorial do campeão";
-  byId("viewPrice").textContent = money(p.price);
+  byId("viewPrice").textContent = money(consultantMode && isApprovedConsultant() ? consultantPrice(p) : p.price);
   byId("viewAdd").dataset.add = p.id;
   renderViewSizes();
 }
