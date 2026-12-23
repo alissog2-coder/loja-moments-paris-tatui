@@ -563,6 +563,96 @@
     .view-art{width:min(100%,420px)}
     .view-art img{width:100%;max-height:none}
   }
+
+  /* ===== Conta do cliente + área de consultores (backend Cloudflare) ===== */
+  .topbar .wrap{gap:8px}
+  .brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .accountbtn{margin-left:auto;min-height:42px;max-width:132px;padding:8px 13px;border-radius:999px;
+    border:1px solid rgba(232,200,119,.38);background:rgba(255,255,255,.045);color:var(--ink);
+    font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .accountbtn:hover{border-color:rgba(232,200,119,.75);color:var(--gold2)}
+  .topbar .cartbtn{margin-left:0;flex:0 0 auto}
+  .consultants-row{display:flex;justify-content:flex-end;margin-top:10px}
+  .consultants-link{min-height:40px;padding:7px 14px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(232,200,119,.42);background:rgba(201,162,75,.07);color:var(--gold2);
+    font-weight:700;font-size:.88rem;letter-spacing:.02em}
+  .consultants-link:hover{background:rgba(201,162,75,.14)}
+  .consultant-bar{margin:18px 0 0;padding:14px 16px;border:1px solid rgba(232,200,119,.5);
+    border-radius:18px;background:linear-gradient(135deg,rgba(201,162,75,.16),rgba(255,255,255,.035));
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .consultant-bar[hidden]{display:none}
+  .consultant-bar b{font-family:"Playfair Display",serif;font-size:1.08rem;color:var(--gold2)}
+  .consultant-bar span{color:var(--muted);font-size:.9rem}
+  .consultant-bar .spacer{flex:1}
+  .mini-btn{min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid rgba(232,200,119,.55);
+    background:rgba(11,10,8,.45);color:var(--gold2);font-weight:700}
+  .mini-btn.solid{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;border-color:transparent}
+  .price .margin{display:block;margin-top:2px;font-family:Archivo,sans-serif;font-size:.78rem;
+    font-weight:600;color:var(--muted);letter-spacing:.01em}
+  .modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;
+    padding:16px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+  .modal.open{display:flex}
+  .modal-card{width:min(520px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;border-radius:24px;
+    border:1px solid rgba(232,200,119,.42);color:var(--ink);
+    background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.025)),rgba(18,15,11,.96);
+    box-shadow:0 34px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.16);padding:22px}
+  .modal-card.wide{width:min(680px,100%)}
+  .modal-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:8px}
+  .modal-head h2{font-family:"Playfair Display",serif;font-size:1.75rem;line-height:1.05;margin:0}
+  .modal-head p{color:var(--muted);line-height:1.55;margin:8px 0 0}
+  .modal-x{margin-left:auto;flex:0 0 auto;width:42px;height:42px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--ink);font-size:1rem}
+  .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;margin:18px 0 4px;
+    border:1px solid rgba(232,200,119,.28);border-radius:999px;background:rgba(0,0,0,.28)}
+  .auth-tabs button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:700}
+  .auth-tabs button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205}
+  .auth-form{display:grid;gap:12px;margin-top:16px}
+  .auth-form label{font-size:.86rem;color:var(--muted);display:grid;gap:6px}
+  .auth-form input{width:100%;min-height:50px;padding:12px 14px;border-radius:13px;color:var(--ink);
+    border:1px solid rgba(232,200,119,.3);background:rgba(0,0,0,.34);outline:none}
+  .auth-form input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,162,75,.18)}
+  .field-note{font-size:.82rem;line-height:1.5;color:var(--muted);margin:-4px 0 0}
+  .auth-submit{min-height:54px;border:0;border-radius:14px;font-weight:800;letter-spacing:.02em;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205}
+  .auth-submit:disabled{opacity:.62;cursor:wait}
+  .auth-error{display:none;margin-top:14px;padding:12px 14px;border-radius:13px;line-height:1.45;
+    border:1px solid rgba(255,128,128,.45);background:rgba(120,20,20,.22);color:#ffd7d7}
+  .auth-error.show{display:block}
+  .auth-ok{display:none;margin-top:14px;padding:12px 14px;border-radius:13px;line-height:1.5;
+    border:1px solid rgba(95,220,150,.42);background:rgba(20,95,55,.22);color:#d8ffe7}
+  .auth-ok.show{display:block}
+  .account-actions{display:grid;gap:10px;margin-top:18px}
+  .account-actions button,.consultant-actions button{min-height:50px;border-radius:14px;font-weight:750;
+    border:1px solid rgba(232,200,119,.55);background:rgba(201,162,75,.08);color:var(--gold2)}
+  .account-actions .danger{border-color:rgba(255,255,255,.2);background:transparent;color:var(--muted)}
+  .order-history{display:grid;gap:10px;margin-top:16px}
+  .order-history h3,.consultant-section h3{font-family:"Playfair Display",serif;font-size:1.25rem;margin:18px 0 4px}
+  .order-card{border:1px solid rgba(232,200,119,.24);border-radius:16px;padding:14px;background:rgba(0,0,0,.22)}
+  .order-card header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+  .order-card .status{color:var(--gold2);font-weight:800;text-transform:capitalize}
+  .order-card ul{margin:0;padding-left:18px;color:#e9e0cb;line-height:1.55}
+  .order-card .order-total{margin-top:8px;font-weight:800;color:var(--gold2)}
+  .consultant-copy{color:#e9e0cb;line-height:1.65}
+  .consultant-actions{display:grid;gap:10px;margin-top:18px}
+  .consultant-actions .primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171205;border-color:transparent}
+  .consultant-actions .whats{background:var(--green);color:#062b16;border-color:transparent}
+  .consultant-bag-empty{color:var(--muted);line-height:1.55}
+  .consultant-total{display:flex;justify-content:space-between;gap:14px;padding:16px 0 2px;
+    font-size:1.08rem;font-weight:800}.consultant-total span:last-child{color:var(--gold2)}
+  .pending-box{margin-top:16px;padding:16px;border-radius:16px;line-height:1.6;
+    border:1px solid rgba(232,200,119,.42);background:rgba(201,162,75,.09)}
+  @media(max-width:640px){
+    .topbar .wrap{gap:6px;padding-left:12px;padding-right:12px}
+    .brand{font-size:1rem}.brand-city{display:none}
+    .accountbtn{max-width:104px;min-height:40px;padding:7px 10px;font-size:.84rem}
+    .topbar .cartbtn{min-height:40px;padding:7px 10px;gap:6px;font-size:.9rem}
+    .cartbtn .n{min-width:22px;height:22px}
+    .modal{padding:10px;align-items:flex-end}
+    .modal-card{max-height:calc(100dvh - 20px);border-radius:22px;padding:19px 16px calc(19px + env(safe-area-inset-bottom,0px))}
+    .consultant-bar{align-items:stretch}.consultant-bar .spacer{display:none}
+    .consultant-bar .mini-btn{flex:1}
+  }
+  @media(prefers-reduced-motion:reduce){.modal,.accountbtn,.consultants-link{transition:none!important}}
 </style>
 </head>
 <body>
@@ -570,6 +660,7 @@
 <header class="topbar">
   <div class="wrap">
     <div class="brand">Moments Paris <span class="brand-city">· Tatuí</span></div>
+    <button class="accountbtn" id="accountBtn" type="button" aria-haspopup="dialog">Entrar</button>
     <button class="cartbtn" id="openCart" aria-label="Abrir sacola">
       Sacola <span class="n" id="cartCount">0</span>
     </button>
@@ -618,8 +709,18 @@
       <input id="search" type="search" placeholder="Buscar produto ou grife de inspiração…" aria-label="Buscar produto">
     </label>
     <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+    <div class="consultants-row">
+      <button class="consultants-link" id="openConsultants" type="button" aria-haspopup="dialog">Consultores</button>
+    </div>
   </div>
 </div>
+
+  <div class="consultant-bar" id="consultantBar" hidden>
+    <div><b>Preços de consultor ativos</b><br><span id="consultantBarText">Sua sacola da semana está separada da sacola de cliente.</span></div>
+    <span class="spacer"></span>
+    <button class="mini-btn solid" id="openConsultantBag" type="button">Pedido da semana (<span id="consultantCount">0</span>)</button>
+    <button class="mini-btn" id="exitConsultantMode" type="button">Preços de cliente</button>
+  </div>
 
   <section>
     <p class="sec-eyebrow">A coleção completa</p>
@@ -633,7 +734,7 @@
   <section>
     <p class="sec-eyebrow">Atendimento pessoal</p>
     <h2>Como pedir</h2>
-    <p class="sub">Sem cadastro, sem complicação.</p>
+    <p class="sub">Com ou sem cadastro, sem complicação. Criar conta é opcional e guarda sua sacola para quando voltar.</p>
     <div class="how">
       <div><b>1 · Escolha os perfumes</b><p>Navegue pelo catálogo, use a busca pela grife que você ama e adicione na sacola.</p></div>
       <div><b>2 · Preencha seus dados</b><p>Nome, entrega ou retirada em Tatuí e forma de pagamento — direto na sacola.</p></div>
@@ -655,7 +756,7 @@
       </nav>
       <details id="privacidade">
         <summary>Política de privacidade</summary>
-        <p>Esta loja é da Franquia Moments Paris Tatuí. Coletamos só os dados que você digita na sacola (nome, endereço de entrega e observações) e eles vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Não usamos cookies de rastreamento nem vendemos seus dados. Sua sacola fica salva apenas no seu aparelho, no armazenamento do navegador, sem cadastro e sem enviar nada para servidor — assim ela continua aqui quando você voltar, mesmo dias depois. Limpar os dados do navegador apaga a sacola salva. Para pedir a exclusão dos seus dados da conversa, fale com a gente no WhatsApp.</p>
+        <p>Esta loja é da Franquia Moments Paris Tatuí. Sem cadastro, sua sacola fica salva apenas no seu aparelho, no armazenamento do navegador, e os dados que você digita na sacola (nome, endereço de entrega e observações) vão apenas na mensagem do pedido enviada ao nosso WhatsApp (15) 99797-4965. Se você criar uma conta — o cadastro é opcional — guardamos em nosso servidor seguro seu nome e e-mail, sua senha apenas de forma protegida (nunca em texto puro), a sacola da sua conta e os pedidos registrados, para sua sacola e seu histórico acompanharem você. Consultores aprovados informam também só os 3 primeiros dígitos do CPF, usados apenas para lançar seus pontos na Moments Paris; nunca pedimos nem guardamos o CPF inteiro. Não usamos cookies de rastreamento nem vendemos seus dados. Limpar os dados do navegador apaga a sacola salva no aparelho e a sessão neste aparelho. Para pedir a exclusão da sua conta e dos seus dados, fale com a gente no WhatsApp.</p>
       </details>
       <details id="termos">
         <summary>Termos de uso</summary>
@@ -772,6 +873,82 @@
     </div>
   </div>
 </div>
+
+<div class="modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="accountTitle">Sua conta</h2>
+        <p id="accountSubtitle">Entre para sua sacola acompanhar você. Comprar sem conta continua igual.</p>
+      </div>
+      <button class="modal-x" id="closeAccount" type="button" aria-label="Fechar conta">✕</button>
+    </div>
+
+    <div id="accountGuest">
+      <div class="auth-tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button id="tabLogin" type="button" class="on" role="tab" aria-selected="true">Entrar</button>
+        <button id="tabRegister" type="button" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <label>E-mail
+          <input id="loginEmail" type="email" autocomplete="email" required placeholder="seu@email.com">
+        </label>
+        <label>Senha
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+        </label>
+        <button class="auth-submit" id="loginSubmit" type="submit">Entrar</button>
+      </form>
+
+      <form class="auth-form" id="registerForm" hidden>
+        <label>Nome
+          <input id="registerName" type="text" autocomplete="name" required maxlength="80" placeholder="Como podemos te chamar?">
+        </label>
+        <label>E-mail
+          <input id="registerEmail" type="email" autocomplete="email" required placeholder="seu@email.com">
+        </label>
+        <label>Senha
+          <input id="registerPassword" type="password" autocomplete="new-password" required minlength="6" maxlength="100" placeholder="Pelo menos 6 caracteres">
+        </label>
+        <div id="cpf3Field" hidden>
+          <label>3 primeiros dígitos do CPF
+            <input id="registerCpf3" type="text" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[0-9]{3}" placeholder="Ex.: 123">
+          </label>
+          <p class="field-note">Só os 3 primeiros dígitos, para lançarmos seus pontos na Moments Paris. Não pedimos nem guardamos seu CPF inteiro.</p>
+        </div>
+        <button class="auth-submit" id="registerSubmit" type="submit">Criar conta</button>
+      </form>
+    </div>
+
+    <div id="accountLogged" hidden>
+      <p class="consultant-copy" id="accountLoggedText"></p>
+      <div class="account-actions">
+        <button id="myOrdersBtn" type="button">Meus pedidos</button>
+        <button id="accountConsultantsBtn" type="button">Área de consultores</button>
+        <button class="danger" id="logoutBtn" type="button">Sair da conta</button>
+      </div>
+      <div class="order-history" id="myOrders" hidden></div>
+    </div>
+
+    <div class="auth-error" id="accountError" role="alert"></div>
+    <div class="auth-ok" id="accountOk" role="status"></div>
+  </div>
+</div>
+
+<div class="modal" id="consultantsModal" role="dialog" aria-modal="true" aria-labelledby="consultantsTitle" hidden>
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <div>
+        <h2 id="consultantsTitle">Consultores</h2>
+        <p>Pedido da semana para quem vende Moments Paris com o Alisson.</p>
+      </div>
+      <button class="modal-x" id="closeConsultants" type="button" aria-label="Fechar área de consultores">✕</button>
+    </div>
+    <div id="consultantsContent"></div>
+    <div class="auth-error" id="consultantsError" role="alert"></div>
+    <div class="auth-ok" id="consultantsOk" role="status"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="imgs/0.js?v=20261223b"></script><script src="imgs/1.js?v=20261223b"></script><script src="imgs/2.js?v=20261223b"></script><script src="imgs/3.js?v=20261223b"></script><script src="imgs/4.js?v=20261223b"></script><script src="imgs/herois.js?v=20261223g"></script><script defer src="imgs/editorial.js?v=20261223h"></script><script>
@@ -821,6 +998,604 @@ function byId(id){ return document.getElementById(id); }
 function prod(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; }
 function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
 
+
+/* ===== Conta, sacola na nuvem e consultores (backend Cloudflare) =====
+   Sem login ou com o backend fora do ar, a loja funciona como antes:
+   sacola salva no aparelho e pedido pelo WhatsApp. Nenhum segredo aqui. */
+var API = "https://loja-moments-paris-tatui.franquiamomentsparistatui.workers.dev";
+var ACCOUNT_KEY = "loja-moments-conta-v1";
+var CONSULTANT_CART_KEY = "loja-moments-sacola-consultor-v1";
+var account = null;
+var consultantMode = false;
+var consultantCart = {};
+var authIntent = "cliente"; /* cliente | consultor */
+var bagSyncTimer = null;
+var bagSyncSuppressed = false;
+var consultantHistoryLoaded = false;
+
+function escapeHtml(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function firstName(nome){
+  var n = String(nome || "").trim().split(/\s+/)[0] || "";
+  return n.length > 14 ? n.slice(0,14) : n;
+}
+function isApprovedConsultant(){
+  return !!(account && account.cliente && account.cliente.papel === "consultor" &&
+            Number(account.cliente.aprovado) === 1);
+}
+function isPendingConsultant(){
+  return !!(account && account.cliente && account.cliente.papel === "consultor" &&
+            Number(account.cliente.aprovado) !== 1);
+}
+function consultantPrice(p){
+  if(p && p.size === "15 ml" && Number(p.price) === 45) return 22;
+  if(p && p.size === "3 \u00d7 15 ml" && Number(p.price) === 135) return 66;
+  return Math.round((Number(p.price) / 2) * 100) / 100;
+}
+function catalogPriceHtml(p){
+  if(!consultantMode || !isApprovedConsultant()) return money(p.price);
+  return money(consultantPrice(p)) +
+    '<span class="margin">vende a ' + money(p.price) + '</span>';
+}
+function loadAccount(){
+  try{
+    var raw = localStorage.getItem(ACCOUNT_KEY);
+    if(!raw) return null;
+    var data = JSON.parse(raw);
+    if(data && typeof data.token === "string" && data.cliente && data.cliente.nome) return data;
+  }catch(e){}
+  return null;
+}
+function saveAccount(){
+  try{
+    if(account) localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account));
+    else localStorage.removeItem(ACCOUNT_KEY);
+  }catch(e){}
+}
+function loadConsultantCart(){
+  var restored = {};
+  try{
+    var raw = localStorage.getItem(CONSULTANT_CART_KEY);
+    if(!raw) return restored;
+    var data = JSON.parse(raw);
+    var items = (data && data.items) || [];
+    for(var i=0;i<items.length;i++){
+      var it = items[i];
+      if(!it || typeof it.id !== "string" || !prod(it.id)) continue;
+      var q = Math.floor(Number(it.qty));
+      if(q >= 1) restored[it.id] = Math.min(99,q);
+    }
+  }catch(e){}
+  return restored;
+}
+function saveConsultantCart(){
+  try{
+    var items = Object.keys(consultantCart).filter(function(id){ return consultantCart[id] > 0; })
+      .map(function(id){ return {id:id, qty:Math.min(99,consultantCart[id])}; });
+    localStorage.setItem(CONSULTANT_CART_KEY, JSON.stringify({v:1, ts:Date.now(), items:items}));
+  }catch(e){}
+}
+account = loadAccount();
+consultantCart = loadConsultantCart();
+
+function apiFetch(path, options){
+  options = options || {};
+  var headers = {"Content-Type":"application/json"};
+  if(account && account.token) headers.Authorization = "Bearer " + account.token;
+  var init = {method: options.method || "GET", headers: headers};
+  if(options.body !== undefined) init.body = JSON.stringify(options.body);
+  var controller = null, timer = null;
+  try{
+    if(typeof AbortController !== "undefined"){
+      controller = new AbortController();
+      init.signal = controller.signal;
+      timer = setTimeout(function(){ try{ controller.abort(); }catch(e){} }, 9000);
+    }
+  }catch(e){}
+  return fetch(API + path, init).then(function(res){
+    if(timer) clearTimeout(timer);
+    return res.json().catch(function(){ return {}; }).then(function(data){
+      if(!res.ok){
+        var err = new Error((data && data.erro) || "Algo deu errado. Tente de novo.");
+        err.status = res.status;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    });
+  }, function(err){
+    if(timer) clearTimeout(timer);
+    var e = new Error("Sem conexão com a loja agora. Confira sua internet e tente de novo — sua sacola continua salva neste aparelho.");
+    e.network = true;
+    e.cause = err;
+    throw e;
+  });
+}
+function friendlyError(err){
+  if(err && err.message) return err.message;
+  return "Algo deu errado. Tente de novo.";
+}
+function setBox(id, msg){
+  var el = byId(id);
+  if(!el) return;
+  el.textContent = msg || "";
+  el.classList.toggle("show", !!msg);
+}
+function clearAuthMessages(){
+  setBox("accountError",""); setBox("accountOk","");
+  setBox("consultantsError",""); setBox("consultantsOk","");
+}
+function cartItemsPayload(source){
+  return Object.keys(source || cart).filter(function(id){ return source ? source[id] > 0 : cart[id] > 0; })
+    .map(function(id){ return {id:id, qtd:Math.min(99, source ? source[id] : cart[id])}; });
+}
+function scheduleBagSync(){
+  if(!account || !account.token || bagSyncSuppressed) return;
+  clearTimeout(bagSyncTimer);
+  bagSyncTimer = setTimeout(function(){
+    if(!account || !account.token) return;
+    apiFetch("/sacola", {method:"PUT", body:{itens:cartItemsPayload()}}).catch(function(err){
+      if(err && err.status === 401) expireSession();
+      /* Sem conexão: a sacola local continua valendo e sincroniza depois. */
+    });
+  }, 650);
+}
+function expireSession(){
+  account = null;
+  consultantMode = false;
+  saveAccount();
+  updateAccountUi();
+  renderGrid();
+  renderConsultantBar();
+}
+function mergeAccountBag(){
+  if(!account || !account.token) return Promise.resolve();
+  return apiFetch("/sacola").then(function(data){
+    var merged = {};
+    Object.keys(cart).forEach(function(id){ merged[id] = cart[id]; });
+    ((data && data.itens) || []).forEach(function(it){
+      if(it && typeof it.id === "string" && prod(it.id)){
+        var q = Math.floor(Number(it.qtd));
+        if(q >= 1) merged[it.id] = Math.min(99,(merged[it.id] || 0) + q);
+      }
+    });
+    bagSyncSuppressed = true;
+    cart = merged;
+    renderCart();
+    bagSyncSuppressed = false;
+    return apiFetch("/sacola", {method:"PUT", body:{itens:cartItemsPayload()}});
+  }).catch(function(err){
+    bagSyncSuppressed = false;
+    if(err && err.status === 401) expireSession();
+    /* Login feito, mas a sacola da conta não veio: nada se perde no aparelho. */
+  });
+}
+function registerCustomerOrder(){
+  if(!account || !account.token) return Promise.resolve(false);
+  var itens = cartItemsPayload();
+  if(!itens.length) return Promise.resolve(false);
+  return apiFetch("/pedidos", {method:"POST", body:{itens:itens}}).then(function(){
+    toast("Pedido registrado na sua conta ✓");
+    return true;
+  }).catch(function(err){
+    if(err && err.status === 401) expireSession();
+    /* WhatsApp já abriu; falha de registro nunca bloqueia o pedido. */
+    return false;
+  });
+}
+
+function updateAccountUi(){
+  var btn = byId("accountBtn");
+  if(btn){
+    if(account && account.cliente){
+      btn.textContent = "Olá, " + firstName(account.cliente.nome);
+      btn.setAttribute("aria-label", "Conta de " + account.cliente.nome);
+    }else{
+      btn.textContent = "Entrar";
+      btn.setAttribute("aria-label", "Entrar ou criar conta");
+    }
+  }
+  var guest = byId("accountGuest"), logged = byId("accountLogged");
+  if(guest) guest.hidden = !!account;
+  if(logged) logged.hidden = !account;
+  if(account && account.cliente){
+    var status = "";
+    if(isApprovedConsultant()) status = " Consultor aprovado: o preço de consultor fica na área de consultores.";
+    else if(isPendingConsultant()) status = " Seu cadastro de consultor está aguardando aprovação do Alisson.";
+    byId("accountLoggedText").innerHTML =
+      "Olá, <b>" + escapeHtml(account.cliente.nome) + "</b> (" + escapeHtml(account.cliente.email) + ")." +
+      " Sua sacola fica salva neste aparelho e na sua conta." + escapeHtml(status);
+  }
+}
+function renderConsultantBar(){
+  var bar = byId("consultantBar");
+  if(!bar) return;
+  var count = Object.keys(consultantCart).reduce(function(s,id){ return s + consultantCart[id]; },0);
+  var c = byId("consultantCount");
+  if(c) c.textContent = count;
+  bar.hidden = !(consultantMode && isApprovedConsultant());
+}
+function setConsultantMode(on){
+  consultantMode = !!(on && isApprovedConsultant());
+  renderConsultantBar();
+  renderGrid();
+  var sub = byId("catSub");
+  if(sub && consultantMode){
+    sub.textContent = "Preço de consultor ativo — toque em Adicionar para montar o pedido da semana.";
+  }
+}
+function showAuthTab(tab){
+  var login = tab !== "register";
+  byId("tabLogin").classList.toggle("on", login);
+  byId("tabRegister").classList.toggle("on", !login);
+  byId("tabLogin").setAttribute("aria-selected", login ? "true" : "false");
+  byId("tabRegister").setAttribute("aria-selected", !login ? "true" : "false");
+  byId("loginForm").hidden = !login;
+  byId("registerForm").hidden = login;
+  var consultantRegister = authIntent === "consultor" && !login;
+  byId("cpf3Field").hidden = !consultantRegister;
+  byId("registerCpf3").required = consultantRegister;
+  byId("accountTitle").textContent = authIntent === "consultor"
+    ? (login ? "Entrar como consultor" : "Quero ser consultor")
+    : "Sua conta";
+  byId("accountSubtitle").textContent = authIntent === "consultor"
+    ? "Entre com seu login de consultor ou cadastre-se para o Alisson aprovar."
+    : "Entre para sua sacola acompanhar você. Comprar sem conta continua igual.";
+  byId("registerSubmit").textContent = authIntent === "consultor" ? "Cadastrar como consultor" : "Criar conta";
+}
+function openAccountModal(intent, tab){
+  authIntent = intent === "consultor" ? "consultor" : "cliente";
+  clearAuthMessages();
+  updateAccountUi();
+  showAuthTab(tab || "login");
+  var modal = byId("accountModal");
+  modal.hidden = false;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){
+    try{
+      var target = account ? byId("closeAccount") :
+        (byId("loginForm").hidden ? byId("registerName") : byId("loginEmail"));
+      if(target) target.focus();
+    }catch(e){}
+  }, 50);
+}
+function closeAccountModal(){
+  var modal = byId("accountModal");
+  if(!modal) return;
+  modal.classList.remove("open");
+  modal.hidden = true;
+  if(!byId("consultantsModal").classList.contains("open") &&
+     !byId("drawer").classList.contains("open") &&
+     !byId("panel").classList.contains("open")) document.body.style.overflow = "";
+}
+function openConsultantsModal(){
+  clearAuthMessages();
+  renderConsultants();
+  var modal = byId("consultantsModal");
+  modal.hidden = false;
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){ try{ byId("closeConsultants").focus(); }catch(e){} }, 50);
+  if(isApprovedConsultant()) loadConsultantHistory();
+}
+function closeConsultantsModal(){
+  var modal = byId("consultantsModal");
+  if(!modal) return;
+  modal.classList.remove("open");
+  modal.hidden = true;
+  if(!byId("accountModal").classList.contains("open") &&
+     !byId("drawer").classList.contains("open") &&
+     !byId("panel").classList.contains("open")) document.body.style.overflow = "";
+}
+function afterAuth(data, intent){
+  account = {token:data.token, cliente:data.cliente};
+  saveAccount();
+  updateAccountUi();
+  return mergeAccountBag().then(function(){
+    updateAccountUi();
+    if(intent === "consultor"){
+      closeAccountModal();
+      openConsultantsModal();
+      if(isPendingConsultant()){
+        setBox("consultantsOk", "Cadastro recebido! O Alisson vai confirmar sua conta de consultor. Assim que aprovar, o preço de consultor aparece aqui.");
+      }
+    }else{
+      setBox("accountOk", "Pronto, " + firstName(account.cliente.nome) + "! Sua sacola deste aparelho e a da sua conta foram juntadas.");
+      toast("Olá, " + firstName(account.cliente.nome) + " ✓");
+    }
+  });
+}
+function setBusy(id, busy, label){
+  var b = byId(id);
+  if(!b) return;
+  if(busy){ b.dataset.label = b.textContent; b.textContent = label; b.disabled = true; }
+  else { b.textContent = b.dataset.label || b.textContent; b.disabled = false; }
+}
+
+function consultantEntries(){
+  return Object.keys(consultantCart).filter(function(id){ return consultantCart[id] > 0; })
+    .map(function(id){ return {p:prod(id), qty:consultantCart[id]}; })
+    .filter(function(e){ return !!e.p; });
+}
+function consultantOrderText(){
+  var entries = consultantEntries();
+  var total = entries.reduce(function(s,e){ return s + e.qty * consultantPrice(e.p); },0);
+  var nome = account && account.cliente ? account.cliente.nome : "";
+  var cpf3 = account && account.cliente ? (account.cliente.cpf3 || "") : "";
+  var lines = [
+    "Olá, Alisson! Pedido da semana do consultor:",
+    "Nome: " + nome,
+    "CPF (3 primeiros dígitos): " + cpf3,
+    ""
+  ];
+  entries.forEach(function(e){
+    lines.push("• " + e.qty + "× " + e.p.name + " (" + e.p.size + ") — " +
+      money(e.qty * consultantPrice(e.p)) + " (vende a " + money(e.p.price) + ")");
+  });
+  lines.push("", "Total de consultor: " + money(total));
+  return lines.join("\n");
+}
+function formatOrderDate(v){
+  try{
+    var d = new Date(String(v).replace(" ", "T") + (String(v).indexOf("Z") > -1 ? "" : "Z"));
+    if(isNaN(d.getTime())) return String(v || "");
+    return d.toLocaleDateString("pt-BR") + " às " +
+      d.toLocaleTimeString("pt-BR", {hour:"2-digit", minute:"2-digit"});
+  }catch(e){ return String(v || ""); }
+}
+function ordersHtml(pedidos, emptyText){
+  if(!pedidos || !pedidos.length) return '<p class="consultant-bag-empty">' + escapeHtml(emptyText) + '</p>';
+  return pedidos.map(function(p){
+    var itens = (p.itens || []).map(function(i){
+      return '<li>' + escapeHtml(i.qtd) + '× ' + escapeHtml(i.nome) + ' (' + escapeHtml(i.tamanho) +
+        ') — ' + money(Number(i.preco) * Number(i.qtd)) + '</li>';
+    }).join("");
+    return '<article class="order-card"><header><span>' + escapeHtml(formatOrderDate(p.criado_em)) +
+      '</span><span class="status">' + escapeHtml(p.status || "") + '</span></header>' +
+      '<ul>' + itens + '</ul><div class="order-total">Total: ' + money(Number(p.total) || 0) + '</div></article>';
+  }).join("");
+}
+function renderConsultants(){
+  var box = byId("consultantsContent");
+  if(!box) return;
+  if(!account){
+    box.innerHTML =
+      '<p class="consultant-copy">Você vende Moments Paris com o Alisson? Aqui você monta seu pedido da semana com preço de consultor e recebe em Tatuí e região.</p>' +
+      '<p class="consultant-copy">Ainda não é consultor? Cadastre-se para o Alisson aprovar ou chama no WhatsApp que a gente te explica como entrar para a equipe.</p>' +
+      '<div class="consultant-actions">' +
+      '<button class="primary" id="consultantLoginBtn" type="button">Entrar como consultor</button>' +
+      '<button id="consultantRegisterBtn" type="button">Quero ser consultor</button>' +
+      '<button class="whats" id="consultantWhatsBtn" type="button">Chamar no WhatsApp</button></div>';
+  }else if(isPendingConsultant()){
+    box.innerHTML =
+      '<div class="pending-box"><b>Cadastro recebido, ' + escapeHtml(firstName(account.cliente.nome)) + '!</b><br>' +
+      'Sua conta de consultor está aguardando aprovação do Alisson. Assim que ele aprovar, o preço de consultor aparece aqui e você poderá montar o pedido da semana.</div>' +
+      '<p class="consultant-copy">Enquanto isso, você continua podendo comprar normalmente como cliente.</p>' +
+      '<div class="consultant-actions"><button id="pendingShopBtn" type="button">Continuar na loja</button>' +
+      '<button class="whats" id="consultantWhatsBtn" type="button">Falar com o Alisson no WhatsApp</button></div>';
+  }else if(!isApprovedConsultant()){
+    box.innerHTML =
+      '<p class="consultant-copy">Você está logado como cliente. Para montar o pedido da semana com preço de consultor, cadastre-se como consultor e aguarde a aprovação do Alisson.</p>' +
+      '<div class="consultant-actions"><button class="primary" id="consultantRegisterBtn" type="button">Quero ser consultor</button>' +
+      '<button class="whats" id="consultantWhatsBtn" type="button">Chamar no WhatsApp</button></div>';
+  }else{
+    var entries = consultantEntries();
+    var total = entries.reduce(function(s,e){ return s + e.qty * consultantPrice(e.p); },0);
+    var finalTotal = entries.reduce(function(s,e){ return s + e.qty * e.p.price; },0);
+    var itemsHtml = entries.length ? entries.map(function(e){
+      return '<div class="item"><img src="' + e.p.img + '" alt="">' +
+        '<div class="info"><b>' + escapeHtml(e.p.name) + '</b><span>' + escapeHtml(e.p.size) + ' · ' +
+        money(consultantPrice(e.p)) + ' · vende a ' + money(e.p.price) + '</span>' +
+        '<div class="qty"><button data-cdec="' + e.p.id + '" aria-label="Diminuir">−</button>' +
+        '<output>' + e.qty + '</output>' +
+        '<button data-cinc="' + e.p.id + '" aria-label="Aumentar">+</button></div></div>' +
+        '<span class="val">' + money(e.qty * consultantPrice(e.p)) + '</span></div>';
+    }).join("") : '<p class="consultant-bag-empty">Seu pedido da semana está vazio. Ative os preços de consultor, escolha no catálogo e volte aqui para enviar.</p>';
+    box.innerHTML =
+      '<p class="consultant-copy">Olá, <b>' + escapeHtml(account.cliente.nome) + '</b> · CPF (3 primeiros dígitos): <b>' +
+      escapeHtml(account.cliente.cpf3 || "") + '</b>. Sua sacola de consultor é separada da sacola de cliente.</p>' +
+      '<div class="consultant-actions">' +
+      '<button class="primary" id="activateConsultantPrices" type="button">' +
+      (consultantMode ? 'Ver catálogo com preço de consultor' : 'Ativar preço de consultor no catálogo') + '</button></div>' +
+      '<div class="consultant-section"><h3>Pedido da semana</h3>' + itemsHtml +
+      '<div class="consultant-total"><span>Total de consultor</span><span>' + money(total) + '</span></div>' +
+      (entries.length ? '<p class="field-note">Vendidos pelo preço final, esses itens somam ' + money(finalTotal) + '.</p>' : '') +
+      '<div class="consultant-actions"><button class="whats" id="sendConsultantOrder" type="button"' +
+      (entries.length ? '' : ' disabled') + '>Enviar pedido da semana</button></div></div>' +
+      '<div class="order-history" id="consultantHistory"><h3>Meus pedidos da semana</h3>' +
+      '<p class="consultant-bag-empty">Carregando seu histórico…</p></div>';
+  }
+  bindConsultantButtons();
+}
+function bindConsultantButtons(){
+  var login = byId("consultantLoginBtn"), reg = byId("consultantRegisterBtn"),
+      whats = byId("consultantWhatsBtn"), shop = byId("pendingShopBtn"),
+      activate = byId("activateConsultantPrices"), send = byId("sendConsultantOrder");
+  if(login) login.addEventListener("click", function(){ closeConsultantsModal(); openAccountModal("consultor","login"); });
+  if(reg) reg.addEventListener("click", function(){
+    if(account && !isPendingConsultant() && !isApprovedConsultant()){
+      setBox("consultantsError", "Você já tem uma conta de cliente com este e-mail. Fale com o Alisson no WhatsApp para ele transformar sua conta em consultor.");
+      return;
+    }
+    closeConsultantsModal(); openAccountModal("consultor","register");
+  });
+  if(whats) whats.addEventListener("click", function(){
+    var text = "Olá! Quero saber como entrar para a equipe de consultores Moments Paris com o Alisson.";
+    window.open("https://api.whatsapp.com/send?phone=5515997974965&text=" + encodeURIComponent(text), "_blank");
+  });
+  if(shop) shop.addEventListener("click", closeConsultantsModal);
+  if(activate) activate.addEventListener("click", function(){
+    setConsultantMode(true);
+    closeConsultantsModal();
+    try{ byId("catalogo").scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+    toast("Preço de consultor ativo no catálogo ✓");
+  });
+  if(send) send.addEventListener("click", sendConsultantOrder);
+}
+function loadConsultantHistory(){
+  if(!isApprovedConsultant()) return Promise.resolve();
+  return apiFetch("/consultor/pedidos").then(function(data){
+    consultantHistoryLoaded = true;
+    var box = byId("consultantHistory");
+    if(box){
+      var who = data && data.consultor ? data.consultor : {};
+      box.innerHTML = '<h3>Meus pedidos da semana</h3>' +
+        '<p class="field-note">' + escapeHtml(who.nome || account.cliente.nome) +
+        ' · CPF (3 primeiros dígitos): ' + escapeHtml(who.cpf3 || account.cliente.cpf3 || "") + '</p>' +
+        ordersHtml(data && data.pedidos, "Você ainda não enviou nenhum pedido da semana.");
+    }
+  }).catch(function(err){
+    var box = byId("consultantHistory");
+    if(box) box.innerHTML = '<h3>Meus pedidos da semana</h3><p class="consultant-bag-empty">' +
+      escapeHtml(friendlyError(err)) + '</p>';
+    if(err && err.status === 401) expireSession();
+  });
+}
+function sendConsultantOrder(){
+  if(!isApprovedConsultant()) return;
+  var itens = cartItemsPayload(consultantCart);
+  if(!itens.length) return;
+  var url = "https://api.whatsapp.com/send?phone=5515997974965&text=" +
+    encodeURIComponent(consultantOrderText());
+  window.open(url, "_blank");
+  setBox("consultantsError",""); setBox("consultantsOk","");
+  apiFetch("/consultor/pedidos", {method:"POST", body:{itens:itens}}).then(function(){
+    consultantCart = {};
+    saveConsultantCart();
+    renderConsultantBar();
+    renderConsultants();
+    setBox("consultantsOk", "Pedido da semana registrado e WhatsApp aberto com o resumo. É só apertar enviar na conversa.");
+    toast("Pedido da semana registrado ✓");
+    return loadConsultantHistory();
+  }).catch(function(err){
+    if(err && err.status === 401) expireSession();
+    setBox("consultantsError", "O WhatsApp abriu com o resumo, mas não consegui registrar o pedido agora: " + friendlyError(err));
+  });
+}
+function loadMyOrders(){
+  var box = byId("myOrders");
+  if(!box || !account) return;
+  box.hidden = false;
+  box.innerHTML = '<h3>Meus pedidos</h3><p class="consultant-bag-empty">Carregando…</p>';
+  apiFetch("/pedidos").then(function(data){
+    box.innerHTML = '<h3>Meus pedidos</h3>' +
+      ordersHtml(data && data.pedidos, "Você ainda não tem pedidos registrados nesta conta.");
+  }).catch(function(err){
+    box.innerHTML = '<h3>Meus pedidos</h3><p class="consultant-bag-empty">' +
+      escapeHtml(friendlyError(err)) + '</p>';
+    if(err && err.status === 401) expireSession();
+  });
+}
+function bindAccountAndConsultants(){
+  byId("accountBtn").addEventListener("click", function(){ openAccountModal("cliente","login"); });
+  byId("closeAccount").addEventListener("click", closeAccountModal);
+  byId("openConsultants").addEventListener("click", openConsultantsModal);
+  byId("closeConsultants").addEventListener("click", closeConsultantsModal);
+  byId("tabLogin").addEventListener("click", function(){ clearAuthMessages(); showAuthTab("login"); });
+  byId("tabRegister").addEventListener("click", function(){ clearAuthMessages(); showAuthTab("register"); });
+  byId("accountModal").addEventListener("click", function(ev){ if(ev.target === this) closeAccountModal(); });
+  byId("consultantsModal").addEventListener("click", function(ev){ if(ev.target === this) closeConsultantsModal(); });
+  byId("accountConsultantsBtn").addEventListener("click", function(){ closeAccountModal(); openConsultantsModal(); });
+  byId("myOrdersBtn").addEventListener("click", loadMyOrders);
+  byId("logoutBtn").addEventListener("click", function(){
+    account = null;
+    consultantMode = false;
+    saveAccount();
+    updateAccountUi();
+    renderGrid();
+    renderConsultantBar();
+    setBox("accountOk", "Você saiu da conta. A sacola deste aparelho continua aqui.");
+    showAuthTab("login");
+    toast("Você saiu da conta");
+  });
+  byId("openConsultantBag").addEventListener("click", openConsultantsModal);
+  byId("exitConsultantMode").addEventListener("click", function(){
+    setConsultantMode(false);
+    toast("Preços de cliente de volta");
+  });
+  byId("consultantsContent").addEventListener("click", function(ev){
+    var inc = ev.target.closest("[data-cinc]"), dec = ev.target.closest("[data-cdec]");
+    if(inc){
+      consultantCart[inc.dataset.cinc] = Math.min(99,(consultantCart[inc.dataset.cinc] || 0) + 1);
+      saveConsultantCart(); renderConsultantBar(); renderConsultants(); loadConsultantHistory();
+    }
+    if(dec){
+      consultantCart[dec.dataset.cdec]--;
+      if(consultantCart[dec.dataset.cdec] <= 0) delete consultantCart[dec.dataset.cdec];
+      saveConsultantCart(); renderConsultantBar(); renderConsultants(); loadConsultantHistory();
+    }
+  });
+  byId("registerCpf3").addEventListener("input", function(){
+    this.value = this.value.replace(/\D/g,"").slice(0,3);
+  });
+  byId("loginForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    clearAuthMessages();
+    setBusy("loginSubmit", true, "Entrando…");
+    apiFetch("/login", {method:"POST", body:{
+      email:byId("loginEmail").value.trim(),
+      senha:byId("loginPassword").value
+    }}).then(function(data){
+      setBusy("loginSubmit", false);
+      byId("loginPassword").value = "";
+      return afterAuth(data, authIntent);
+    }).catch(function(err){
+      setBusy("loginSubmit", false);
+      setBox("accountError", friendlyError(err));
+    });
+  });
+  byId("registerForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    clearAuthMessages();
+    var body = {
+      nome:byId("registerName").value.trim(),
+      email:byId("registerEmail").value.trim(),
+      senha:byId("registerPassword").value
+    };
+    if(authIntent === "consultor"){
+      var cpf3 = byId("registerCpf3").value.trim();
+      if(!/^\d{3}$/.test(cpf3)){
+        setBox("accountError", "Informe só os 3 primeiros dígitos do seu CPF (ex.: 123), para lançarmos seus pontos.");
+        byId("registerCpf3").focus();
+        return;
+      }
+      body.quer_consultor = true;
+      body.cpf3 = cpf3;
+    }
+    setBusy("registerSubmit", true, "Criando conta…");
+    apiFetch("/cadastro", {method:"POST", body:body}).then(function(data){
+      setBusy("registerSubmit", false);
+      byId("registerPassword").value = "";
+      return afterAuth(data, authIntent);
+    }).catch(function(err){
+      setBusy("registerSubmit", false);
+      setBox("accountError", friendlyError(err));
+    });
+  });
+}
+function restoreSession(){
+  updateAccountUi();
+  renderConsultantBar();
+  if(!account || !account.token) return;
+  apiFetch("/eu").then(function(data){
+    if(data && data.cliente){
+      account.cliente = data.cliente;
+      saveAccount();
+      updateAccountUi();
+      if(consultantMode && !isApprovedConsultant()) setConsultantMode(false);
+      return mergeAccountBag();
+    }
+  }).catch(function(err){
+    if(err && err.status === 401) expireSession();
+    /* Backend fora do ar: mantém a sessão salva e a loja segue normal. */
+  });
+}
+try{ bindAccountAndConsultants(); }catch(e){}
+
 function renderChips(){
   byId("chips").innerHTML = CATS.map(function(c){
     return '<button class="chip'+(c[0]===activeCat?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>';
@@ -847,9 +1622,9 @@ function renderGrid(){
       + '<div class="body"><h3>'+p.name+'</h3>'
       + '<span class="insp">'+p.insp+'</span>'
       + '<span class="size">'+p.size+'</span>'
-      + '<div class="price">'+money(p.price)+'</div>'
+      + '<div class="price">'+catalogPriceHtml(p)+'</div>'
       + (p.off ? '<button class="add" disabled>Esgotado no momento</button>'
-                : '<button class="add" data-add="'+p.id+'">Adicionar à sacola</button>')
+                : '<button class="add" data-add="'+p.id+'">'+(consultantMode ? 'Adicionar ao pedido' : 'Adicionar à sacola')+'</button>')
       + '</div></article>';
   }).join("");
   byId("empty").hidden = list.length>0;
@@ -865,6 +1640,7 @@ function renderCart(){
   byId("cartCount").textContent = count;
   byId("cartEmpty").hidden = entries.length>0;
   byId("cartSavedHint").hidden = entries.length===0;
+  try{ byId("cartSavedHint").textContent = account && account.cliente ? "Sua sacola fica salva neste aparelho e na sua conta — volte quando quiser que ela estará aqui." : "Sua sacola fica salva neste aparelho — volte quando quiser que ela estará aqui."; }catch(e){}
   byId("checkout").hidden = entries.length===0;
   byId("totalVal").textContent = money(total);
   byId("items").innerHTML = entries.map(function(e){
@@ -876,6 +1652,7 @@ function renderCart(){
       + '<span class="val">'+money(e.qty*e.p.price)+'</span></div>';
   }).join("");
   saveCart();
+  try{ scheduleBagSync(); }catch(e){}
 }
 var toastTimer;
 function toast(msg){
@@ -915,17 +1692,27 @@ document.addEventListener("click", function(ev){
   var add = t.closest("[data-add]"), inc = t.closest("[data-inc]"),
       dec = t.closest("[data-dec]"), chip = t.closest("[data-cat]");
   if(add){
-    cart[add.dataset.add] = (cart[add.dataset.add]||0)+1;
-    renderCart();
-    toast(prod(add.dataset.add).name+" entrou na sacola ✓");
+    var paraConsultor = false;
+    try{ paraConsultor = consultantMode && !!add.closest("#grid"); }catch(e){}
+    if(paraConsultor){
+      consultantCart[add.dataset.add] = Math.min(99,(consultantCart[add.dataset.add]||0)+1);
+      saveConsultantCart(); renderConsultantBar();
+      toast(prod(add.dataset.add).name+" entrou no pedido da semana ✓");
+    }else{
+      cart[add.dataset.add] = (cart[add.dataset.add]||0)+1;
+      renderCart();
+      toast(prod(add.dataset.add).name+" entrou na sacola ✓");
+    }
     if(!add.dataset.label) add.dataset.label = add.textContent;
     add.textContent = "Adicionado ✓"; add.classList.add("added");
     clearTimeout(add._addedTimer);
     add._addedTimer = setTimeout(function(){
       add.textContent = add.dataset.label; add.classList.remove("added");
     }, 1500);
-    var cn = byId("cartCount");
-    cn.classList.remove("pop"); void cn.offsetWidth; cn.classList.add("pop");
+    if(!paraConsultor){
+      var cn = byId("cartCount");
+      cn.classList.remove("pop"); void cn.offsetWidth; cn.classList.add("pop");
+    }
   }
   if(inc){ cart[inc.dataset.inc]++; renderCart(); }
   if(dec){ cart[dec.dataset.dec]--; if(cart[dec.dataset.dec]<=0) delete cart[dec.dataset.dec]; renderCart(); }
@@ -944,7 +1731,7 @@ byId("keepShopping").addEventListener("click", function(){
   }catch(e){}
 });
 byId("scrim").addEventListener("click", function(){ openDrawer(false); openPanel(false); });
-document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ openDrawer(false); openPanel(false); } });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ openDrawer(false); openPanel(false); try{ closeAccountModal(); closeConsultantsModal(); }catch(err){} } });
 byId("segEntrega").addEventListener("click", function(){
   delivery = true;
   byId("segEntrega").classList.add("on"); byId("segRetirada").classList.remove("on");
@@ -958,6 +1745,7 @@ byId("segRetirada").addEventListener("click", function(){
 byId("sendWhats").addEventListener("click", function(){
   var url = "https://api.whatsapp.com/send?phone=5515997974965&text=" + encodeURIComponent(orderText());
   window.open(url, "_blank");
+  try{ registerCustomerOrder(); }catch(e){}
 });
 byId("copyOrder").addEventListener("click", function(){
   var text = orderText();
@@ -1062,6 +1850,7 @@ byId("copyCatalog").addEventListener("click", function(){
 
 /* Render principal primeiro: catálogo nunca depende dos efeitos. */
 renderChips(); renderGrid(); renderCart();
+try{ restoreSession(); }catch(e){}
 try{ byId("hero-img").src = (window.__HERO && window.__HERO.verus && window.__HERO.verus.ml15) || prod("verus-15-ml").img; }catch(e){ try{ byId("hero-img").src = prod("verus-15-ml").img; }catch(e2){} }
 
 try{
