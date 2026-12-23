@@ -326,6 +326,67 @@
     .champbtn{font-size:.8rem;letter-spacing:.1em}
   }
 
+  /* ===== Topo cena em tela cheia (2026-12-23) — referências Dg0xMYjxmY3 + DhLihEITxy0 ===== */
+  .hero{--accent:#e8c877;position:relative;overflow:hidden;isolation:isolate;
+    min-height:calc(100svh - 65px);display:flex;flex-direction:column;justify-content:flex-end;
+    transition:background .9s ease}
+  .hero[data-scene="verus"]{--accent:#e8c877;background:radial-gradient(900px 560px at 72% 34%,rgba(201,162,75,.42),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(201,162,75,.16),transparent 60%),linear-gradient(165deg,#211a10,#0b0a08 74%)}
+  .hero[data-scene="venerata"]{--accent:#f0a8b8;background:radial-gradient(900px 560px at 72% 34%,rgba(190,64,84,.46),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(190,64,84,.18),transparent 60%),linear-gradient(165deg,#281118,#0d0809 74%)}
+  .hero[data-scene="delune"]{--accent:#a9c2ec;background:radial-gradient(900px 560px at 72% 34%,rgba(120,150,210,.42),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(120,150,210,.16),transparent 60%),linear-gradient(165deg,#131c30,#090b10 74%)}
+  .hero[data-scene="hayal"]{--accent:#7fd8c4;background:radial-gradient(900px 560px at 72% 34%,rgba(46,160,140,.40),transparent 62%),radial-gradient(700px 500px at 12% 88%,rgba(46,160,140,.15),transparent 60%),linear-gradient(165deg,#0f201a,#090c0a 74%)}
+  .hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(520px 520px at 72% 38%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 68%);
+    transition:opacity .9s ease}
+  .hero-imgwrap{position:absolute;z-index:1;top:4%;right:4%;height:82%;aspect-ratio:1/1;max-width:62vw;
+    display:flex;align-items:center;justify-content:center}
+  .hero img{width:100%;height:100%;max-height:none;object-fit:contain;border-radius:28px;
+    box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 90px color-mix(in srgb,var(--accent) 30%,transparent);
+    transition:opacity .45s ease,transform .9s ease,box-shadow .9s ease}
+  .hero-shade{position:absolute;inset:auto 0 0 0;height:62%;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,transparent,rgba(5,4,3,.72) 58%,rgba(5,4,3,.94))}
+  .hero-copy{position:relative;z-index:3;width:100%;max-width:1120px;margin:0 auto;
+    padding:0 16px calc(26px + env(safe-area-inset-bottom,0px))}
+  .hero-eyebrow{margin:0 0 6px;font-size:.72rem;font-weight:700;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--accent);transition:color .9s ease}
+  .hero h1{font-size:clamp(3.2rem,9vw,6rem);line-height:.98;margin:0;font-weight:600;
+    text-shadow:0 6px 34px rgba(0,0,0,.65)}
+  .hero-slogan{margin:10px 0 22px;font-family:"Playfair Display",serif;font-style:italic;
+    font-size:clamp(1.05rem,2.6vw,1.35rem);color:#e9e0cb;max-width:30rem;
+    text-shadow:0 3px 18px rgba(0,0,0,.7)}
+  .buyline{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap;
+    padding:10px 12px 10px 20px;border-radius:999px;
+    border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+    background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));
+    backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 44px rgba(0,0,0,.4);
+    transition:border-color .9s ease}
+  .sizeseg{gap:14px}
+  .sizeseg button{min-height:40px;color:#cfc4a8}
+  .sizeseg button.on{color:#fff;border-bottom-color:var(--accent)}
+  .sprice{color:#fff;font-size:1.3rem}
+  .sadd{min-height:48px;padding:12px 24px;flex:none}
+  .champbar{display:inline-flex;gap:4px;flex-wrap:wrap;margin:18px 0 0;padding:6px;
+    border-top:0;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(10,9,7,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .champbtn{min-height:40px;padding:6px 14px;border:0;border-radius:999px;color:#cfc4a8;
+    font-size:.78rem;letter-spacing:.12em}
+  .champbtn.on{color:#171205;background:var(--accent);border-bottom-color:transparent;
+    transition:background .9s ease,color .3s ease}
+  @media(max-width:760px){
+    .hero{min-height:calc(100svh - 63px)}
+    .hero-imgwrap{top:3%;right:50%;transform:translateX(50%);height:56%;width:min(88vw,430px);max-width:88vw}
+    .hero-copy{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+    .hero h1{font-size:3.4rem}
+    .hero-slogan{margin-bottom:18px}
+    .buyline{display:flex;width:100%;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px}
+    .sadd{flex:none;min-height:48px;padding:12px 20px}
+    .champbar{display:flex;justify-content:space-between;width:100%}
+    .champbtn{padding:6px 10px;font-size:.72rem;letter-spacing:.08em}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero,.hero img,.hero-glow,.champbtn.on{transition:none!important}
+  }
+
 </style>
 </head>
 <body>
@@ -340,25 +401,36 @@
 </header>
 
 <div class="hero" id="hero" data-scene="verus">
-  <div class="wrap hero-wrap">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-imgwrap">
     <img id="hero-img" alt="Verus Moments Paris — arte premium do campeão premiado">
-    <div class="hero-copy">
-      <h1 id="sceneName">Verus</h1>
-      <p class="hero-sub" id="sceneInsp">Criação exclusiva Moments Paris</p>
-      <div class="buyline">
-        <div class="sizeseg" id="sceneSizes" role="group" aria-label="Tamanho"></div>
-        <span class="sprice" id="scenePrice">R$ 45,00</span>
-        <button class="sadd" id="sceneAdd" data-add="verus-15-ml">Adicionar à sacola</button>
-      </div>
-      <div class="champbar" role="group" aria-label="Campeões premiados">
-        <button class="champbtn on" data-champ="verus" aria-pressed="true">Verus</button>
-        <button class="champbtn" data-champ="venerata" aria-pressed="false">Venerata</button>
-        <button class="champbtn" data-champ="delune" aria-pressed="false">DeLune</button>
-        <button class="champbtn" data-champ="hayal" aria-pressed="false">Hayal</button>
-      </div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="hero-eyebrow" id="sceneInsp">Criação exclusiva Moments Paris</p>
+    <h1 id="sceneName">Verus</h1>
+    <p class="hero-slogan" id="sceneSlogan">Presença que chega antes da palavra.</p>
+    <div class="buyline">
+      <div class="sizeseg" id="sceneSizes" role="group" aria-label="Tamanho"></div>
+      <span class="sprice" id="scenePrice">R$ 45,00</span>
+      <button class="sadd" id="sceneAdd" data-add="verus-15-ml">Adicionar</button>
+    </div>
+    <br>
+    <div class="champbar" role="group" aria-label="Campeões premiados">
+      <button class="champbtn on" data-champ="verus" aria-pressed="true">Verus</button>
+      <button class="champbtn" data-champ="venerata" aria-pressed="false">Venerata</button>
+      <button class="champbtn" data-champ="delune" aria-pressed="false">DeLune</button>
+      <button class="champbtn" data-champ="hayal" aria-pressed="false">Hayal</button>
     </div>
   </div>
 </div>
+
+<main class="wrap" id="catalogo">
+  <section id="selecao-da-casa">
+    <h2>Seleção da casa</h2>
+    <p class="sub">Os campeões premiados da casa.</p>
+    <div class="casa-grid" id="casaGrid"></div>
+  </section>
 
 <div class="tools">
   <div class="wrap">
@@ -369,13 +441,6 @@
     <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
   </div>
 </div>
-
-<main class="wrap" id="catalogo">
-  <section id="selecao-da-casa">
-    <h2>Seleção da casa</h2>
-    <p class="sub">Os campeões premiados da casa.</p>
-    <div class="casa-grid" id="casaGrid"></div>
-  </section>
 
   <section>
     <h2>Catálogo</h2>
@@ -741,10 +806,10 @@ byId("copyCatalog").addEventListener("click", function(){
 
 /* ===== Efeitos premium: cena dos campeões, Seleção da casa, reveal, magnético ===== */
 var CHAMPS = {
-  verus:    {name:"Verus",    ids:["verus-15-ml","verus-75-ml"]},
-  venerata: {name:"Venerata", ids:["venerata-15-ml","venerata-75-ml"]},
-  delune:   {name:"DeLune",   ids:["delune-15-ml","delune-100-ml"]},
-  hayal:    {name:"Hayal",    ids:["hayal-15-ml","hayal-100-ml"]}
+  verus:    {name:"Verus",    slogan:"Presença que chega antes da palavra.", ids:["verus-15-ml","verus-75-ml"]},
+  venerata: {name:"Venerata", slogan:"Elegância que fica na pele e na memória.", ids:["venerata-15-ml","venerata-75-ml"]},
+  delune:   {name:"DeLune",   slogan:"O brilho sereno da lua, em fragrância.", ids:["delune-15-ml","delune-100-ml"]},
+  hayal:    {name:"Hayal",    slogan:"Um rastro de mistério a cada passo.", ids:["hayal-15-ml","hayal-100-ml"]}
 };
 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setScene(key, prodId){
@@ -757,6 +822,7 @@ function setScene(key, prodId){
   });
   byId("sceneName").textContent = c.name;
   byId("sceneInsp").textContent = p.insp;
+  byId("sceneSlogan").textContent = c.slogan;
   byId("scenePrice").textContent = money(p.price);
   byId("sceneAdd").dataset.add = p.id;
   byId("sceneSizes").innerHTML = c.ids.map(function(id){
