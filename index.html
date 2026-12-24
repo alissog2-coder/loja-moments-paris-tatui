@@ -34,6 +34,11 @@
   button,input,select,textarea{font:inherit}
   button{cursor:pointer}
   .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+  .encomenda-aviso{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,transparent,rgba(201,162,75,.10),transparent);
+    color:var(--gold2);text-align:center;font-size:.92rem;letter-spacing:.02em;
+    padding:12px 16px}
+  .encomenda-aviso strong{color:var(--gold);font-weight:700}
 
   .topbar{position:sticky;top:0;z-index:40;background:rgba(11,10,8,.92);backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line)}
@@ -704,6 +709,8 @@
   </div>
 </div>
 
+<p class="encomenda-aviso"><strong>Produtos sob encomenda</strong> — confirme o prazo no WhatsApp antes de fechar o pedido.</p>
+
 <main class="wrap" id="catalogo">
   <section id="selecao-da-casa">
     <p class="sec-eyebrow">Campeões premiados</p>
@@ -817,7 +824,8 @@
       </form>
       <button class="send" id="sendWhats">Enviar pedido no WhatsApp</button>
       <button class="copy" id="copyOrder">Copiar pedido</button>
-      <p class="hint">Ao enviar, o WhatsApp abre direto na conversa da loja com o pedido já escrito —
+      <p class="hint">Produtos sob encomenda: confirme o prazo na conversa do WhatsApp antes de fechar o pedido.
+        Ao enviar, o WhatsApp abre direto na conversa da loja com o pedido já escrito —
         é só apertar enviar. Se preferir, copie o pedido e cole onde quiser.</p>
     </div>
     <button class="keep-shopping" id="keepShopping" type="button">Continuar comprando</button>
