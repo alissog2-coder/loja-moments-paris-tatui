@@ -483,6 +483,14 @@
   .view-add:active{transform:scale(.98)}
   .view-add.added{background:linear-gradient(180deg,#3fae6a,#2c8a52);color:#eafff1}
   .view-note{margin:20px 0 0;color:var(--muted);font-size:.9rem;letter-spacing:.02em}
+  .know{margin-top:10px;width:100%;min-height:48px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(232,200,119,.55);background:rgba(201,162,75,.08);color:var(--gold2);
+    font-weight:700;letter-spacing:.02em;transition:background .25s,transform .15s}
+  .know:hover{background:rgba(201,162,75,.16)}
+  .know:active{transform:scale(.98)}
+  .view-wa{display:inline-flex;align-items:center;min-height:54px;padding:14px 26px;border-radius:999px;
+    border:1px solid rgba(63,174,106,.65);color:#7fe0a8;font-weight:700;text-decoration:none}
+  .view-wa:hover{background:rgba(63,174,106,.14)}
   @media(max-width:760px){
     section{padding:48px 0 8px}
     .view-grid{grid-template-columns:1fr;gap:30px}
@@ -886,8 +894,9 @@
           <div class="sizeseg" id="viewSizes" role="group" aria-label="Tamanho"></div>
           <span class="view-price" id="viewPrice">R$ 45,00</span>
           <button class="view-add" id="viewAdd" data-add="verus-15-ml">Adicionar à sacola</button>
+          <a class="view-wa" id="viewWa" href="https://api.whatsapp.com/send?phone=5515997974965" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
-        <p class="view-note">Entrega em Tatuí e região · pedido pelo WhatsApp (15) 99797-4965</p>
+        <p class="view-note">Produtos sob encomenda — confirme o prazo no WhatsApp (15) 99797-4965 · entrega em Tatuí e região e Sedex para o Brasil</p>
       </div>
     </div>
   </div>
@@ -1780,6 +1789,11 @@ function restoreSession(){
 }
 try{ bindAccountAndConsultants(); }catch(e){}
 
+/* Pirâmides olfativas (2026-12-24): entrada/coração/fundo por nome do perfume.
+   Fontes internas: catálogos do Alisson (Crystallini) e pirâmide pública da
+   fragrância de inspiração confirmada (Moments). Sem fonte confiável = sem botão. */
+var PIRAMIDES = {"412 Elite Black": {"entrada": "Absinto, anis, erva-doce", "coracao": "Lavanda", "fundo": "Baunilha negra, almíscar"}, "412 Homem": {"entrada": "Notas verdes, toranja, especiarias, bergamota, lavanda, petitgrain", "coracao": "Gengibre, violeta, gardênia, sálvia, pimenta verde", "fundo": "Almíscar, sândalo, vetiver, incenso, madeira guaiac, ládano"}, "412 Rose": {"entrada": "Champanhe rosé, pimenta rosa", "coracao": "Flor de pessegueiro, rosa", "fundo": "Almíscar branco, notas amadeiradas"}, "412 Sexy Woman": {"entrada": "Pimenta rosa, mandarina, bergamota", "coracao": "Algodão-doce, gardênia, flores, pelargônio, rosa", "fundo": "Baunilha, almíscar, sândalo, caramelo, violeta, patchouli"}, "412 Top Men": {"entrada": "Maracujá, lima, pimenta, gengibre, lima-caviar", "coracao": "Vodka, gim, hortelã, especiarias", "fundo": "Âmbar, couro, notas amadeiradas"}, "412 VIP Woman": {"entrada": "Rum, maracujá", "coracao": "Gardênia, almíscar", "fundo": "Baunilha, fava tonka"}, "Acqua Boy": {"entrada": "Lima, limão, bergamota, jasmim, laranja, mandarina, néroli", "coracao": "Notas marinhas, jasmim, calone, alecrim, pêssego, frésia, jacinto, ciclâmen, violeta, coentro, rosa, noz-moscada, resedá", "fundo": "Almíscar branco, cedro, musgo de carvalho, patchouli, âmbar"}, "Adoratto": {"entrada": "Limão cristalizado", "coracao": "Panacota, flor de laranjeira, rum", "fundo": "Baunilha"}, "Alina Royal": {"entrada": "Manga, limão, gengibre, frutas vermelhas", "coracao": "Cumarina, jasmim, cedro", "fundo": "Almíscar, oud, âmbar, cipriol (nagarmotha)"}, "Amber Monarch": {"entrada": "Bergamota, notas verdes", "coracao": "Notas doces, melão, abacaxi, âmbar", "fundo": "Almíscar, notas amadeiradas, baunilha"}, "Aquatic Blue": {"entrada": "Melão, tangerina, pepino", "coracao": "Manjericão, sálvia, gerânio", "fundo": "Almíscar, notas amadeiradas, camurça"}, "Aquatic Green": {"entrada": "Zimbro, manjericão, artemísia, alcaravia, coentro, bergamota", "coracao": "Agulhas de pinho, couro, camomila, pimenta, cravo, gerânio, jasmim, rosa", "fundo": "Tabaco, musgo de carvalho, patchouli, cedro, vetiver, almíscar, âmbar"}, "Asyd": {"entrada": "Pimenta preta, abacaxi, tabaco", "coracao": "Café, íris, patchouli", "fundo": "Âmbar, baunilha, madeiras secas, benjoim, ládano"}, "Baraccat": {"entrada": "Açafrão, jasmim", "coracao": "Madeira âmbar, âmbar cinzento, hedione", "fundo": "Resina de abeto, cedro, açúcar, ambroxan, musgo de carvalho"}, "Be Myself": {"entrada": "Bergamota da Calábria, bergamota", "coracao": "Flor de laranjeira tunisiana", "fundo": "Ambrofix, patchouli"}, "Best Girl": {"entrada": "Amêndoa, café, bergamota, limão", "coracao": "Tuberosa, jasmim sambac, flor de laranjeira, rosa búlgara, íris", "fundo": "Fava tonka, cacau, baunilha, pralinê, sândalo, almíscar, âmbar, madeira cashmere, patchouli, canela, cedro"}, "Best Girl Velvet": {"entrada": "Lichia, groselha vermelha", "coracao": "Rosa", "fundo": "Baunilha, vetiver"}, "Black Car": {"entrada": "Maçã, ameixa, cítricos, lima, bergamota", "coracao": "Canela, cardamomo, jasmim, rosa", "fundo": "Baunilha, âmbar, cedro, almíscar"}, "Blue Girls": {"entrada": "Limão siciliano, maçã, cedro, campainha", "coracao": "Bambu, jasmim, rosa branca", "fundo": "Cedro, almíscar, âmbar"}, "Blue Homme": {"entrada": "Toranja, limão, hortelã, pimenta rosa", "coracao": "Gengibre, noz-moscada, Iso E Super, jasmim", "fundo": "Incenso, cedro, vetiver, sândalo, patchouli, ládano, almíscar branco"}, "Canibal": {"entrada": "Abacaxi, lavanda, lima, gálbano, limão, lírio-do-vale", "coracao": "Mel, noz-moscada, ylang-ylang, rosa, jasmim", "fundo": "Baunilha, tabaco, patchouli, âmbar, sândalo, almíscar, cedro"}, "Celina Woman": {"entrada": "Ruibarbo, lichia, bergamota", "coracao": "Rosa damascena, peônia, baunilha", "fundo": "Cashmeran, almíscar, vetiver"}, "Cherry Woman": {"entrada": "Amêndoa amarga, cereja preta, licor de cereja", "coracao": "Cereja azeda, ameixa, rosa turca, jasmim sambac", "fundo": "Baunilha, fava tonka, canela, bálsamo do Peru, sândalo, benjoim, cravo, cedro, patchouli, vetiver"}, "Coco Paris": {"entrada": "Laranja, mandarina, bergamota, flor de laranjeira", "coracao": "Rosa, jasmim, mimosa, ylang-ylang", "fundo": "Patchouli, almíscar, baunilha, vetiver, fava tonka, opoponax"}, "Comander": {"entrada": "Notas marinhas, toranja, mandarina", "coracao": "Folha de louro, jasmim", "fundo": "Âmbar cinzento, madeira guaiac, musgo de carvalho, patchouli"}, "Comander Victory": {"entrada": "Pimenta rosa, limão", "coracao": "Olíbano (incenso), lavanda", "fundo": "Baunilha, fava tonka, âmbar"}, "Creedence": {"entrada": "Bergamota, groselha preta, maçã, limão, pimenta rosa", "coracao": "Abacaxi, patchouli, jasmim", "fundo": "Bétula, almíscar, musgo de carvalho, cedro, ambroxan"}, "Divine": {"entrada": "Laranja siciliana, bergamota da Calábria, limão siciliano", "coracao": "Frutas mediterrâneas", "fundo": "Almíscar branco, baunilha de Madagascar, âmbar"}, "DuChefe": {"entrada": "Maçã, ameixa, limão, bergamota, musgo de carvalho, gerânio", "coracao": "Canela, mogno, cravo", "fundo": "Baunilha, sândalo, cedro, vetiver, oliveira"}, "Dualite": {"entrada": "Pera, tangerina, bergamota", "coracao": "Flor de laranjeira, essência de néroli, néroli, jasmim sambac", "fundo": "Baunilha bourbon, âmbar, almíscar branco, benjoim"}, "Fantástica": {"entrada": "Kiwi, lichia vermelha, marmelo", "coracao": "Chocolate branco, cupcake, orquídea, jasmim", "fundo": "Almíscar, notas amadeiradas, raiz de íris"}, "Glamour": {"entrada": "Manga, bergamota", "coracao": "Jasmim, incenso", "fundo": "Baunilha, sândalo"}, "Glamourosa": {"entrada": "Laranja sanguínea, tangerina", "coracao": "Mel, gardênia, flor de laranjeira, jasmim, pêssego", "fundo": "Cera de abelha, caramelo, patchouli, alcaçuz"}, "GoodBlack": {"entrada": "Lima da Pérsia, cassis, folhas de violeta, bergamota, limão, mandarina, cardamomo, pimenta, folhas de cedro, olíbano", "coracao": "Cedro da Virgínia, patchouli, Malbec Head Space", "fundo": "Almíscar, musgo, âmbar, benjoim"}, "Khloê": {"entrada": "Peônia, lichia, frésia", "coracao": "Rosa, lírio-do-vale, magnólia", "fundo": "Cedro da Virgínia, âmbar"}, "La Bella Woman": {"entrada": "Groselha preta, pera", "coracao": "Íris, jasmim, flor de laranjeira", "fundo": "Pralinê, baunilha, patchouli, fava tonka"}, "La Yali": {"entrada": "Frutas, lírio, romã, aldeídos", "coracao": "Tuberosa, jasmim, gardênia, ylang-ylang, madressilva, rosa, peônia", "fundo": "Baunilha, almíscar branco, ambroxan, sândalo"}, "Lady Fabulosa": {"entrada": "Mandarina, pimenta rosa", "coracao": "Tuberosa, notas solares, jasmim, ylang-ylang", "fundo": "Baunilha, fava tonka, musgo"}, "Leather": {"entrada": "Aldeídos, coentro, sálvia esclareia, artemísia, bergamota", "coracao": "Patchouli, cravo (flor), vetiver, jasmim, gerânio, raiz de íris, canela, lavanda", "fundo": "Civeta, almíscar, couro, mel, musgo de carvalho, âmbar, fava tonka, baunilha"}, "Livre": {"entrada": "Lavanda, mandarina, groselha preta, petitgrain", "coracao": "Lavanda, flor de laranjeira, jasmim", "fundo": "Baunilha de Madagascar, almíscar, cedro, âmbar cinzento"}, "Love Red": {"entrada": "Groselha preta, laranja, mandarina, toranja, cássia, bergamota", "coracao": "Rosa, damasco, jasmim, lírio, lírio-do-vale", "fundo": "Baunilha, fava tonka, almíscar, âmbar, cedro da Virgínia"}, "Luxuosa": {"entrada": "Pera, tangerina, bergamota", "coracao": "Morango, rosa negra, orquídea baunilha, maracujá", "fundo": "Pralinê, caramelo, baunilha, lichia, patchouli, incenso, café, alcaçuz, cumarina, papiro"}, "Milionere": {"entrada": "Mandarina sanguínea, toranja, hortelã", "coracao": "Canela, notas especiadas, rosa", "fundo": "Âmbar, couro, notas amadeiradas, patchouli indiano"}, "Mily": {"entrada": "Pêssego, damasco, pera, pimenta rosa, mandarina", "coracao": "Lírio, jasmim, gardênia, osmanthus, rosa, narciso, íris, violeta", "fundo": "Almíscar, baunilha, âmbar, sândalo, patchouli, musgo, vetiver"}, "Olimpica Girl": {"entrada": "Jasmim aquático, mandarina verde, flor de gengibre", "coracao": "Baunilha, sal", "fundo": "Madeira cashmere, âmbar cinzento, sândalo"}, "Rebel Boy": {"entrada": "Pimenta branca, bergamota, pimenta rosa", "coracao": "Cedro, sálvia esclareia", "fundo": "Fava tonka, cacau"}, "Robot Man": {"entrada": "Lavanda, raspas de limão, limão de Amalfi", "coracao": "Lavanda, notas terrosas, maçã, fumaça, patchouli", "fundo": "Baunilha, lavanda, vetiver"}, "Rustic Homme": {"entrada": "Lavanda, limão, alcaravia, manjericão, bergamota, sálvia esclareia, íris, anis-estrelado", "coracao": "Vetiver, patchouli, cedro, sândalo, zimbro, cardamomo", "fundo": "Musgo de carvalho, couro, âmbar, almíscar, fava tonka"}, "Selvagem": {"entrada": "Bergamota da Calábria, pimenta", "coracao": "Pimenta de Sichuan, lavanda, pimenta rosa, vetiver, patchouli, gerânio, elemi", "fundo": "Ambroxan, cedro, ládano"}, "Sheikh's Secret": {"entrada": "Canela, flor de laranjeira, cardamomo, bergamota", "coracao": "Baunilha bourbon, elemi", "fundo": "Pralinê, almíscar, ambroxan, fava tonka, madeira guaiac, amêndoa cristalizada"}, "Silvestre Intense": {"entrada": "Flor de laranjeira, limão", "coracao": "Lavanda, cardamomo, noz-moscada, alecrim, coentro, gerânio", "fundo": "Lichia, fava tonka, madeira teca, vetiver"}, "Titan Black": {"entrada": "Notas especiadas, rum, tabaco", "coracao": "Couro, íris, tuberosa", "fundo": "Fava tonka, madeira guaiac, benjoim"}, "X-Plore Legend": {"entrada": "Bergamota, lavanda, folha de abacaxi, verbena", "coracao": "Musgo de carvalho, gerânio, cumarina, maçã, rosa, pomarosa", "fundo": "Sândalo, fava tonka, evernyl"}, "Y-Not": {"entrada": "Maçã, gengibre, bergamota", "coracao": "Sálvia, bagas de zimbro, gerânio", "fundo": "Madeira âmbar, fava tonka, cedro, vetiver, olíbano (incenso)"}, "Zaki Gold": {"entrada": "Maçã, conhaque, noz-moscada, açafrão", "coracao": "Uísque, carvalho, cedro, sândalo", "fundo": "Almíscar, mirra, ambroxan, baunilha"}, "Arômes Femme": {"entrada": "Maracujá, abacaxi, toranja", "coracao": "Peônia, lírio do vale, jasmim", "fundo": "Musgo de carvalho, notas amadeiradas, musk"}, "Arômes Homme": {"entrada": "Bergamota, artemísia, limão, manjericão", "coracao": "Folhas de violeta, pimenta preta, raiz de orris, lavanda", "fundo": "Âmbar, patchouli"}, "Crystal Adore": {"entrada": "Cassis, violeta, ylang-ylang", "coracao": "Rosa, tuberosa, jasmim", "fundo": "Musk, sândalo, baunilha"}, "Crystal Rouge": {"entrada": "Limão, bergamota, pêssego, ameixa", "coracao": "Gardênia, jasmim, lírio do vale, patchouli", "fundo": "Âmbar, caramelo, fava tonka, baunilha"}, "Crystallini Legend": {"entrada": "Notas cítricas, e frutadas", "coracao": "Jasmim, flor de laranjeira", "fundo": "Notas amadeiradas, musk"}, "Eddy J. Bros": {"entrada": "Limão, alecrim, bergamota", "coracao": "Gengibre, madeira, violeta", "fundo": "Patchouli, cedro, musk"}, "Femminilitá": {"entrada": "Pera, cassis e bergamota", "coracao": "Íris, jasmim, flor de laranjeira e pimenta", "fundo": "Baunilha, patchouli, âmbar e fava tonka"}, "Fiori di Gardenia": {"entrada": "Gardênia, maçã, cassis, ylang-ylang", "coracao": "Notas verdes, jasmim, rosa", "fundo": "Baunilha, musk, flor de laranjeira, âmbar"}, "Lavence": {"entrada": "Lavanda, bergamota, eucalipto", "coracao": "Rosa, jasmim, ylang-ylang", "fundo": "Âmbar, fava tonka, musk"}, "Luxury Crystallini": {"entrada": "Amêndoa, tuberosa, ylang-ylang", "coracao": "Jasmin sambac, rosa, pêssego", "fundo": "Âmbar, fava tonka, baunilha, sândalo"}, "New Black": {"entrada": "Manjericão, bergamota, laranja", "coracao": "Gerânio, muguet, fougère", "fundo": "Sândalo, musk, âmbar, cedro"}, "Nobel Leather": {"entrada": "Limão, canela, bergamota", "coracao": "Íris e rosa", "fundo": "Âmbar, patchouli, baunilha, couro e musk"}, "Sensación by Crystallini": {"entrada": "Pêra, lichia, néroli, cítricos", "coracao": "Jasmim, lírio do vale, rosa e frésia", "fundo": "Âmbar, musk, sândalo"}, "Zzius Pour Homme": {"entrada": "Bergamota, grapefruit, pimenta", "coracao": "Gerânio, lavanda, flor de laranjeira", "fundo": "Couro, sândalo, vetiver, âmbar, olibanum"}, "Verus": {"entrada": "Bergamota da Calábria e limão siciliano", "coracao": "Zimbro, cúrcuma e pimenta preta", "fundo": "Baunilha, ambergris, sândalo e musk"}, "Venerata": {"entrada": "Mandarina italiana e flor de laranjeira", "coracao": "Jasmim egípcio e tuberosa", "fundo": "Baunilha absoluta, âmbar, musk e patchouli"}, "Delune": {"entrada": "Pera e frutas vermelhas", "coracao": "Flor de laranjeira, jasmim e rosa", "fundo": "Baunilha, amêndoas, madeiras suaves e âmbar"}, "Hayal": {"entrada": "Açafrão e bergamota", "coracao": "Rosa oriental, âmbar quente e especiarias nobres", "fundo": "Oud suave, baunilha, madeira âmbar e musk"}};
+function piramideDe(p){ return PIRAMIDES[p.name] || null; }
 function renderChips(){
   byId("chips").innerHTML = CATS.map(function(c){
     return '<button class="chip'+(c[0]===activeCat?" on":"")+'" data-cat="'+c[0]+'">'+c[1]+'</button>';
@@ -1809,6 +1823,7 @@ function renderGrid(){
       + '<div class="price">'+catalogPriceHtml(p)+'</div>'
       + (p.off ? '<button class="add" disabled>Esgotado no momento</button>'
                 : '<button class="add" data-add="'+p.id+'">'+(consultantMode ? 'Adicionar ao pedido' : 'Adicionar à sacola')+'</button>')
+      + (piramideDe(p) ? '<button class="know" data-know="'+p.id+'">Conhecer a fragrância</button>' : '')
       + '</div></article>';
   }).join("");
   byId("empty").hidden = list.length>0;
@@ -2039,22 +2054,22 @@ try{
 var CHAMPS = {
   verus:    {name:"Verus",    slogan:"Presença que chega antes da palavra.", ids:["verus-15-ml","verus-75-ml"],
     desc:"Criação exclusiva da casa e campeão premiado. Uma fragrância de presença marcante, feita para quem entra e é notado — no frasco de bolso de 15 ml para o dia a dia ou no 75 ml para a sua coleção.",
-    notes:[["Saída","Bergamota da Calábria e limão siciliano"],
+    notes:[["Entrada","Bergamota da Calábria e limão siciliano"],
            ["Coração","Zimbro, cúrcuma e pimenta preta"],
            ["Fundo","Baunilha, ambergris, sândalo e musk"]]},
   venerata: {name:"Venerata", slogan:"Elegância que fica na pele e na memória.", ids:["venerata-15-ml","venerata-75-ml"],
     desc:"Criação exclusiva da casa e campeã premiada. Um floral luminoso e envolvente, daqueles que viram assinatura: quem sente, lembra de você.",
-    notes:[["Topo","Mandarina italiana e flor de laranjeira"],
+    notes:[["Entrada","Mandarina italiana e flor de laranjeira"],
            ["Coração","Jasmim egípcio e tuberosa"],
            ["Fundo","Baunilha absoluta, âmbar, musk e patchouli"]]},
   delune:   {name:"DeLune",   slogan:"O brilho sereno da lua, em fragrância.", ids:["delune-15-ml","delune-100-ml"],
     desc:"Criação exclusiva da casa, finalista em premiação nacional. Elegância calma e luminosa, para noites que pedem presença sem esforço — 15 ml para levar com você ou 100 ml para durar.",
-    notes:[["Saída","Pera e frutas vermelhas"],
+    notes:[["Entrada","Pera e frutas vermelhas"],
            ["Coração","Flor de laranjeira, jasmim e rosa"],
            ["Fundo","Baunilha, amêndoas, madeiras suaves e âmbar"]]},
   hayal:    {name:"Hayal",    slogan:"Um rastro de mistério a cada passo.", ids:["hayal-15-ml","hayal-100-ml"],
     desc:"Criação exclusiva da casa, finalista em premiação nacional. Intensidade e mistério em cada borrifada, para quem gosta de deixar um rastro inesquecível — 15 ml de bolso ou 100 ml de coleção.",
-    notes:[["Saída","Açafrão e bergamota"],
+    notes:[["Entrada","Açafrão e bergamota"],
            ["Coração","Rosa oriental, âmbar quente e especiarias nobres"],
            ["Fundo","Oud suave, baunilha, madeira âmbar e musk"]]}
 };
@@ -2292,11 +2307,11 @@ if(!reducedMotion && "IntersectionObserver" in window){
     revealEls.forEach(function(el){ el.classList.add("in"); });
   }, 800);
 }
-/* ===== Vista editorial do campeão ===== */
+/* ===== Vista editorial: campeões e todos os perfumes com pirâmide ===== */
 var viewKey = "verus", viewProd = "verus-15-ml", viewLastFocus = null;
+var viewIds = CHAMPS.verus.ids, viewChamp = "verus";
 function renderViewSizes(){
-  var c = CHAMPS[viewKey];
-  byId("viewSizes").innerHTML = c.ids.map(function(id){
+  byId("viewSizes").innerHTML = viewIds.map(function(id){
     var q = prod(id);
     return '<button data-view-size="'+id+'" class="'+(id===viewProd?"on":"")+'" aria-pressed="'+(id===viewProd)+'">'+q.size+'</button>';
   }).join("");
@@ -2304,23 +2319,24 @@ function renderViewSizes(){
 function setViewProd(id){
   var p = prod(id); if(!p) return;
   viewProd = id;
-  dematerializeTo(byId("viewImg"), byId("viewDust"), editSrc(viewKey, p));
-  byId("viewImg").alt = CHAMPS[viewKey].name+" "+p.size+" Moments Paris — cena editorial do campeão";
+  var img = byId("viewImg");
+  if(viewChamp){
+    dematerializeTo(img, byId("viewDust"), editSrc(viewChamp, p));
+  } else {
+    dustCancel(img); img.src = p.img;
+  }
+  img.alt = p.name+" "+p.size+" Moments Paris — foto do produto";
   byId("viewPrice").textContent = money(consultantMode && isApprovedConsultant() ? consultantPrice(p) : p.price);
   byId("viewAdd").dataset.add = p.id;
+  byId("viewAdd").textContent = consultantMode ? "Adicionar ao pedido" : "Adicionar à sacola";
+  byId("viewWa").href = "https://api.whatsapp.com/send?phone=5515997974965&text=" +
+    encodeURIComponent("Olá! Quero saber mais sobre o perfume "+p.name+" "+p.size+" da loja Moments Paris Tatuí.");
   renderViewSizes();
 }
-function openChampView(key){
-  var c = CHAMPS[key]; if(!c) return;
-  viewKey = key;
+function showView(notes, firstId){
   var v = byId("champView");
-  v.dataset.scene = key;
-  byId("viewName").textContent = c.name;
-  byId("viewInsp").textContent = prod(c.ids[0]).insp;
-  byId("viewSlogan").textContent = c.slogan;
-  byId("viewDesc").textContent = c.desc;
-  if(c.notes){
-    byId("viewNotes").innerHTML = c.notes.map(function(n){
+  if(notes && notes.length){
+    byId("viewNotes").innerHTML = notes.map(function(n){
       return '<div class="prow2"><dt>'+n[0]+'</dt><dd>'+n[1]+'</dd></div>';
     }).join("");
     byId("viewPyramid").hidden = false;
@@ -2328,13 +2344,44 @@ function openChampView(key){
     byId("viewNotes").innerHTML = "";
     byId("viewPyramid").hidden = true;
   }
-  setViewProd(key===currentChamp ? currentSceneProd : c.ids[0]);
+  setViewProd(firstId);
   viewLastFocus = document.activeElement;
   v.hidden = false;
   v.classList.add("open");
   v.scrollTop = 0;
   document.body.style.overflow = "hidden";
   byId("viewClose").focus();
+}
+function openChampView(key){
+  var c = CHAMPS[key]; if(!c) return;
+  viewKey = key; viewChamp = key; viewIds = c.ids;
+  byId("champView").dataset.scene = key;
+  byId("viewName").textContent = c.name;
+  byId("viewInsp").textContent = prod(c.ids[0]).insp;
+  byId("viewSlogan").textContent = c.slogan;
+  byId("viewDesc").textContent = c.desc;
+  showView(c.notes, key===currentChamp ? currentSceneProd : c.ids[0]);
+}
+function openPerfumeView(id){
+  var p = prod(id); if(!p) return;
+  var pir = (typeof piramideDe==="function") ? piramideDe(p) : null;
+  if(!pir) return;
+  var champKey = null;
+  Object.keys(CHAMPS).forEach(function(k){ if(CHAMPS[k].ids.indexOf(id)>-1) champKey = k; });
+  if(champKey){ openChampView(champKey); setViewProd(id); return; }
+  viewChamp = null;
+  viewIds = PRODUCTS.filter(function(q){
+    return q.name===p.name && / (p15|p30|p100) /.test(" "+q.cat+" ");
+  }).map(function(q){ return q.id; });
+  if(viewIds.indexOf(id)<0) viewIds = [id];
+  byId("champView").dataset.scene = "verus";
+  byId("viewName").textContent = p.name;
+  byId("viewInsp").textContent = p.insp;
+  byId("viewSlogan").textContent = "Conheça a fragrância, nota por nota.";
+  byId("viewDesc").textContent = p.insp.indexOf("exclusiva")>-1
+    ? "Criação exclusiva Moments Paris. Veja a pirâmide olfativa completa e escolha o tamanho ideal para você."
+    : "Fragrância Moments Paris "+p.insp.toLowerCase()+". Veja a pirâmide olfativa completa e escolha o tamanho ideal para você.";
+  showView([["Entrada",pir.entrada],["Coração",pir.coracao],["Fundo",pir.fundo]], id);
 }
 function closeChampView(){
   var v = byId("champView");
@@ -2348,6 +2395,8 @@ function closeChampView(){
 document.addEventListener("click", function(ev){
   var cv = ev.target.closest("[data-champ-view]");
   if(cv){ openChampView(cv.dataset.champView); return; }
+  var kn = ev.target.closest("[data-know]");
+  if(kn){ openPerfumeView(kn.dataset.know); return; }
   var vs = ev.target.closest("[data-view-size]");
   if(vs){ setViewProd(vs.dataset.viewSize); return; }
   if(ev.target === byId("champView")) closeChampView();
@@ -2357,8 +2406,8 @@ try{
   var editTag = document.querySelector('script[src*="imgs/editorial.js"]');
   if(editTag) editTag.addEventListener("load", function(){
     try{
-      if(!byId("champView").hidden)
-        dematerializeTo(byId("viewImg"), byId("viewDust"), editSrc(viewKey, prod(viewProd)));
+      if(!byId("champView").hidden && viewChamp)
+        dematerializeTo(byId("viewImg"), byId("viewDust"), editSrc(viewChamp, prod(viewProd)));
     }catch(e){}
   });
 }catch(e){}
