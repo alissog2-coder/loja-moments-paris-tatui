@@ -165,13 +165,25 @@ footer{padding:52px 0 110px;color:var(--muted)}
 body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% auto;z-index:55;transform:rotate(-18deg);text-align:center;font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,11vw,8rem);letter-spacing:.18em;color:rgba(232,200,119,.10);pointer-events:none;white-space:nowrap}
 .test-result{display:none;margin-top:14px;background:#0f2417;border:1px solid var(--green);border-radius:16px;padding:18px;line-height:1.6;white-space:pre-wrap}
 .test-result b{color:#7ee2a8}
+.receipt{display:none;margin-top:14px;background:#101c12;border:1.5px solid var(--green);border-radius:16px;padding:20px}
+.receipt h4{margin:0 0 4px;font-family:"Bebas Neue",sans-serif;font-size:1.7rem;letter-spacing:.04em;color:#7ee2a8}
+.receipt .code{color:var(--muted);font-size:.85rem;margin-bottom:14px}
+.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0 0 14px}
+.receipt dt{color:var(--muted);font-weight:700;font-size:.88rem}
+.receipt dd{margin:0;font-weight:700}
+.receipt .mail-note{background:rgba(37,211,102,.08);border:1px dashed var(--green);border-radius:12px;padding:12px 14px;line-height:1.55;font-size:.92rem}
+.receipt .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.receipt .actions button{min-height:46px;border-radius:999px;padding:10px 20px;font-weight:800}
+.btn-resched{background:transparent;border:1.5px solid var(--gold);color:var(--gold2)}
+.btn-resched:hover{background:var(--gold);color:var(--gold-ink)}
+.field.full{grid-column:1/-1}
 </style>
 </head>
 <body>
 
 <div class="demo">
   <div class="wrap">
-    <p>⚠️ EXEMPLO DE AMOSTRA — preços, horários e barbeiros ilustrativos. Confirmação em modo teste: nenhum WhatsApp real é acionado.</p><button type="button" aria-label="Amostra">EXEMPLO</button>
+    <p>⚠️ EXEMPLO DE AMOSTRA — preços, horários e barbeiros ilustrativos. Confirmação em modo teste: nenhum WhatsApp ou e-mail real é enviado.</p><button type="button" aria-label="Amostra">EXEMPLO</button>
   </div>
 </div>
 
@@ -183,7 +195,7 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
       <div><strong id="brandName">Barbearia Dias &amp; Martins</strong><span id="brandPlace">Tatuí/SP</span></div>
     </div>
     <h1>Corte na régua, <em>sem esperar</em> na fila.</h1>
-    <p class="lead">Escolha o serviço, o barbeiro e o horário. Nesta amostra, a confirmação é só um teste na tela. Na versão entregue, ela chega direto no WhatsApp da barbearia.</p>
+    <p class="lead">Escolha o serviço, o barbeiro e o horário. Nesta amostra, o comprovante é só um teste na tela. Na versão entregue, ele chega no e-mail do cliente e da barbearia, com link para reagendar.</p>
     <div class="cta-row">
       <a class="btn btn-gold" href="#agendar">Agendar meu horário</a>
       <a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a>
@@ -191,7 +203,7 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
     <div class="hero-facts">
       <div class="fact"><b>Seg a sáb</b><span>9h às 19h</span></div>
       <div class="fact"><b id="factPrice">Corte R$ 35</b><span>preço fechado, sem surpresa</span></div>
-      <div class="fact"><b>Confirmação</b><span>direto no WhatsApp</span></div>
+      <div class="fact"><b>Comprovante</b><span>no e-mail, com reagendamento</span></div>
     </div>
   </div>
 </header>
@@ -228,10 +240,11 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
       </div>
 
       <div class="step">
-        <h3><i>5</i> Seu nome e WhatsApp</h3>
+        <h3><i>5</i> Seu nome, WhatsApp e e-mail</h3>
         <div class="fields">
           <div class="field"><label for="clientName">Seu nome</label><input id="clientName" type="text" placeholder="Ex.: Carlos Silva" autocomplete="name"></div>
           <div class="field"><label for="clientPhone">Seu WhatsApp (com DDD)</label><input id="clientPhone" type="tel" placeholder="Ex.: 15 9XXXX-XXXX" autocomplete="tel" inputmode="tel"></div>
+          <div class="field full"><label for="clientEmail">Seu e-mail (para receber o comprovante)</label><input id="clientEmail" type="email" placeholder="Ex.: voce@email.com" autocomplete="email" inputmode="email"></div>
         </div>
 
         <div class="summary" aria-live="polite">
@@ -240,8 +253,9 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
         </div>
         <p class="error" id="formError"></p>
         <button type="button" class="btn btn-wa" id="confirmBtn">Testar confirmação (exemplo)</button>
+        <div class="receipt" id="receipt" aria-live="polite"></div>
         <div class="test-result" id="testResult" aria-live="polite"></div>
-        <p class="hint">Modo teste: ao confirmar, você vê aqui na tela a mensagem que seria enviada. Nenhum número real é usado nesta amostra.</p>
+        <p class="hint">Modo teste: ao confirmar, o comprovante aparece aqui na tela. Nenhum e-mail ou WhatsApp real é enviado nesta amostra. Na versão entregue, o comprovante vai para o e-mail do cliente e da barbearia, com link para reagendar em caso de imprevisto.</p>
       </div>
     </div>
   </section>
@@ -285,15 +299,15 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
     <div class="sec-head"><div><h2>Como funciona</h2></div></div>
     <div class="how">
       <article><div class="n">01</div><h3>Você escolhe</h3><p>Serviço, barbeiro, dia e horário livres — direto do celular, sem baixar aplicativo.</p></article>
-      <article><div class="n">02</div><h3>Confirma no WhatsApp</h3><p>A mensagem chega pronta no WhatsApp da barbearia. O dono confirma com um toque.</p></article>
-      <article><div class="n">03</div><h3>Chega e senta</h3><p>Nada de fila nem de “volta daqui a pouco”. Seu horário fica guardado na agenda.</p></article>
+      <article><div class="n">02</div><h3>Comprovante no e-mail</h3><p>Cliente e barbearia recebem o comprovante do agendamento no e-mail, com serviço, barbeiro, dia e horário.</p></article>
+      <article><div class="n">03</div><h3>Imprevisto? Reagenda</h3><p>Surgiu um imprevisto, o cliente usa o link do comprovante e escolhe outro horário, sem precisar ligar.</p></article>
     </div>
   </section>
 
   <section aria-label="Proposta para o dono da barbearia">
     <div class="offer">
       <h2>Dias &amp; Martins, <em>esse site pode ser o de vocês.</em></h2>
-      <p class="sub">Site de agendamento completo, personalizado com o nome, as cores, os serviços, os preços e os horários da sua barbearia. O cliente agenda sozinho e a confirmação cai no seu WhatsApp.</p>
+      <p class="sub">Site de agendamento completo, personalizado com o nome, as cores, os serviços, os preços e os horários da sua barbearia. O cliente agenda sozinho, o comprovante cai no e-mail dele e no seu, e se der imprevisto ele reagenda pelo link.</p>
       <div class="price-row">
         <div class="price-box">
           <div class="tag">Site completo · pagamento único</div>
@@ -302,7 +316,8 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
             <li>Nome, logo e cores da sua barbearia</li>
             <li>Serviços, preços e barbeiros</li>
             <li>Horários de funcionamento</li>
-            <li>Agendamento com confirmação no seu WhatsApp</li>
+            <li>Agendamento com comprovante no e-mail do cliente e no seu</li>
+            <li>Link para o cliente reagendar em caso de imprevisto</li>
             <li>Link pronto pra bio do Instagram</li>
           </ul>
         </div>
@@ -317,7 +332,7 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
           </ul>
         </div>
       </div>
-      <p class="note">Um cliente a mais por semana já paga o mês das artes. Esta é uma amostra com marca EXEMPLO; a versão entregue sai sem a marca, com os preços, horários, barbeiros e WhatsApp reais de vocês.</p>
+      <p class="note">Um cliente a mais por semana já paga o mês das artes. Esta é uma amostra com marca EXEMPLO; a versão entregue sai sem a marca, com os preços, horários, barbeiros, WhatsApp e e-mail reais de vocês.</p>
     </div>
   </section>
 
@@ -326,14 +341,14 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
 <footer>
   <div class="wrap foot">
     <div><b id="footName">Barbearia Dias &amp; Martins</b><br><span id="footPlace">Tatuí/SP</span><br>Seg a sáb, 9h às 19h · Domingo fechado</div>
-    <div><b>Agendamento</b><br>Escolha o horário acima e confirme<br>pelo WhatsApp da barbearia.</div>
+    <div><b>Agendamento</b><br>Comprovante no seu e-mail,<br>com link para reagendar.</div>
     <div><b>Pagamento</b><br>Pix, cartão ou dinheiro,<br>direto na barbearia.</div>
   </div>
 </footer>
 
 <div class="sticky">
   <div class="in">
-    <div class="info"><b id="stickyTxt">Agende seu horário</b><span id="stickySub">Confirmação pelo WhatsApp</span></div>
+    <div class="info"><b id="stickyTxt">Agende seu horário</b><span id="stickySub">Comprovante no e-mail · dá pra reagendar</span></div>
     <a class="btn btn-gold" href="#agendar">Agendar</a>
   </div>
 </div>
@@ -472,7 +487,7 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
       el("summaryTxt").textContent="Escolha serviço, dia e horário para ver o resumo.";
       el("summaryTotal").textContent=s?money(s.price):"—";
       el("stickyTxt").textContent=s?s.name+" · "+money(s.price):"Agende seu horário";
-      el("stickySub").textContent="Confirmação pelo WhatsApp";
+      el("stickySub").textContent="Comprovante no e-mail · dá pra reagendar";
       return;
     }
     var d=days[sel.day];
@@ -480,29 +495,59 @@ body::before{content:"EXEMPLO  EXEMPLO  EXEMPLO";position:fixed;inset:38% -20% a
     el("summaryTxt").innerHTML="<b>"+s.name+"</b> com <b>"+barber().name+"</b><br>"+when+" · "+shop.name;
     el("summaryTotal").textContent=money(s.price);
     el("stickyTxt").textContent=s.name+" · "+when;
-    el("stickySub").textContent=money(s.price)+" · confirmação pelo WhatsApp";
+    el("stickySub").textContent=money(s.price)+" · comprovante no e-mail";
   }
 
+  var booking=null; /* {code,rescheduled} */
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function makeCode(){
+    var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",c="";
+    for(var i=0;i<6;i++) c+=chars[Math.floor(Math.random()*chars.length)];
+    return "DM-"+c;
+  }
   el("confirmBtn").onclick=function(){
     var err=el("formError"); err.style.display="none";
     var name=el("clientName").value.trim();
     var phone=el("clientPhone").value.replace(/\D/g,"");
+    var email=el("clientEmail").value.trim();
     var s=svc();
     var msg="";
     if(!s) msg="Escolha um serviço primeiro (passo 1).";
     else if(sel.day===null||!sel.time) msg="Escolha o dia e o horário (passos 3 e 4).";
     else if(name.length<2) msg="Escreva seu nome pra barbearia saber quem agendou.";
     else if(phone.length<10) msg="Confira seu WhatsApp com DDD, ex.: 15 9XXXX-XXXX.";
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) msg="Confira seu e-mail: é pra ele que o comprovante vai na versão entregue.";
     if(msg){err.textContent=msg;err.style.display="block";err.scrollIntoView({behavior:"smooth",block:"center"});return;}
     var d=days[sel.day];
-    var text="Olá, "+shop.name+"! Quero agendar:\n\n"
-      +"Serviço: "+s.name+" ("+money(s.price)+")\n"
-      +"Barbeiro: "+barber().name+"\n"
-      +"Dia: "+dayLabel(d)+", "+d.getDate()+"/"+(d.getMonth()+1)+" às "+sel.time+"\n"
-      +"Nome: "+name+"\n"
-      +"Meu WhatsApp: "+el("clientPhone").value.trim()+"\n\n"
-      +"Pode confirmar, por favor?";
-    var box=el("testResult"); box.style.display="block"; box.innerHTML="<b>✅ TESTE — mensagem que seria enviada no WhatsApp da barbearia:</b>\n\n"+text.replace(/</g,"&lt;")+"\n\n(Nesta amostra nenhum WhatsApp real foi aberto.)"; box.scrollIntoView({behavior:"smooth",block:"center"});
+    var when=dayLabel(d)+", "+d.getDate()+" de "+months[d.getMonth()]+" de "+d.getFullYear()+" às "+sel.time;
+    var rescheduled=!!booking;
+    if(!booking) booking={code:makeCode()};
+    var r=el("receipt");
+    r.style.display="block";
+    r.innerHTML="<h4>\u2705 "+(rescheduled?"Horário reagendado":"Agendamento confirmado")+" (exemplo)</h4>"
+      +"<div class='code'>Comprovante nº "+booking.code+" · "+esc(shop.name)+" · Tatuí/SP</div>"
+      +"<dl>"
+      +"<dt>Cliente</dt><dd>"+esc(name)+"</dd>"
+      +"<dt>Serviço</dt><dd>"+esc(s.name)+" · "+money(s.price)+"</dd>"
+      +"<dt>Barbeiro</dt><dd>"+esc(barber().name)+"</dd>"
+      +"<dt>Quando</dt><dd>"+esc(when)+"</dd>"
+      +"<dt>WhatsApp</dt><dd>"+esc(el("clientPhone").value.trim())+"</dd>"
+      +"<dt>E-mail</dt><dd>"+esc(email)+"</dd>"
+      +"</dl>"
+      +"<div class='mail-note'><b>Modo teste:</b> nesta amostra nenhum e-mail foi enviado. Na versão entregue, este comprovante chega no e-mail do cliente ("+esc(email)+") e no e-mail da barbearia, com um <b>link para reagendar</b> em caso de imprevisto.</div>"
+      +"<div class='actions'><button type='button' class='btn-resched' id='reschedBtn'>Reagendar (testar)</button></div>";
+    el("testResult").style.display="none";
+    el("confirmBtn").textContent="Confirmar novo horário (exemplo)";
+    el("reschedBtn").onclick=function(){
+      sel.day=null; sel.time=null;
+      renderDays(); renderTimes(); updateSummary();
+      el("dayGrid").scrollIntoView({behavior:"smooth",block:"center"});
+      var e2=el("formError");
+      e2.textContent="Reagendando o comprovante "+booking.code+": escolha o novo dia e horário (passos 3 e 4) e confirme de novo.";
+      e2.style.color="var(--gold2)"; e2.style.display="block";
+    };
+    var e3=el("formError"); e3.style.color=""; e3.style.display="none";
+    r.scrollIntoView({behavior:"smooth",block:"center"});
   };
 
   renderServices(); renderBarbers(); renderDays(); renderTimes(); updateSummary();
