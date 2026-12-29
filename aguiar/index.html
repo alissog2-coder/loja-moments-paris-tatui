@@ -139,7 +139,7 @@ footer{padding:70px 20px 110px;color:var(--muted)}
 <p class="sub">Seg–Sex 8h–19h30 · Sáb 8h–18h30 (unidade Centro) · Instagram <a href="https://www.instagram.com/barbearia.aguiar">@barbearia.aguiar</a></p>
 </section>
 <section id="painel" class="sec"><div class="sec-head"><div class="sec-eyebrow">04 · BASTIDORES</div><h2>Painel <em>da barbearia</em></h2></div>
-<p class="sub">O dono/barbeiro vê o dia, marca no balcão, move, cancela, cria folga e vê relatório. Login de demonstração entregue junto da proposta.</p>
+<p class="sub">O dono/barbeiro vê o dia, marca no balcão, move, cancela, cria folga, cobra Pix/link, controla clube de planos, caixa, comissões, estoque e fidelidade. Login de demonstração entregue junto da proposta.</p>
 <div class="card" id="admLogin">
 <label>E-mail do painel</label><input id="admEmail" type="email" placeholder="dono@...">
 <label>Senha</label><input id="admSenha" type="password" placeholder="••••••••">
@@ -151,12 +151,16 @@ footer{padding:70px 20px 110px;color:var(--muted)}
 <span class="chip" onclick="adminLoad()">Atualizar</span></div>
 <div id="admLista"></div>
 <div class="card" id="admRelatorio"></div>
+<div class="card" id="admFinanceiro"></div>
+<div class="card" id="admClube"></div>
+<div class="card" id="admEstoque"></div>
+<div class="card" id="admFidelidadeNF"></div>
 <div class="card" id="admOutbox"></div>
 </div></section>
 <section class="sec"><div class="sec-head"><div class="sec-eyebrow">05 · PROPOSTA</div><h2>Site de vocês, <em>sem mensalidade</em></h2></div>
 <div class="proposal"><p>Hoje vocês pagam sistema de agendamento todo mês (Trinks a partir de R$ 76–110/mês). Aqui é diferente:</p>
 <p class="grande">4× de R$ 75 — e o site é de vocês</p>
-<p>Site próprio com agenda real (conflito, duração, folga/bloqueio), painel do dono/barbeiro, comprovante por e-mail e link p/ reagendar/cancelar, relatório básico — com a logo, fotos, serviços e preços de vocês. Depois das 4 parcelas, <b>sem mensalidade de sistema</b>.</p>
+<p>Site próprio com agenda real (conflito, duração, folga/bloqueio), painel do dono/barbeiro, comprovante por e-mail e link p/ reagendar/cancelar, cobrança Pix copia-e-cola/link de pagamento, clube de planos com controle de usos e cobrança do ciclo, financeiro/caixa, comissões, estoque básico, fidelidade e fila de nota fiscal p/ contador/emissor — com a logo, fotos, serviços e preços de vocês. Taxa de provedor/cartão, lembrete WhatsApp e emissão de NF (CNPJ/certificado/emissor) são custos à parte, sem mensalidade de sistema. Depois das 4 parcelas, <b>sem mensalidade de sistema</b>.</p>
 <p>Querendo, artes toda semana para divulgar plano e horário vago: <b>R$ 49,90/mês</b> (opcional, cancela quando quiser).</p></div>
 </section>
 <footer><div class="foot-brand">AGUIAR</div><div class="foot-rule"></div>Amostra EXEMPLO feita para a Barbearia Aguiar testar. Versão completa, sem a marca de exemplo, só após o fechamento.</footer>
@@ -221,7 +225,8 @@ function showReceipt(a,emails,link){
  <p>Comprovante p/ cliente e barbearia: <b>${emails.cliente}</b> / <b>${emails.barbearia}</b>
  (nesta amostra é simulado — nenhum e-mail real sai; na entrega, com domínio de envio, vai de verdade).</p>
  ${link?`<p>Link p/ reagendar/cancelar:<br><a href="${link}">${link}</a></p>`:""}
- <button onclick="startReschedule()">Reagendar</button>
+ <button onclick="pagarPix()">Pagar com Pix</button>
+ <button style="margin-top:8px" onclick="startReschedule()">Reagendar</button>
  <button style="margin-top:8px;background:#eee" onclick="cancelMine()">Cancelar agendamento</button>`;
  r.scrollIntoView({behavior:"smooth"});
 }
@@ -278,6 +283,7 @@ async function adminLoad(){
     <span class="chip" onclick="adminStatus('${a.id}','no_show')">Faltou</span>
     <span class="chip" onclick="adminStatus('${a.id}','cancelled')">Cancelar</span>
     <span class="chip" onclick="adminMove('${a.id}')">Mover horário</span>
+    <span class="chip" onclick="adminPay('${a.id}')">Cobrar Pix/link</span>
    </span></div>`).join(""):'<p class="sub">Nenhum agendamento neste dia.</p>';
   const rep=await api(`/api/admin/report?from=${date.slice(0,8)}01&to=${date}`,{token:adminToken});
   const t=rep.totals;
@@ -286,6 +292,7 @@ async function adminLoad(){
    Faturamento previsto: <b>${money(t.revenue_cents||0)}</b><br>
    ${rep.by_professional.map(p=>`${p.professional}: ${p.total} (${money(p.revenue_cents)})`).join(" · ")}`;
   const out=await api("/api/admin/outbox",{token:adminToken});
+  adminGestao();
   $("admOutbox").innerHTML=`<b>Comprovantes por e-mail</b> (${out.email_mode})<br><span class="sub">${out.note}</span>`+
    out.outbox.slice(0,5).map(o=>`<br><span class="sub">${o.kind} → ${o.recipient}: ${o.status}</span>`).join("");
  }catch(e){alert(e.message)}
@@ -317,6 +324,124 @@ async function adminBlock(){
    professional_id:esc.professional||undefined,unit_id:esc.professional?undefined:esc.unit,
    date,start,end,reason:"Folga/bloqueio (painel)"}});
   alert("Bloqueio criado.");adminLoad();loadSlots();
+ }catch(e){alert(e.message)}
+}
+async function pagarPix(){
+ if(!manage)return alert("Abra pelo link do comprovante.");
+ try{const d=await api(`/api/appointments/${manage.id}/payment`,{method:"POST",body:{token:manage.token,method:"pix"}});
+  const p=d.payment;
+  $("recibo").insertAdjacentHTML("beforeend",`<div class="card"><b>Pix copia-e-cola — ${money(p.amount_cents)}</b>
+   <textarea readonly rows="4" style="width:100%">${p.pix_payload}</textarea>
+   <button onclick="navigator.clipboard&&navigator.clipboard.writeText('${p.pix_payload}');alert('Pix copiado')">Copiar Pix</button>
+   <p class="sub">${d.note}</p></div>`);
+ }catch(e){alert(e.message)}
+}
+async function adminGestao(){
+ try{
+  const cash=await api(`/api/admin/cash?from=${$("admData").value.slice(0,8)}01&to=${$("admData").value}`,{token:adminToken});
+  $("admFinanceiro").innerHTML=`<b>Financeiro / caixa (mês)</b><br>Entradas ${money(cash.income_cents)} · saídas ${money(cash.expense_cents)} · <b>saldo ${money(cash.balance_cents)}</b><br>
+   <span class="sub">Comissões a pagar: ${money(cash.commissions_due_cents)} · por método: ${Object.entries(cash.by_method).map(([k,v])=>k+" "+money(v)).join(" · ")||"—"}</span>
+   <div class="chips" style="margin-top:8px"><span class="chip" onclick="adminCashAdd()">+ Lançar caixa</span>
+   <span class="chip" onclick="adminSettings()">Configurar Pix/link/comissão</span>
+   <span class="chip" onclick="adminCommissions()">Comissões</span></div>`;
+  const subs=await api("/api/admin/subscriptions",{token:adminToken});
+  $("admClube").innerHTML=`<b>Clube de planos</b> <span class="sub">${subs.note}</span>`+
+   (subs.subscriptions.length?subs.subscriptions.map(s=>`<br><span class="sub">${s.customer_name} · ${s.plan_name} · ${s.status} · usos ${s.uses_this_cycle}/${s.uses_per_cycle||"∞"} · vence ${s.period_end}</span>`).join(""):'<br><span class="sub">Nenhum assinante ainda.</span>')+
+   `<div class="chips" style="margin-top:8px"><span class="chip" onclick="adminSubscribe()">+ Assinar cliente</span>
+    <span class="chip" onclick="adminBilling()">Gerar cobranças vencidas</span></div>`;
+  const prods=await api("/api/admin/products",{token:adminToken});
+  $("admEstoque").innerHTML=`<b>Estoque</b>`+(prods.low_stock.length?` <span class="sub">⚠ acabando: ${prods.low_stock.join(", ")}</span>`:"")+
+   (prods.products.length?prods.products.map(p=>`<br><span class="sub">${p.name} · ${money(p.price_cents)} · estoque ${p.stock}</span>
+     <span class="chip" onclick="adminSell('${p.id}')">Vender</span> <span class="chip" onclick="adminStock('${p.id}')">± Estoque</span>`).join(""):'<br><span class="sub">Nenhum produto cadastrado.</span>')+
+   `<div class="chips" style="margin-top:8px"><span class="chip" onclick="adminProduct()">+ Produto</span></div>`;
+  const nf=await api("/api/admin/nf-requests",{token:adminToken});
+  $("admFidelidadeNF").innerHTML=`<b>Fidelidade & nota fiscal</b><br><span class="sub">${nf.note}</span>
+   <br><span class="sub">Fila NF: ${nf.nf_requests.length} pedido(s) · exportar CSV: /api/admin/nf-requests?format=csv (com login)</span>
+   <div class="chips" style="margin-top:8px"><span class="chip" onclick="adminLoyalty()">Saldo/resgate pontos</span>
+   <span class="chip" onclick="adminNF()">+ Pedido NF</span></div>`;
+ }catch(e){$("admFinanceiro").innerHTML='<span class="sub">Gestão indisponível: '+e.message+"</span>"}
+}
+async function adminSettings(){
+ const pix=prompt("Chave Pix da barbearia (vazio mantém):","");if(pix===null)return;
+ const link=prompt("Link de pagamento do provedor (Mercado Pago etc., vazio mantém):","");if(link===null)return;
+ const pct=prompt("Comissão padrão do barbeiro %:","40");if(pct===null)return;
+ const body={commission_default_pct:pct};if(pix)body.pix_key=pix;if(link)body.payment_link=link;
+ try{await api("/api/admin/settings",{method:"POST",token:adminToken,body});alert("Configurado. Taxa do provedor/cartão é à parte.");adminGestao()}catch(e){alert(e.message)}
+}
+async function adminCashAdd(){
+ const tipo=prompt("Tipo: income (entrada) ou expense (saída):","expense");if(!tipo)return;
+ const valor=prompt("Valor em R$ (ex.: 50,00):");if(!valor)return;
+ const cat=prompt("Categoria (aluguel, produto, taxa...):","outro");if(cat===null)return;
+ try{await api("/api/admin/cash",{method:"POST",token:adminToken,body:{type:tipo,category:cat,
+  amount_cents:Math.round(parseFloat(valor.replace(".","").replace(",","."))*100),method:"cash",date:$("admData").value}});
+  adminGestao()}catch(e){alert(e.message)}
+}
+async function adminCommissions(){
+ try{const d=await api("/api/admin/commissions",{token:adminToken});
+  const pend=d.commissions.filter(c=>c.status==="pending");
+  if(!pend.length)return alert("Nenhuma comissão a pagar. Padrão: "+d.default_pct+"%");
+  if(confirm("A pagar: "+money(d.due_cents)+"\n"+pend.map(c=>c.professional+" "+money(c.amount_cents)).join("\n")+"\n\nMarcar todas como pagas?")){
+   for(const c of pend)await api("/api/admin/commissions/"+c.id,{method:"PATCH",token:adminToken,body:{}});
+   adminGestao()}
+ }catch(e){alert(e.message)}
+}
+async function adminSubscribe(){
+ try{const plans=(await api("/api/admin/plans",{token:adminToken})).plans;
+  const nome=prompt("Nome do cliente do clube:");if(!nome)return;
+  const fone=prompt("WhatsApp do cliente:");if(!fone)return;
+  const esc=prompt("Plano:\n"+plans.map((p,i)=>(i+1)+" - "+p.name+" "+money(p.price_cents)).join("\n"),"1");if(!esc)return;
+  const d=await api("/api/admin/subscriptions",{method:"POST",token:adminToken,body:{plan_id:plans[+esc-1].id,
+   customer_name:nome,customer_phone:fone}});
+  alert("Assinatura criada até "+d.period_end+". Cobrança Pix/link gerada (baixa manual ou provedor).");adminGestao();
+ }catch(e){alert(e.message)}
+}
+async function adminBilling(){
+ try{const d=await api("/api/admin/subscriptions/run-billing",{method:"POST",token:adminToken,body:{}});
+  alert("Cobranças de ciclo geradas: "+d.charges_created);adminGestao()}catch(e){alert(e.message)}
+}
+async function adminProduct(){
+ const nome=prompt("Nome do produto:");if(!nome)return;
+ const preco=prompt("Preço R$:","30,00");if(!preco)return;
+ const est=prompt("Estoque inicial:","10");if(est===null)return;
+ try{await api("/api/admin/products",{method:"POST",token:adminToken,body:{name:nome,
+  price_cents:Math.round(parseFloat(preco.replace(".","").replace(",","."))*100),stock:+est}});adminGestao()}catch(e){alert(e.message)}
+}
+async function adminSell(id){
+ try{const d=await api(`/api/admin/products/${id}/sell`,{method:"POST",token:adminToken,body:{qty:1,method:"cash"}});
+  if(confirm("Venda registrada "+money(d.payment.amount_cents)+", estoque "+d.stock+". Dar baixa como pago (dinheiro)?"))
+   await api("/api/admin/payments/"+d.payment.id,{method:"PATCH",token:adminToken,body:{status:"paid",method:"cash"}});
+  adminGestao()}catch(e){alert(e.message)}
+}
+async function adminStock(id){
+ const delta=prompt("Entrada +qtd / saída -qtd:","+10");if(!delta)return;
+ try{await api(`/api/admin/products/${id}/stock`,{method:"POST",token:adminToken,body:{delta:+delta}});adminGestao()}catch(e){alert(e.message)}
+}
+async function adminLoyalty(){
+ const fone=prompt("WhatsApp do cliente:");if(!fone)return;
+ try{const d=await api("/api/admin/loyalty?phone="+encodeURIComponent(fone),{token:adminToken});
+  const pts=prompt("Saldo: "+d.balance+" pontos.\nResgatar quantos? (vazio = só consultar)","");
+  if(pts)await api("/api/admin/loyalty",{method:"POST",token:adminToken,body:{customer_phone:fone,points:-Math.abs(+pts),reason:"resgate"}});
+  adminGestao()}catch(e){alert(e.message)}
+}
+async function adminNF(){
+ const nome=prompt("Cliente p/ nota:");if(!nome)return;
+ const doc=prompt("CPF/CNPJ (opcional):","");if(doc===null)return;
+ const valor=prompt("Valor R$:");if(!valor)return;
+ try{await api("/api/admin/nf-requests",{method:"POST",token:adminToken,body:{customer_name:nome,customer_document:doc,
+  amount_cents:Math.round(parseFloat(valor.replace(".","").replace(",","."))*100)}});
+  alert("Pedido NF na fila p/ exportar ao contador/emissor.");adminGestao()}catch(e){alert(e.message)}
+}
+async function adminPay(id){
+ const metodo=prompt("Método: pix, link, cash (dinheiro), card (cartão):","pix");if(!metodo)return;
+ try{const d=await api(`/api/admin/appointments/${id}/payment`,{method:"POST",token:adminToken,body:{method:metodo}});
+  const p=d.payment;
+  if(p.pix_payload)prompt("Pix copia-e-cola p/ cliente (copie):",p.pix_payload);
+  if(p.payment_link)prompt("Link de pagamento p/ cliente:",p.payment_link);
+  if(confirm("Já caiu / pagou no balcão? Dar baixa agora (entra no caixa + comissão + pontos).")){
+   const taxa=prompt("Taxa do provedor/cartão em R$ (0 se Pix direto):","0");
+   await api("/api/admin/payments/"+p.id,{method:"PATCH",token:adminToken,body:{status:"paid",method:metodo,
+    fee_cents:Math.round(parseFloat(String(taxa||"0").replace(",","."))*100)}})}
+  adminLoad();adminGestao();
  }catch(e){alert(e.message)}
 }
 async function init(){
