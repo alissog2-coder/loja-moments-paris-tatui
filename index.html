@@ -90,6 +90,20 @@
     overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(0,0,0,.35);
     transition:border-color .25s,box-shadow .25s}
   .card:hover{border-color:rgba(201,162,75,.65);box-shadow:0 16px 38px rgba(0,0,0,.5)}
+  .sharebtn{position:absolute;top:10px;right:10px;z-index:3;width:42px;height:42px;border-radius:999px;
+    border:1px solid rgba(232,200,119,.55);background:rgba(11,10,8,.78);color:var(--gold2);
+    display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  .sharebtn:active{transform:scale(.94)}
+  .sharebtn svg{width:20px;height:20px}
+  .view-share{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:999px;
+    border:1px solid var(--gold);background:transparent;color:var(--gold2);font-weight:700}
+  .view-share svg{width:19px;height:19px}
+  .share-opts{display:grid;gap:10px;margin-top:14px}
+  .share-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;border-radius:16px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);font-weight:700;text-align:left}
+  .share-opt small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+  .share-link{margin-top:12px;padding:10px 12px;border:1px dashed rgba(232,200,119,.4);border-radius:12px;
+    color:var(--muted);font-size:.82rem;word-break:break-all}
   .card .ph{position:relative;background:#0b0a08;aspect-ratio:1/1;overflow:hidden}
   .card .ph img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .45s ease}
   .card:hover .ph img{transform:scale(1.035)}
@@ -912,11 +926,27 @@
           <div class="sizeseg" id="viewSizes" role="group" aria-label="Tamanho"></div>
           <span class="view-price" id="viewPrice">R$ 45,00</span>
           <button class="view-add" id="viewAdd" data-add="verus-15-ml">Adicionar à sacola</button>
+          <button class="view-share" id="viewShare" type="button" data-share="verus-15-ml" aria-label="Compartilhar este produto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Compartilhar</button>
           <a class="view-wa" id="viewWa" href="https://api.whatsapp.com/send?phone=5515997974965" target="_blank" rel="noopener">Pedir no WhatsApp</a>
         </div>
         <p class="view-note">Produtos sob encomenda — confirme o prazo no WhatsApp (15) 99797-4965 · entrega em Tatuí e região e Sedex para o Brasil</p>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h2 id="shareTitle">Compartilhar produto</h2><p id="shareSub"></p></div>
+      <button class="modal-x" id="closeShare" type="button" aria-label="Fechar compartilhar">✕</button>
+    </div>
+    <div class="share-opts">
+      <button class="share-opt" id="shareNative" type="button" hidden><span>Compartilhar…<small>WhatsApp, Instagram e outros apps do aparelho</small></span></button>
+      <button class="share-opt" id="shareWhats" type="button"><span>Enviar no WhatsApp<small>Abre o WhatsApp com o produto e o link prontos</small></span></button>
+      <button class="share-opt" id="shareCopy" type="button"><span>Copiar link<small>Link direto deste produto na loja</small></span></button>
+    </div>
+    <div class="share-link" id="shareLink"></div>
   </div>
 </div>
 
@@ -1834,6 +1864,7 @@ function renderGrid(){
     return '<article class="card">'
       + '<div class="ph'+(p.cover?" cover":"")+'">'
       + (p.off ? '<span class="badge">Esgotado</span>' : (p.badge ? '<span class="badge">'+p.badge+'</span>' : ""))
+      + '<button class="sharebtn" data-share="'+p.id+'" type="button" aria-label="Compartilhar '+p.name+' '+p.size+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button>'
       + '<img src="'+p.img+'" alt="'+p.name+' '+p.size+'" loading="lazy"></div>'
       + '<div class="body"><h3>'+p.name+'</h3>'
       + '<span class="insp">'+p.insp+'</span>'
@@ -2167,7 +2198,7 @@ document.addEventListener("click", function(ev){
 });
 byId("casaGrid").innerHTML = Object.keys(CHAMPS).map(function(key){
   var c = CHAMPS[key], p = prod(c.ids[0]);
-  return '<article class="casa-card" data-champ-view="'+key+'"><img src="'+p.img+'" alt="'+c.name+' '+p.size+' Moments Paris" loading="lazy">'
+  return '<article class="casa-card" data-champ-view="'+key+'"><button class="sharebtn" data-share="'+p.id+'" type="button" aria-label="Compartilhar '+c.name+' '+p.size+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg></button><img src="'+p.img+'" alt="'+c.name+' '+p.size+' Moments Paris" loading="lazy">'
     + '<div class="body"><h3>'+c.name+'</h3>'
     + '<span class="insp">'+p.insp+'</span>'
     + '<span class="size">A partir de '+p.size+'</span>'
@@ -2318,6 +2349,7 @@ function setViewProd(id){
   img.alt = p.name+" "+p.size+" Moments Paris — foto do produto";
   byId("viewPrice").textContent = money(consultantMode && isApprovedConsultant() ? consultantPrice(p) : p.price);
   byId("viewAdd").dataset.add = p.id;
+  byId("viewShare").dataset.share = p.id;
   byId("viewAdd").textContent = consultantMode ? "Adicionar ao pedido" : "Adicionar à sacola";
   byId("viewWa").href = "https://api.whatsapp.com/send?phone=5515997974965&text=" +
     encodeURIComponent("Olá! Quero saber mais sobre o perfume "+p.name+" "+p.size+" da loja Moments Paris Tatuí.");
@@ -2374,6 +2406,79 @@ function openPerfumeView(id){
     : "Fragrância Moments Paris "+p.insp.toLowerCase()+". Veja a pirâmide olfativa completa e escolha o tamanho ideal para você.";
   showView([["Entrada",pir.entrada],["Coração",pir.coracao],["Fundo",pir.fundo]], id);
 }
+/* ===== Compartilhar produto (link direto com preview) ===== */
+var STORE_URL = "https://alissog2-coder.github.io/loja-moments-paris-tatui/";
+function productUrl(p){ return STORE_URL + "p/" + p.id + ".html"; }
+function shareTitle(p){ return p.name + " " + p.size + " — " + money(p.price) + " | Loja Moments Paris Tatuí"; }
+function shareText(p){
+  return "Olha esse da Loja Moments Paris Tatuí: " + p.name + " " + p.size + " por " + money(p.price) +
+    (p.insp ? " (" + p.insp + ")" : "") + ". Entrega em Tatuí e região, pedido pelo WhatsApp.";
+}
+var shareProd = null;
+function openShare(id){
+  var p = prod(id); if(!p) return;
+  shareProd = p;
+  byId("shareSub").textContent = p.name + " " + p.size + " · " + money(p.price);
+  byId("shareLink").textContent = productUrl(p);
+  byId("shareNative").hidden = !navigator.share;
+  var m = byId("shareModal"); m.hidden = false; m.classList.add("open");
+}
+function closeShare(){
+  var m = byId("shareModal"); m.classList.remove("open"); m.hidden = true;
+}
+document.addEventListener("click", function(ev){
+  var sh = ev.target.closest("[data-share]");
+  if(sh){ ev.preventDefault(); ev.stopPropagation(); openShare(sh.dataset.share); return; }
+  if(ev.target === byId("shareModal")) closeShare();
+});
+byId("closeShare").addEventListener("click", closeShare);
+byId("shareNative").addEventListener("click", function(){
+  if(!shareProd || !navigator.share) return;
+  navigator.share({title: shareTitle(shareProd), text: shareText(shareProd), url: productUrl(shareProd)})
+    .then(closeShare, function(){});
+});
+byId("shareWhats").addEventListener("click", function(){
+  if(!shareProd) return;
+  window.open("https://api.whatsapp.com/send?text=" +
+    encodeURIComponent(shareText(shareProd) + "\n" + productUrl(shareProd)), "_blank");
+  closeShare();
+});
+byId("shareCopy").addEventListener("click", function(){
+  if(!shareProd) return;
+  var url = productUrl(shareProd);
+  function done(){ toast("Link do produto copiado ✓"); closeShare(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done, function(){ fallbackCopy(); });
+  } else fallbackCopy();
+  function fallbackCopy(){
+    var ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta);
+    ta.select(); try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); done();
+  }
+});
+/* Detalhe genérico (produto sem pirâmide) + link direto ?produto=<id> */
+function openProductView(id){
+  var p = prod(id); if(!p) return false;
+  if(typeof piramideDe === "function" && piramideDe(p)){ openPerfumeView(id); return true; }
+  viewChamp = null;
+  viewIds = PRODUCTS.filter(function(q){ return q.name === p.name; }).map(function(q){ return q.id; });
+  if(viewIds.indexOf(id) < 0) viewIds = [id];
+  byId("champView").dataset.scene = "verus";
+  byId("viewName").textContent = p.name;
+  byId("viewInsp").textContent = p.insp || "Moments Paris";
+  byId("viewSlogan").textContent = "Direto da Loja Moments Paris Tatuí.";
+  byId("viewDesc").textContent = (p.insp ? p.insp + ". " : "") +
+    "Escolha o tamanho, adicione à sacola ou peça no WhatsApp. Entrega em Tatuí e região.";
+  showView([], id);
+  return true;
+}
+try{
+  var deepId = new URLSearchParams(location.search).get("produto");
+  if(deepId && prod(deepId)){
+    setTimeout(function(){ openProductView(deepId); }, 60);
+  }
+}catch(e){}
 function closeChampView(){
   var v = byId("champView");
   if(v.hidden) return;
@@ -2386,6 +2491,7 @@ function closeChampView(){
   if(viewLastFocus && viewLastFocus.focus) viewLastFocus.focus();
 }
 document.addEventListener("click", function(ev){
+  if(ev.target.closest("[data-share]")) return;
   var cv = ev.target.closest("[data-champ-view]");
   if(cv){ openChampView(cv.dataset.champView); return; }
   var kn = ev.target.closest("[data-know]");
